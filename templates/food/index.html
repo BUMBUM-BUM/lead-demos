@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business_name}} — Меню и заказ (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1f4d3a;
+      --secondary: #4c3b2f;
+      --accent: #b84a27;
+      --bg: #faf5ee;
+      --surface: #ffffff;
+      --text: #221c17;
+      --muted: #5d534a;
+      --border: #e5dacb;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .demo-bar {
+      background: var(--primary);
+      color: #faf5ee;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 245, 238, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #efe6d8;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .cart-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 56px);
+      line-height: 1.06;
+      margin: 0 0 16px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #163a2b; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover { background: #963b1e; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .hero-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #efe5d5;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Menu layout */
+    .section {
+      padding: 56px 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 28px;
+      scrollbar-width: thin;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--secondary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-thumb {
+      aspect-ratio: 16 / 10;
+      background: #f1e8da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dish-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dish-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .dish-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .dish-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dish-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-add {
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:hover { background: var(--accent); }
+
+    /* Summary sticky card */
+    .summary-card {
+      position: sticky;
+      top: 94px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .summary-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin: 0 0 6px;
+      color: var(--primary);
+    }
+
+    .summary-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .order-items {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .qty-box span {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px dashed var(--secondary);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 14px 0;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .stack .btn { width: 100%; }
+
+    .copy-feedback {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a2d25;
+      color: #f4efe7;
+      padding: 48px 0 36px;
+      margin-top: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7d2c6;
+    }
+
+    .footer p, .footer a {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #f4efe7;
+    }
+
+    .disclaimer {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid #e07a5f;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .menu-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .header-inner { flex-wrap: wrap; padding: 10px 0; }
+      .mode-switch { order: 3; width: 100%; }
+      .mode-btn { flex: 1; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" id="logoDot">✦</span>
+        <img id="logoImg" class="brand-logo" src="" alt="{{business_name}}" style="display:none;" />
+        <span id="brandName">{{business_name}}</span>
+      </a>
+
+      <div class="mode-switch" role="group" aria-label="Способ получения">
+        <button type="button" class="mode-btn is-active" data-mode="Доставка">Доставка</button>
+        <button type="button" class="mode-btn" data-mode="Самовывоз">Самовывоз</button>
+      </div>
+
+      <a href="#order" class="cart-jump" id="cartJump">Заявка (<span id="cartCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Меню и предзаказ в Telegram</span>
+          <h1 id="heroTitle">{{business_name}}</h1>
+          <p id="heroDesc">{{description}}</p>
+
+          <div class="hero-meta">
+            <span class="meta-pill">📍 <span id="pillAddr">{{address}}</span></span>
+            <span class="meta-pill">🕒 <span id="pillHours">{{hours}}</span></span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Выбрать блюда</a>
+            <a href="#order" class="btn btn-outline" id="heroCta">{{cta}}</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual">
+          <svg viewBox="0 0 420 315" width="100%" height="100%" role="img" aria-label="Нейтральный плейсхолдер меню">
+            <rect width="420" height="315" fill="#efe4d3" />
+            <circle cx="210" cy="148" r="92" fill="#ffffff" stroke="#d8c8b1" stroke-width="2" />
+            <circle cx="210" cy="148" r="68" fill="#1f4d3a" fill-opacity="0.12" />
+            <circle cx="188" cy="134" r="18" fill="#b84a27" fill-opacity="0.28" />
+            <circle cx="234" cy="158" r="22" fill="#1f4d3a" fill-opacity="0.26" />
+            <circle cx="204" cy="176" r="12" fill="#d9a05b" fill-opacity="0.4" />
+            <text x="210" y="276" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5d534a">Фото блюд клиента подставляется при сборке</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Категории меню"></div>
+
+        <div class="menu-layout">
+          <div class="menu-grid" id="menuGrid"></div>
+
+          <aside class="summary-card" id="order">
+            <h2>Ваша заявка</h2>
+            <p class="summary-sub">Без онлайн-оплаты: соберите состав и отправьте текст в Telegram.</p>
+
+            <div class="order-items" id="orderItems"></div>
+
+            <div class="field">
+              <label for="cName">Имя</label>
+              <input id="cName" type="text" placeholder="Мария" />
+            </div>
+            <div class="field">
+              <label for="cPhone">Телефон или @telegram</label>
+              <input id="cPhone" type="text" placeholder="+7 999 000-00-00" />
+            </div>
+            <div class="field">
+              <label for="cAddr" id="addrLabel">Адрес доставки / время</label>
+              <input id="cAddr" type="text" placeholder="Улица, дом, квартира, к какому часу" />
+            </div>
+            <div class="field">
+              <label for="cNote">Комментарий</label>
+              <textarea id="cNote" placeholder="Без лука, приборы на 2 персоны и т.п."></textarea>
+            </div>
+
+            <div class="preview-box" id="orderPreview" aria-live="polite"></div>
+
+            <div class="stack">
+              <button type="button" class="btn btn-primary" id="copyBtn">Скопировать заявку</button>
+              <a class="btn btn-accent" id="tgBot" href="https://t.me/gem315432g_bot?start=demo_{{lead_id}}" target="_blank" rel="noopener noreferrer">Открыть в Telegram-боте</a>
+              <a class="btn btn-outline" id="tgShare" href="https://t.me/share/url?text=" target="_blank" rel="noopener noreferrer">Поделиться текстом в Telegram</a>
+            </div>
+            <div class="copy-feedback" id="copyFeedback" role="status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footBrand">{{business_name}}</h4>
+          <p>{{description}}</p>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <p>Телефон: {{phone}}</p>
+          <p>Email: {{email}}</p>
+          <p>Адрес: {{address}}</p>
+          <p>Часы: {{hours}}</p>
+        </div>
+        <div>
+          <h4>Ссылки</h4>
+          <a href="#menu">Меню</a>
+          <a href="#order">Сводка заявки</a>
+          <div id="socialsList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="token-services">{{services}}</script>
+  <script type="application/json" id="token-products">{{products}}</script>
+  <script type="application/json" id="token-images">{{images}}</script>
+  <script type="application/json" id="token-socials">{{socials}}</script>
+  <script type="application/json" id="token-logo">{{logo_url}}</script>
+  <script type="application/json" id="token-lead-id">{{lead_id}}</script>
+
+  <script>
+    (function () {
+      const BOT_USERNAME = "gem315432g_bot";
+      function raw(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : ""; }
+      function isPh(v) { return !v || /^\{\{[^}]+\}\}$/.test(v); }
+      function parse(id, fb) { const v = raw(id); if (isPh(v)) return fb; try { return JSON.parse(v); } catch (e) { return fb; } }
+      function clean(v, fb) { return isPh(v) ? fb : v; }
+
+      const leadRaw = raw("token-lead-id");
+      const leadSlug = isPh(leadRaw) ? "preview" : (leadRaw.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "preview");
+      const business = clean(document.getElementById("brandName").textContent.trim(), "Кафе / Кулинария (демо)");
+      document.getElementById("brandName").textContent = business;
+      document.getElementById("heroTitle").textContent = business;
+      document.getElementById("footBrand").textContent = business;
+      document.getElementById("heroCta").textContent = clean(document.getElementById("heroCta").textContent.trim(), "Перейти к заявке");
+
+      if (isPh(document.getElementById("heroDesc").textContent.trim())) {
+        document.getElementById("heroDesc").textContent = "Свежие позиции меню с быстрым сбором заказа. Переключите «Доставка / Самовывоз» и отправьте готовый список в Telegram.";
+      }
+      if (isPh(document.getElementById("pillAddr").textContent.trim())) document.getElementById("pillAddr").textContent = "Адрес уточняется";
+      if (isPh(document.getElementById("pillHours").textContent.trim())) document.getElementById("pillHours").textContent = "График уточняется";
+
+      const logoVal = parse("token-logo", raw("token-logo"));
+      if (typeof logoVal === "string" && /^https?:\/\//i.test(logoVal.trim())) {
+        const li = document.getElementById("logoImg");
+        li.src = logoVal.trim();
+        li.style.display = "block";
+        document.getElementById("logoDot").style.display = "none";
+      }
+
+      const imgs = parse("token-images", []);
+      if (Array.isArray(imgs) && imgs.length > 0 && /^https?:\/\//i.test(imgs[0])) {
+        const hv = document.getElementById("heroVisual");
+        hv.innerHTML = "";
+        const im = document.createElement("img");
+        im.src = imgs[0]; im.alt = business;
+        hv.appendChild(im);
+      }
+
+      const socials = parse("token-socials", []);
+      const sl = document.getElementById("socialsList");
+      if (Array.isArray(socials)) {
+        socials.forEach(function (s) {
+          const url = typeof s === "string" ? s : (s && s.url);
+          if (url && /^https?:\/\//i.test(url)) {
+            const a = document.createElement("a");
+            a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+            a.textContent = (s && s.label) || "Канал";
+            sl.appendChild(a);
+          }
+        });
+      }
+
+      function norm(it, catFallback) {
+        if (typeof it === "string") return { name: it, desc: "Состав и вес уточняются при заказе.", price: "уточняется", category: catFallback };
+        return {
+          name: it.name || it.title || "Блюдо",
+          desc: it.description || it.desc || "Состав и вес уточняются при заказе.",
+          price: it.price !== undefined && it.price !== null && it.price !== "" ? String(it.price) : "уточняется",
+          category: it.category || catFallback
+        };
+      }
+
+      const defaults = [
+        { name: "Авторский напиток", desc: "Горячий или холодный вариант — уточняется в комментарии.", price: "уточняется", category: "Напитки" },
+        { name: "Сезонное блюдо дня", desc: "Свежая подача из меню. Актуальный состав уточняется.", price: "уточняется", category: "Основное" },
+        { name: "Выпечка / десерт", desc: "Отлично подходит к кофе или заказу с собой.", price: "уточняется", category: "Десерты" },
+        { name: "Комбо-набор на двоих", desc: "Подборка популярных позиций для быстрого заказа.", price: "уточняется", category: "Наборы" }
+      ];
+
+      const pList = parse("token-products", []);
+      const sList = parse("token-services", []);
+      const merged = []
+        .concat(Array.isArray(pList) ? pList.map(function (x) { return norm(x, "Меню"); }) : [])
+        .concat(Array.isArray(sList) ? sList.map(function (x) { return norm(x, "Дополнительно"); }) : []);
+      const menu = merged.length ? merged : defaults;
+
+      const categories = ["Все"];
+      menu.forEach(function (m) {
+        if (categories.indexOf(m.category) === -1) categories.push(m.category);
+      });
+
+      let activeCat = "Все";
+      let mode = "Доставка";
+      const cart = new Map();
+
+      const filterBar = document.getElementById("filterBar");
+      const menuGrid = document.getElementById("menuGrid");
+      const orderItems = document.getElementById("orderItems");
+      const cartCount = document.getElementById("cartCount");
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        categories.forEach(function (cat) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-chip" + (cat === activeCat ? " is-active" : "");
+          b.textContent = cat;
+          b.addEventListener("click", function () {
+            activeCat = cat;
+            renderFilters();
+            renderMenu();
+          });
+          filterBar.appendChild(b);
+        });
+      }
+
+      function dishSvg(i) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 320 200");
+        svg.setAttribute("width", "100%");
+        svg.setAttribute("height", "100%");
+        const bg = document.createElementNS(ns, "rect");
+        bg.setAttribute("width", "320"); bg.setAttribute("height", "200");
+        bg.setAttribute("fill", i % 2 === 0 ? "#f2e9db" : "#e8eee9");
+        svg.appendChild(bg);
+        const plate = document.createElementNS(ns, "circle");
+        plate.setAttribute("cx", "160"); plate.setAttribute("cy", "100"); plate.setAttribute("r", "56");
+        plate.setAttribute("fill", "#ffffff"); plate.setAttribute("stroke", "#d7c9b4");
+        svg.appendChild(plate);
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", "160"); dot.setAttribute("cy", "100"); dot.setAttribute("r", "26");
+        dot.setAttribute("fill", i % 2 === 0 ? "#b84a27" : "#1f4d3a");
+        dot.setAttribute("fill-opacity", "0.24");
+        svg.appendChild(dot);
+        return svg;
+      }
+
+      function renderMenu() {
+        menuGrid.innerHTML = "";
+        menu.forEach(function (item, idx) {
+          if (activeCat !== "Все" && item.category !== activeCat) return;
+          const card = document.createElement("article");
+          card.className = "dish-card";
+          const thumb = document.createElement("div");
+          thumb.className = "dish-thumb";
+          thumb.appendChild(dishSvg(idx));
+
+          const body = document.createElement("div");
+          body.className = "dish-body";
+          const cat = document.createElement("span"); cat.className = "dish-cat"; cat.textContent = item.category;
+          const h3 = document.createElement("h3"); h3.className = "dish-title"; h3.textContent = item.name;
+          const desc = document.createElement("p"); desc.className = "dish-desc"; desc.textContent = item.desc;
+          const foot = document.createElement("div"); foot.className = "dish-foot";
+          const price = document.createElement("span"); price.className = "dish-price"; price.textContent = item.price;
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn-add";
+          const q = cart.get(idx) || 0;
+          btn.textContent = q ? "+ Ещё (" + q + ")" : "+ В заявку";
+          btn.addEventListener("click", function () {
+            cart.set(idx, (cart.get(idx) || 0) + 1);
+            renderMenu(); renderSummary(); updatePreview();
+          });
+
+          foot.appendChild(price); foot.appendChild(btn);
+          body.appendChild(cat); body.appendChild(h3); body.appendChild(desc); body.appendChild(foot);
+          card.appendChild(thumb); card.appendChild(body);
+          menuGrid.appendChild(card);
+        });
+      }
+
+      function renderSummary() {
+        let totalQty = 0;
+        cart.forEach(function (q) { totalQty += q; });
+        cartCount.textContent = String(totalQty);
+
+        orderItems.innerHTML = "";
+        if (cart.size === 0) {
+          const empty = document.createElement("div");
+          empty.style.fontSize = "13px"; empty.style.color = "var(--muted)";
+          empty.textContent = "Корзина заявки пуста — добавьте блюда из меню слева.";
+          orderItems.appendChild(empty);
+          return;
+        }
+        cart.forEach(function (q, idx) {
+          const row = document.createElement("div"); row.className = "order-row";
+          const nm = document.createElement("span"); nm.textContent = menu[idx].name;
+          const qb = document.createElement("div"); qb.className = "qty-box";
+          const m = document.createElement("button"); m.type = "button"; m.textContent = "−";
+          m.addEventListener("click", function () {
+            if (q <= 1) cart.delete(idx); else cart.set(idx, q - 1);
+            renderMenu(); renderSummary(); updatePreview();
+          });
+          const c = document.createElement("span"); c.textContent = String(q);
+          const p = document.createElement("button"); p.type = "button"; p.textContent = "+";
+          p.addEventListener("click", function () {
+            cart.set(idx, q + 1);
+            renderMenu(); renderSummary(); updatePreview();
+          });
+          qb.appendChild(m); qb.appendChild(c); qb.appendChild(p);
+          row.appendChild(nm); row.appendChild(qb);
+          orderItems.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll(".mode-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".mode-btn").forEach(function (x) { x.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          mode = b.dataset.mode;
+          document.getElementById("addrLabel").textContent = mode === "Доставка" ? "Адрес доставки / время" : "Удобное время самовывоза";
+          document.getElementById("cAddr").placeholder = mode === "Доставка" ? "Улица, дом, квартира, к какому часу" : "Например, сегодня к 18:30";
+          updatePreview();
+        });
+      });
+
+      const cName = document.getElementById("cName");
+      const cPhone = document.getElementById("cPhone");
+      const cAddr = document.getElementById("cAddr");
+      const cNote = document.getElementById("cNote");
+      const orderPreview = document.getElementById("orderPreview");
+      const tgBot = document.getElementById("tgBot");
+      const tgShare = document.getElementById("tgShare");
+
+      function buildText() {
+        const lines = ["Заказ (демо): " + business, "Способ получения: " + mode];
+        if (cart.size > 0) {
+          lines.push("");
+          lines.push("Позиции:");
+          cart.forEach(function (q, idx) {
+            lines.push("• " + menu[idx].name + " × " + q + " (" + menu[idx].price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя: " + (cName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (cPhone.value.trim() || "не указан"));
+        lines.push((mode === "Доставка" ? "Адрес / время: " : "Время самовывоза: ") + (cAddr.value.trim() || "уточняется"));
+        if (cNote.value.trim()) lines.push("Комментарий: " + cNote.value.trim());
+        lines.push("Код демо: " + leadSlug);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        orderPreview.textContent = t;
+        tgBot.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + encodeURIComponent(leadSlug);
+        tgShare.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      [cName, cPhone, cAddr, cNote].forEach(function (el) { el.addEventListener("input", updatePreview); });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      copyBtn.addEventListener("click", function () {
+        const t = buildText();
+        function done() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyFeedback.textContent = "Заявка скопирована — вставьте в Telegram.";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, function () { copyFeedback.textContent = "Скопируйте текст вручную."; });
+        } else {
+          const ta = document.createElement("textarea"); ta.value = t;
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyFeedback.textContent = "Скопируйте текст вручную."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      renderFilters();
+      renderMenu();
+      renderSummary();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>

@@ -5,7 +5,12 @@
   "repo_path": "demos/tehno-lavka-kaliningrad/",
   "mockup_desktop": "mockups/tehno-lavka-kaliningrad/desktop.png",
   "mockup_mobile": "mockups/tehno-lavka-kaliningrad/mobile.png",
-  "qa_status": "pending",
+  "qa_status": "passed",
   "errors": [],
-  "built_at": "2026-12-29T13:14:00Z"
+  "warnings": [
+    "Заполнить [Ваше имя] в email.html и message_variants.json перед ручной отправкой",
+    "needs_review=true в LeadProfile (email, юрлицо и прямые ссылки на мессенджеры уточнить вручную)"
+  ],
+  "built_at": "2026-12-29T13:14:00Z",
+  "verified_at": "2026-12-29T13:23:06Z"
 }

@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Барберлаб Контур — Барбершоп в Казани (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0E1726;
+      --secondary: #4D85D5;
+      --accent: #85CDF5;
+      --accent-dark: #2F68BA;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #0E1726;
+      --muted: #4A5A70;
+      --border: #D5DFEC;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Topbar */
+    .topbar {
+      background: #080E18;
+      color: #DCE7F5;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(133, 205, 245, 0.14);
+    }
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+      flex-shrink: 0;
+    }
+    .topbar-right {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 2. Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(77, 133, 213, 0.45);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--secondary); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-phone {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .header-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-bright {
+      background: var(--secondary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(77, 133, 213, 0.36);
+    }
+    .btn-bright:hover { background: var(--accent-dark); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      border: 1px solid rgba(133, 205, 245, 0.42);
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-dark {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #1A2A44; }
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* 3. Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(880px 460px at 84% 24%, rgba(77, 133, 213, 0.36), transparent 62%),
+        radial-gradient(640px 400px at 14% 84%, rgba(133, 205, 245, 0.18), transparent 60%),
+        linear-gradient(135deg, #090F1A 0%, #0E1726 52%, #152540 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(133, 205, 245, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(133, 205, 245, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      padding: 58px 0 92px;
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(77, 133, 213, 0.18);
+      border: 1px solid rgba(133, 205, 245, 0.40);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #EAF5FF;
+      margin-bottom: 20px;
+    }
+    .rating-stars { color: #FACC15; letter-spacing: 0.08em; }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: 48px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero h1 span {
+      color: var(--accent);
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #CBD8EA;
+      max-width: 580px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .fact-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(133, 205, 245, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .fact-card strong {
+      display: block;
+      font-size: 16px;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .fact-card span {
+      font-size: 12.5px;
+      color: #B8CBE3;
+    }
+
+    /* Hero right visual card */
+    .hero-visual {
+      position: relative;
+      border-radius: 24px;
+      padding: 14px;
+      background: linear-gradient(155deg, rgba(133, 205, 245, 0.26), rgba(77, 133, 213, 0.08));
+      border: 1px solid rgba(133, 205, 245, 0.30);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #132238 0%, #1F3B66 55%, #0E1726 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-photo-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 6px 2px;
+      font-size: 13px;
+      color: #DCE8F7;
+    }
+    .hero-photo-caption strong { color: #FFFFFF; }
+    .pill-mini {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(133, 205, 245, 0.18);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .svg-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, #132238 0%, #24467A 58%, #0E1726 100%);
+      color: #EAF4FF;
+    }
+
+    /* 4. Overlapping Highlights */
+    .highlights-wrap {
+      position: relative;
+      z-index: 5;
+      margin-top: -48px;
+      padding-bottom: 24px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 34px rgba(14, 23, 38, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .hl-card:hover { transform: translateY(-3px); border-color: var(--secondary); }
+    .hl-tag {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hl-tag.blue { background: #E3EEFC; color: #1F4E99; }
+    .hl-tag.sky { background: #DFF3FD; color: #0B5C87; }
+    .hl-tag.dark { background: #E4E9F1; color: #0E1726; }
+    .hl-tag.green { background: #DCFCE7; color: #166534; }
+    .hl-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .hl-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    /* Section Head */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 460px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* 5. Services */
+    .services-section {
+      background: var(--bg);
+      padding: 58px 0 68px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+      box-shadow: 0 12px 28px rgba(14, 23, 38, 0.07);
+    }
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #EAF2FC;
+      border: 1px solid #C8DCF7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .service-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .service-card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+    .service-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .service-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .service-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .btn-add {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--secondary);
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-add:hover { background: #EAF2FC; }
+    .btn-add.is-added {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+
+    /* 6. Steps */
+    .steps-section {
+      padding: 64px 0;
+      background: var(--surface);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { margin: 0 0 8px; font-size: 18px; color: var(--primary); }
+    .step-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* 7. Request Builder */
+    .request-section {
+      background: var(--bg);
+      padding: 20px 0 72px;
+    }
+    .request-shell {
+      background: linear-gradient(145deg, #0E1726 0%, #162642 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 40px;
+      border: 1px solid rgba(133, 205, 245, 0.24);
+      box-shadow: 0 24px 60px rgba(14, 23, 38, 0.20);
+    }
+    .request-head { margin-bottom: 26px; }
+    .request-head .section-eyebrow { color: var(--accent); }
+    .request-head h2 { margin: 0 0 8px; font-size: 30px; color: #FFFFFF; }
+    .request-head p { margin: 0; font-size: 15px; color: #C5D5EA; max-width: 660px; }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .branch-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .branch-tab {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(133, 205, 245, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #DCE8F7;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .branch-tab.is-active {
+      background: var(--secondary);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-left input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .check-price { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 13px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #C5D5EA;
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(133, 205, 245, 0.25);
+      background: rgba(8, 14, 24, 0.55);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #7C92B0; }
+    .preview-card {
+      background: rgba(8, 14, 24, 0.65);
+      border: 1px solid rgba(133, 205, 245, 0.28);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .preview-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .preview-text {
+      margin: 0 0 18px;
+      white-space: pre-wrap;
+      font-family: "Inter", ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #EAF2FC;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px;
+      border-radius: 12px;
+      min-height: 150px;
+    }
+    .preview-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-actions .btn { width: 100%; }
+    .copy-msg {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #86EFAC;
+      text-align: center;
+    }
+    .builder-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #9BB0CB;
+      line-height: 1.45;
+    }
+
+    /* 8. FAQ */
+    .faq-section {
+      padding: 64px 0;
+      background: var(--surface);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    details.faq-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+    details.faq-card summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15.5px;
+    }
+    details.faq-card summary::-webkit-details-marker { display: none; }
+    details.faq-card summary::after {
+      content: "+";
+      color: var(--secondary);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    details.faq-card[open] summary::after { content: "−"; }
+    details.faq-card p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* 9. Contacts */
+    .contacts-section {
+      background: var(--bg);
+      padding: 64px 0;
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .contact-card h3 { margin: 0 0 12px; font-size: 20px; color: var(--primary); }
+    .contact-card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+    .contact-card strong { color: var(--primary); }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #EAF2FC;
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .chip-link:hover { background: #D8E8FA; }
+
+    /* 10. Footer */
+    .footer {
+      background: #080E18;
+      color: #DCE7F5;
+      padding: 40px 0 92px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-disclaimer {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      color: #F1F5F9;
+      line-height: 1.5;
+    }
+
+    /* Mobile bottom bar */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(14, 23, 38, 0.12);
+    }
+    .mobile-cta-bar .btn { flex: 1; padding: 11px 10px; font-size: 14px; }
+
+    @media (min-width: 1025px) { .footer { padding-bottom: 36px; } }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 44px 0 78px; }
+      .highlights-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-grid, .faq-grid, .contacts-grid, .steps-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-right, .header-phone { display: none; }
+      .hero h1 { font-size: 32px; }
+      .hero-facts, .highlights-grid, .services-grid, .branch-tabs, .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-buttons .btn { width: 100%; }
+      .request-shell { padding: 24px 16px; border-radius: 18px; }
+      .mobile-cta-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Казань · 2 филиала · Ежедневно 10:00–21:00</span>
+      </div>
+      <div class="topbar-right">Демо-версия • Не официальный сайт</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="https://f2.dikidi.net/c26/v25855/7i0me480n4.jpg?size=q" alt="Барберлаб Контур" onerror="this.style.display='none'; this.parentElement.textContent='БК';" />
+        </span>
+        <span>Барберлаб Контур</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#steps">Как записаться</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">Адреса</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79050222509">+7 (905) 022-25-09</a>
+        <a class="header-cta" href="#request">Заявка (<span id="headerCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="rating-badge">
+              <span class="rating-stars">★★★★★</span>
+              <span>4,98 рейтинг · 2 филиала в Казани</span>
+            </div>
+            <h1>Мужские стрижки и борода <span>в Барберлаб Контур</span></h1>
+            <p class="hero-lead">Барбершоп в Казани с рейтингом 4,98 на DIKIDI. Мужские, детские и удлинённые стрижки ножницами, моделирование бороды и комплексный уход — ежедневно без выходных в двух филиалах.</p>
+            <div class="hero-buttons">
+              <a href="#services" class="btn btn-bright">Выбрать услугу</a>
+              <a href="#request" class="btn btn-glass">Заявка в Telegram</a>
+            </div>
+            <div class="hero-facts">
+              <div class="fact-card">
+                <strong>10:00–21:00</strong>
+                <span>Ежедневно без выходных</span>
+              </div>
+              <div class="fact-card">
+                <strong>2 филиала</strong>
+                <span>Юго-Западная, 7 и Восстания, 42</span>
+              </div>
+              <div class="fact-card">
+                <strong>4,98 / 5,0</strong>
+                <span>Рейтинг на DIKIDI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-photo-frame">
+              <img
+                src="https://f2.dikidi.net/c52/v51297/1hnbcbjffe.jpg"
+                alt="Барберлаб Контур — фото из профиля DIKIDI"
+                onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+              />
+              <div class="svg-fallback" id="heroFallback" style="display:none;">
+                <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                  <circle cx="44" cy="44" r="40" stroke="#85CDF5" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+                  <path d="M28 60L60 28M28 28L44 44M44 44L60 60" stroke="#85CDF5" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="26" cy="26" r="6" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <circle cx="26" cy="62" r="6" stroke="#FFFFFF" stroke-width="2.5"/>
+                </svg>
+                <div style="margin-top:14px;font-weight:800;font-size:20px;">Барберлаб Контур</div>
+                <div style="margin-top:4px;font-size:13px;color:#B8CBE3;">Казань · Мужской сервис</div>
+              </div>
+            </div>
+            <div class="hero-photo-caption">
+              <div><strong>Барбершоп в Казани</strong> · DIKIDI 739843</div>
+              <span class="pill-mini">4,98 ★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights-wrap" aria-label="Популярные услуги">
+      <div class="container">
+        <div class="highlights-grid">
+          <a href="#services" class="hl-card">
+            <span class="hl-tag blue">Хит</span>
+            <h3>Мужская стрижка</h3>
+            <div class="hl-bottom"><span>1 200–1 500 ₽</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag sky">Стиль</span>
+            <h3>Удлинённая ножницами</h3>
+            <div class="hl-bottom"><span>от 1 800 ₽</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag dark">Комплекс</span>
+            <h3>Стрижка + борода</h3>
+            <div class="hl-bottom"><span>от 2 500 ₽</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag green">Уход</span>
+            <h3>Борода / Детская</h3>
+            <div class="hl-bottom"><span>от 1 200 ₽</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Прайс из DIKIDI</span>
+            <h2>Услуги и цены</h2>
+          </div>
+          <p>Отметьте нужные позиции кнопкой «+ В заявку». Точная стоимость зависит от категории мастера и филиала — уточняется при подтверждении записи.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Простой процесс</span>
+            <h2>Как записаться</h2>
+          </div>
+          <p>Без онлайн-оплаты и регистрации: сформируйте заявку на визит и отправьте её в Telegram или напрямую в барбершоп.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Выберите услуги и филиал</h3>
+            <p>Отметьте стрижку, моделирование бороды или комплекс и выберите удобный адрес в Казани.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Укажите желаемое время</h3>
+            <p>Оба филиала работают ежедневно с 10:00 до 21:00 — впишите удобный день и час.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Отправьте в Telegram</h3>
+            <p>Скопируйте текст заявки или перейдите в бота Telegram — администратор подтвердит окно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="container">
+        <div class="request-shell">
+          <div class="request-head">
+            <span class="section-eyebrow">Локальный конструктор</span>
+            <h2>Сформировать заявку на запись</h2>
+            <p>Никакой онлайн-оплаты: готовый текст заявки собирается прямо в браузере. Скопируйте его или откройте бота в Telegram.</p>
+          </div>
+
+          <div class="builder-grid">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:#C5D5EA;margin-bottom:8px;">Выберите филиал</div>
+              <div class="branch-tabs" id="branchTabs">
+                <button type="button" class="branch-tab is-active" data-branch="ул. 2-я Юго-Западная, д. 7, 2 этаж, офис 22">
+                  📍 ул. 2-я Юго-Западная, 7<br /><span style="font-size:11.5px;opacity:0.85;">2 этаж, офис 22</span>
+                </button>
+                <button type="button" class="branch-tab" data-branch="ул. Восстания, д. 42">
+                  📍 ул. Восстания, 42<br /><span style="font-size:11.5px;opacity:0.85;">Филиал в Казани</span>
+                </button>
+              </div>
+
+              <div class="checklist" id="checklist"></div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fName">Ваше имя</label>
+                  <input id="fName" type="text" placeholder="Например, Тимур" />
+                </div>
+                <div class="field">
+                  <label for="fContact">Телефон или @telegram</label>
+                  <input id="fContact" type="text" placeholder="+7 (900) 000-00-00" />
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="fTime">Желаемая дата и время</label>
+                <input id="fTime" type="text" placeholder="Например, завтра в 18:00" />
+              </div>
+              <div class="field">
+                <label for="fComment">Комментарий</label>
+                <textarea id="fComment" rows="2" placeholder="Пожелания по мастеру или стрижке"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <div class="preview-title">Предпросмотр заявки</div>
+              <pre class="preview-text" id="previewText"></pre>
+              <div class="preview-actions">
+                <button type="button" class="btn btn-bright" id="copyBtn">Скопировать заявку</button>
+                <a id="botLink" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Открыть Telegram-бот (@gem315432g_bot)</a>
+                <a id="shareLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Поделиться текстом в Telegram</a>
+              </div>
+              <div class="copy-msg" id="copyMsg"></div>
+              <div class="builder-note">Официальная онлайн-запись также ведётся на DIKIDI (dikidi.net/739843 и dikidi.net/2050100).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Частые вопросы</span>
+            <h2>Полезная информация</h2>
+          </div>
+          <p>Ответы собраны на основе открытых данных профилей барбершопа в Казани.</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-card" open>
+            <summary>Где находятся филиалы Барберлаб Контур?</summary>
+            <p>В Казани работают 2 филиала: ул. 2-я Юго-Западная, д. 7 (2 этаж, офис 22) и ул. Восстания, д. 42.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Какой график работы?</summary>
+            <p>Оба филиала принимают гостей ежедневно с 10:00 до 21:00 без выходных.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Почему на мужскую стрижку указан диапазон 1 200–1 500 ₽?</summary>
+            <p>В открытом прайсе DIKIDI указан диапазон «от 1 200 – 1 500 ₽». Итоговая стоимость зависит от категории мастера и уточняется при записи.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Можно ли записаться без звонка?</summary>
+            <p>Да, через Telegram (@kontur_barberlab), Instagram (@barberlab_kontur), Taplink или DIKIDI, а также сформировав текст заявки выше.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Контакты и филиалы</span>
+            <h2>Два адреса в Казани</h2>
+          </div>
+        </div>
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <h3>Филиалы и график</h3>
+            <p><strong>Филиал 1:</strong> г. Казань, ул. 2-я Юго-Западная, д. 7, 2 этаж, офис 22</p>
+            <p><strong>Филиал 2:</strong> г. Казань, ул. Восстания, д. 42</p>
+            <p><strong>График:</strong> ежедневно с 10:00 до 21:00</p>
+            <div class="contact-links">
+              <a class="chip-link" href="https://dikidi.net/739843" target="_blank" rel="noopener noreferrer">DIKIDI (739843)</a>
+              <a class="chip-link" href="https://dikidi.net/2050100" target="_blank" rel="noopener noreferrer">DIKIDI (2050100)</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>Связь и соцсети</h3>
+            <p><strong>Телефон:</strong> <a href="tel:+79050222509">+7 (905) 022-25-09</a></p>
+            <p><strong>Email:</strong> уточняется</p>
+            <p><strong>Рейтинг:</strong> 4,98 / 5,0 на DIKIDI</p>
+            <div class="contact-links">
+              <a class="chip-link" href="https://t.me/kontur_barberlab" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="chip-link" href="https://www.instagram.com/barberlab_kontur" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a class="chip-link" href="https://taplink.cc/barbershop_kontur" target="_blank" rel="noopener noreferrer">Taplink</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:17px;">Барберлаб Контур</strong>
+          <div style="font-size:13px;color:#9BB0CB;">Казань · ул. 2-я Юго-Западная, 7 и ул. Восстания, 42</div>
+        </div>
+        <div style="font-size:13px;color:#9BB0CB;">Ежедневно 10:00–21:00 · +7 (905) 022-25-09</div>
+      </div>
+      <div class="footer-disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar">
+    <a class="btn btn-dark" href="tel:+79050222509">Позвонить</a>
+    <a class="btn btn-bright" href="#request">Заявка в TG</a>
+  </div>
+
+  <script>
+    (function () {
+      const LEAD_ID = "barberlab-kontur-kazan";
+      const BUSINESS_NAME = "Барберлаб Контур";
+      const BOT_USERNAME = "gem315432g_bot";
+
+      const services = [
+        {
+          icon: "✂️",
+          tag: "Классика",
+          name: "Мужская стрижка",
+          desc: "Подбор формы, стрижка с учётом структуры волос и укладка.",
+          price: "1 200–1 500 ₽"
+        },
+        {
+          icon: "💇",
+          tag: "Удлинённая",
+          name: "Удлинённая стрижка ножницами",
+          desc: "Аккуратная работа ножницами для средней и большой длины волос.",
+          price: "от 1 800 ₽"
+        },
+        {
+          icon: "🧔",
+          tag: "Борода",
+          name: "Моделирование / стрижка бороды",
+          desc: "Оформление контуров, придание формы и уход.",
+          price: "от 1 200 ₽"
+        },
+        {
+          icon: "⭐",
+          tag: "Комплекс",
+          name: "Мужская стрижка + моделирование бороды",
+          desc: "Полное обновление образа за один визит.",
+          price: "от 2 500 ₽"
+        },
+        {
+          icon: "👦",
+          tag: "Детская",
+          name: "Детская стрижка",
+          desc: "Бережная стрижка для юных гостей в спокойной атмосфере.",
+          price: "от 1 300 ₽"
+        }
+      ];
+
+      let activeBranch = "ул. 2-я Юго-Западная, д. 7, 2 этаж, офис 22";
+      const selected = new Set([0]);
+
+      const servicesGrid = document.getElementById("servicesGrid");
+      const checklist = document.getElementById("checklist");
+      const headerCount = document.getElementById("headerCount");
+      const branchTabs = document.querySelectorAll(".branch-tab");
+
+      const fName = document.getElementById("fName");
+      const fContact = document.getElementById("fContact");
+      const fTime = document.getElementById("fTime");
+      const fComment = document.getElementById("fComment");
+      const previewText = document.getElementById("previewText");
+      const botLink = document.getElementById("botLink");
+      const shareLink = document.getElementById("shareLink");
+
+      function renderServices() {
+        servicesGrid.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const isAdded = selected.has(idx);
+          const card = document.createElement("article");
+          card.className = "service-card";
+
+          const top = document.createElement("div");
+          top.className = "service-top";
+          const icon = document.createElement("span");
+          icon.className = "service-icon";
+          icon.textContent = it.icon;
+          const tag = document.createElement("span");
+          tag.className = "service-tag";
+          tag.textContent = it.tag;
+          top.appendChild(icon);
+          top.appendChild(tag);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = it.name;
+          const p = document.createElement("p");
+          p.textContent = it.desc;
+
+          const foot = document.createElement("div");
+          foot.className = "service-foot";
+          const price = document.createElement("span");
+          price.className = "service-price";
+          price.textContent = it.price;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-add" + (isAdded ? " is-added" : "");
+          btn.textContent = isAdded ? "✓ В заявке" : "+ В заявку";
+          btn.addEventListener("click", function () {
+            if (selected.has(idx)) selected.delete(idx);
+            else selected.add(idx);
+            syncUI();
+          });
+          foot.appendChild(price);
+          foot.appendChild(btn);
+
+          card.appendChild(top);
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(foot);
+          servicesGrid.appendChild(card);
+        });
+      }
+
+      function renderChecklist() {
+        checklist.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const row = document.createElement("label");
+          row.className = "check-row";
+          const left = document.createElement("span");
+          left.className = "check-left";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = selected.has(idx);
+          cb.addEventListener("change", function () {
+            if (cb.checked) selected.add(idx);
+            else selected.delete(idx);
+            syncUI();
+          });
+          const title = document.createElement("span");
+          title.textContent = it.name;
+          left.appendChild(cb);
+          left.appendChild(title);
+
+          const pr = document.createElement("span");
+          pr.className = "check-price";
+          pr.textContent = it.price;
+          row.appendChild(left);
+          row.appendChild(pr);
+          checklist.appendChild(row);
+        });
+      }
+
+      function buildText() {
+        const lines = ["Заявка на запись (демо): " + BUSINESS_NAME + " (Казань)"];
+        lines.push("Филиал: " + activeBranch);
+        if (selected.size > 0) {
+          lines.push("");
+          lines.push("Выбранные услуги:");
+          selected.forEach(function (idx) {
+            lines.push("• " + services[idx].name + " (" + services[idx].price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя: " + (fName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (fContact.value.trim() || "не указан"));
+        lines.push("Дата / время: " + (fTime.value.trim() || "уточняется"));
+        if (fComment.value.trim()) lines.push("Комментарий: " + fComment.value.trim());
+        lines.push("Код демо: " + LEAD_ID);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        previewText.textContent = t;
+        botLink.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + LEAD_ID;
+        shareLink.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      function syncUI() {
+        headerCount.textContent = String(selected.size);
+        renderServices();
+        renderChecklist();
+        updatePreview();
+      }
+
+      branchTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          branchTabs.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          activeBranch = btn.getAttribute("data-branch");
+          updatePreview();
+        });
+      });
+
+      [fName, fContact, fTime, fComment].forEach(function (el) {
+        el.addEventListener("input", updatePreview);
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const t = buildText();
+        function done() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyMsg.textContent = "Текст заявки скопирован. Вставьте его в чат Telegram.";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = t;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyMsg.textContent = "Скопируйте текст вручную."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business_name}} — Демо-версия</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #25231f;
+      --secondary: #6b6358;
+      --accent: #8c6a4a;
+      --bg: #f6f3ee;
+      --surface: #fdfbf8;
+      --text: #1f1d1a;
+      --muted: #5e5850;
+      --border: #dfd8cd;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top demo notice */
+    .demo-banner {
+      background: var(--primary);
+      color: #f6f3ee;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 9px 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-monogram {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-cta {
+      border: 1px solid var(--primary);
+      padding: 10px 20px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: var(--primary);
+      color: var(--surface);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 20px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(40px, 5vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0 0 24px;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 0 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--surface);
+    }
+
+    .hero-meta {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      aspect-ratio: 4 / 5;
+      background: #e9e2d6;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding-top: 12px;
+      border-top: 1px solid rgba(37, 35, 31, 0.16);
+    }
+
+    /* Section base */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(32px, 3.6vw, 48px);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .section-note {
+      max-width: 380px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Values strip */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .value-card {
+      padding-top: 20px;
+      border-top: 1px solid var(--primary);
+    }
+
+    .value-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .value-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 26px;
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .value-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Catalog */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent);
+    }
+
+    .item-thumb {
+      aspect-ratio: 4 / 3;
+      background: #ede7dd;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .item-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .item-cat {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .item-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      flex: 1;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-price {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .btn-add {
+      padding: 9px 14px;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-add:hover,
+    .btn-add.is-added {
+      background: var(--primary);
+      color: var(--surface);
+    }
+
+    /* Request Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px;
+    }
+
+    .panel h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .selected-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .selected-empty {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .selected-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .selected-row-name {
+      color: var(--primary);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .qty-controls span {
+      min-width: 26px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 230px;
+      margin-bottom: 20px;
+    }
+
+    .builder-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .builder-actions .btn {
+      width: 100%;
+    }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .privacy-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 64px 0 40px;
+      background: var(--surface);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin: 0 0 12px;
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 14px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .socials-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .socials-list a {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .disclaimer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .builder-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid,
+      .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-inner {
+        min-height: 66px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+
+      .catalog-grid,
+      .values-grid,
+      .field-grid,
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="{{business_name}}">
+        <span class="brand-monogram" id="logoFallback">✦</span>
+        <img id="logoImg" class="brand-logo" src="" alt="{{business_name}}" style="display:none;" />
+        <span id="brandName">{{business_name}}</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#philosophy">Подход</a>
+        <a href="#collection">Услуги и позиции</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#request" class="header-cta" id="headerCta">{{cta}}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Индивидуальный сервис · {{address}}</p>
+          <h1 id="heroTitle">{{business_name}}</h1>
+          <p class="hero-desc" id="heroDesc">{{description}}</p>
+
+          <div class="hero-actions">
+            <a href="#request" class="btn btn-primary" id="heroCta">{{cta}}</a>
+            <a href="#collection" class="btn btn-outline">Смотреть позиции</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>Часы работы</strong>
+              <span id="metaHours">{{hours}}</span>
+            </div>
+            <div>
+              <strong>Контакт</strong>
+              <span id="metaPhone">{{phone}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual" aria-label="Визуальная карточка бренда">
+          <svg viewBox="0 0 400 500" width="100%" height="100%" role="img" aria-label="Нейтральная графическая заглушка">
+            <defs>
+              <linearGradient id="premGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ece5d9" />
+                <stop offset="100%" stop-color="#d8cec0" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="url(#premGrad)" />
+            <rect x="34" y="34" width="332" height="432" fill="none" stroke="#8c6a4a" stroke-opacity="0.35" />
+            <circle cx="200" cy="215" r="78" fill="none" stroke="#25231f" stroke-opacity="0.28" stroke-width="1" />
+            <circle cx="200" cy="215" r="52" fill="#f6f3ee" fill-opacity="0.65" />
+            <path d="M168 215 H232 M200 183 V247" stroke="#8c6a4a" stroke-width="1.2" />
+            <text x="200" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="#5e5850">ОБРАЗЕЦ ОФОРМЛЕНИЯ</text>
+          </svg>
+          <div class="visual-caption">
+            <span>Визуальный шаблон</span>
+            <span>Фото клиента подставляется</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="philosophy">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Внимание к деталям<br />и спокойный сервис</h2>
+          <p class="section-note">Без навязчивых всплывающих окон и онлайн-оплаты: выберите интересующие позиции и отправьте аккуратно оформленную заявку в Telegram.</p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-num">01</div>
+            <h3>Прозрачный выбор</h3>
+            <p>Описание услуг и ориентиры по стоимости собраны в спокойной, читаемой сетке.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-num">02</div>
+            <h3>Личный диалог</h3>
+            <p>Вы формируете текстовую заявку и напрямую согласовываете детали и время с представителем бизнеса.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-num">03</div>
+            <h3>Точность данных</h3>
+            <p>Актуальные цены, наличие и график подтверждаются при ответе. Никаких скрытых списаний на сайте.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Услуги и позиции</h2>
+          <p class="section-note">Нажмите «В заявку», чтобы добавить позицию в конструктор обращения. Список и цены редактируются под профиль бизнеса.</p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="request">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Конструктор заявки</h2>
+          <p class="section-note">Онлайн-оплата на странице отключена. Текст заявки формируется локально в вашем браузере и никуда автоматически не отправляется.</p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="panel">
+            <h3>Детали обращения</h3>
+            <p class="panel-sub">Заполните только то, что считаете нужным — предпросмотр справа обновится сразу.</p>
+
+            <div class="selected-list" id="selectedList"></div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="clientName">Ваше имя</label>
+                <input id="clientName" type="text" placeholder="Например, Анна" />
+              </div>
+              <div class="field">
+                <label for="clientContact">Телефон или @telegram</label>
+                <input id="clientContact" type="text" placeholder="+7 999 000-00-00" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clientAddress">Адрес / удобное время</label>
+              <input id="clientAddress" type="text" placeholder="Улица, дом или желаемый день и час" />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="clientComment">Комментарий</label>
+              <textarea id="clientComment" placeholder="Пожелания, вопросы по деталям или срокам"></textarea>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Предпросмотр заявки</h3>
+            <p class="panel-sub">Готовый текст для отправки в Telegram.</p>
+
+            <div class="preview-box" id="requestPreview" aria-live="polite"></div>
+
+            <div class="builder-actions">
+              <button type="button" class="btn btn-primary" id="copyBtn">Скопировать заявку</button>
+              <a class="btn btn-outline" id="tgBotLink" href="https://t.me/gem315432g_bot?start=demo_{{lead_id}}" target="_blank" rel="noopener noreferrer">Открыть в Telegram-боте</a>
+              <a class="btn btn-outline" id="tgShareLink" href="https://t.me/share/url?text=" target="_blank" rel="noopener noreferrer">Поделиться текстом в Telegram</a>
+            </div>
+            <div class="copy-feedback" id="copyFeedback" role="status"></div>
+            <p class="privacy-note">Данные формы не передаются на серверы. Вы сами копируете текст или открываете Telegram по ссылке.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand" id="footerBrand">{{business_name}}</p>
+          <p style="font-size:14px;color:var(--muted);max-width:340px;margin:0;">{{description}}</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <p id="footerPhone">Телефон: {{phone}}</p>
+          <p id="footerEmail">Email: {{email}}</p>
+          <p id="footerAddress">Адрес: {{address}}</p>
+          <p id="footerHours">График: {{hours}}</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ссылки и каналы</h4>
+          <a href="#collection">Услуги и позиции</a>
+          <a href="#request">Конструктор заявки</a>
+          <div class="socials-list" id="socialsList"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Токены структурированных данных (безопасно заменяются на JSON при генерации) -->
+  <script type="application/json" id="token-services">{{services}}</script>
+  <script type="application/json" id="token-products">{{products}}</script>
+  <script type="application/json" id="token-images">{{images}}</script>
+  <script type="application/json" id="token-socials">{{socials}}</script>
+  <script type="application/json" id="token-logo">{{logo_url}}</script>
+  <script type="application/json" id="token-lead-id">{{lead_id}}</script>
+
+  <script>
+    (function () {
+      const BOT_USERNAME = "gem315432g_bot";
+
+      function readRawToken(id) {
+        const el = document.getElementById(id);
+        return el ? el.textContent.trim() : "";
+      }
+
+      function isTokenPlaceholder(val) {
+        return !val || /^\{\{[^}]+\}\}$/.test(val);
+      }
+
+      function parseJsonToken(id, fallback) {
+        const raw = readRawToken(id);
+        if (isTokenPlaceholder(raw)) return fallback;
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function cleanText(val, fallback) {
+        return isTokenPlaceholder(val) ? fallback : val;
+      }
+
+      const rawLeadId = readRawToken("token-lead-id");
+      const safeLeadSlug = isTokenPlaceholder(rawLeadId)
+        ? "preview"
+        : rawLeadId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "preview";
+
+      const displayBusiness = cleanText(
+        document.getElementById("brandName").textContent.trim(),
+        "Ателье / Сервис (демо)"
+      );
+      const displayCta = cleanText(
+        document.getElementById("heroCta").textContent.trim(),
+        "Оформить заявку"
+      );
+
+      // Apply safe fallbacks for unreplaced visual tokens
+      document.getElementById("brandName").textContent = displayBusiness;
+      document.getElementById("heroTitle").textContent = displayBusiness;
+      document.getElementById("footerBrand").textContent = displayBusiness;
+      document.getElementById("heroCta").textContent = displayCta;
+      document.getElementById("headerCta").textContent = displayCta;
+
+      const heroDescEl = document.getElementById("heroDesc");
+      if (isTokenPlaceholder(heroDescEl.textContent.trim())) {
+        heroDescEl.textContent = "Спокойное представление услуг и позиций бренда. Оставьте текстовую заявку без онлайн-оплаты, чтобы уточнить детали и удобное время.";
+      }
+
+      ["metaHours", "metaPhone"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (isTokenPlaceholder(el.textContent.trim())) {
+          el.textContent = "уточняется";
+        }
+      });
+
+      // Logo URL
+      const rawLogo = readRawToken("token-logo");
+      const parsedLogo = parseJsonToken("token-logo", rawLogo);
+      const logoUrl = typeof parsedLogo === "string" ? parsedLogo.trim() : "";
+      if (logoUrl && !isTokenPlaceholder(logoUrl) && /^https?:\/\//i.test(logoUrl)) {
+        const logoImg = document.getElementById("logoImg");
+        logoImg.src = logoUrl;
+        logoImg.style.display = "block";
+        document.getElementById("logoFallback").style.display = "none";
+      }
+
+      // Hero image if public URL provided
+      const images = parseJsonToken("token-images", []);
+      if (Array.isArray(images) && images.length > 0 && /^https?:\/\//i.test(images[0])) {
+        const hv = document.getElementById("heroVisual");
+        hv.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = images[0];
+        img.alt = displayBusiness;
+        hv.appendChild(img);
+      }
+
+      // Social links
+      const socials = parseJsonToken("token-socials", []);
+      const socialsContainer = document.getElementById("socialsList");
+      if (Array.isArray(socials) && socials.length > 0) {
+        socials.forEach(function (s) {
+          const url = typeof s === "string" ? s : (s && s.url);
+          const label = (s && s.label) || "Канал";
+          if (url && /^https?:\/\//i.test(url)) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = label;
+            socialsContainer.appendChild(a);
+          }
+        });
+      }
+
+      // Default neutral catalog items if tokens are not replaced yet
+      const defaultItems = [
+        { name: "Первичная консультация", description: "Разбор задачи, ответы на вопросы и предварительный расчёт.", price: "уточняется", category: "Сервис" },
+        { name: "Базовый пакет", description: "Основная услуга или позиция каталога. Точный состав согласовывается в чате.", price: "уточняется", category: "Позиция" },
+        { name: "Индивидуальный заказ", description: "Подбор параметров под ваш запрос и желаемые сроки.", price: "уточняется", category: "Индивидуально" }
+      ];
+
+      const services = parseJsonToken("token-services", []);
+      const products = parseJsonToken("token-products", []);
+      const mergedItems = []
+        .concat(Array.isArray(services) ? services.map(function (i) { return normalizeItem(i, "Услуга"); }) : [])
+        .concat(Array.isArray(products) ? products.map(function (i) { return normalizeItem(i, "Позиция"); }) : []);
+
+      const catalog = mergedItems.length > 0 ? mergedItems : defaultItems;
+
+      function normalizeItem(item, fallbackCat) {
+        if (typeof item === "string") {
+          return { name: item, description: "Подробности и наличие уточняются при обращении.", price: "уточняется", category: fallbackCat };
+        }
+        return {
+          name: item.name || item.title || "Позиция",
+          description: item.description || item.desc || "Подробности и наличие уточняются при обращении.",
+          price: item.price !== undefined && item.price !== null && item.price !== "" ? String(item.price) : "уточняется",
+          category: item.category || fallbackCat
+        };
+      }
+
+      const state = new Map();
+      const catalogGrid = document.getElementById("catalogGrid");
+
+      function createCardSvg(index) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 320 240");
+        svg.setAttribute("width", "100%");
+        svg.setAttribute("height", "100%");
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("width", "320");
+        rect.setAttribute("height", "240");
+        rect.setAttribute("fill", index % 2 === 0 ? "#ede7dd" : "#e5ddd1");
+        svg.appendChild(rect);
+        const frame = document.createElementNS(ns, "rect");
+        frame.setAttribute("x", "22");
+        frame.setAttribute("y", "22");
+        frame.setAttribute("width", "276");
+        frame.setAttribute("height", "196");
+        frame.setAttribute("fill", "none");
+        frame.setAttribute("stroke", "#8c6a4a");
+        frame.setAttribute("stroke-opacity", "0.35");
+        svg.appendChild(frame);
+        const circle = document.createElementNS(ns, "circle");
+        circle.setAttribute("cx", "160");
+        circle.setAttribute("cy", "120");
+        circle.setAttribute("r", "42");
+        circle.setAttribute("fill", "none");
+        circle.setAttribute("stroke", "#25231f");
+        circle.setAttribute("stroke-opacity", "0.28");
+        svg.appendChild(circle);
+        return svg;
+      }
+
+      function renderCatalog() {
+        catalogGrid.innerHTML = "";
+        catalog.forEach(function (item, idx) {
+          const card = document.createElement("article");
+          card.className = "item-card";
+
+          const thumb = document.createElement("div");
+          thumb.className = "item-thumb";
+          thumb.appendChild(createCardSvg(idx));
+
+          const body = document.createElement("div");
+          body.className = "item-body";
+
+          const cat = document.createElement("span");
+          cat.className = "item-cat";
+          cat.textContent = item.category;
+
+          const title = document.createElement("h3");
+          title.className = "item-title";
+          title.textContent = item.name;
+
+          const desc = document.createElement("p");
+          desc.className = "item-desc";
+          desc.textContent = item.description;
+
+          const footer = document.createElement("div");
+          footer.className = "item-footer";
+
+          const price = document.createElement("span");
+          price.className = "item-price";
+          price.textContent = item.price;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-add";
+          btn.dataset.idx = String(idx);
+          const qty = state.get(idx) || 0;
+          btn.textContent = qty > 0 ? "В заявке (" + qty + ")" : "+ В заявку";
+          if (qty > 0) btn.classList.add("is-added");
+
+          btn.addEventListener("click", function () {
+            state.set(idx, (state.get(idx) || 0) + 1);
+            renderCatalog();
+            renderSelected();
+            updatePreview();
+          });
+
+          footer.appendChild(price);
+          footer.appendChild(btn);
+          body.appendChild(cat);
+          body.appendChild(title);
+          body.appendChild(desc);
+          body.appendChild(footer);
+          card.appendChild(thumb);
+          card.appendChild(body);
+          catalogGrid.appendChild(card);
+        });
+      }
+
+      const selectedList = document.getElementById("selectedList");
+
+      function renderSelected() {
+        selectedList.innerHTML = "";
+        if (state.size === 0) {
+          const empty = document.createElement("div");
+          empty.className = "selected-empty";
+          empty.textContent = "Пока ничего не выбрано. Вы можете добавить позиции выше или просто описать запрос в комментарии.";
+          selectedList.appendChild(empty);
+          return;
+        }
+        state.forEach(function (qty, idx) {
+          const item = catalog[idx];
+          const row = document.createElement("div");
+          row.className = "selected-row";
+
+          const name = document.createElement("span");
+          name.className = "selected-row-name";
+          name.textContent = item.name + " (" + item.price + ")";
+
+          const ctrls = document.createElement("div");
+          ctrls.className = "qty-controls";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", "Уменьшить количество");
+          minus.addEventListener("click", function () {
+            if (qty <= 1) state.delete(idx);
+            else state.set(idx, qty - 1);
+            renderCatalog();
+            renderSelected();
+            updatePreview();
+          });
+
+          const count = document.createElement("span");
+          count.textContent = String(qty);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", "Увеличить количество");
+          plus.addEventListener("click", function () {
+            state.set(idx, qty + 1);
+            renderCatalog();
+            renderSelected();
+            updatePreview();
+          });
+
+          ctrls.appendChild(minus);
+          ctrls.appendChild(count);
+          ctrls.appendChild(plus);
+          row.appendChild(name);
+          row.appendChild(ctrls);
+          selectedList.appendChild(row);
+        });
+      }
+
+      const nameInput = document.getElementById("clientName");
+      const contactInput = document.getElementById("clientContact");
+      const addressInput = document.getElementById("clientAddress");
+      const commentInput = document.getElementById("clientComment");
+      const previewBox = document.getElementById("requestPreview");
+      const tgBotLink = document.getElementById("tgBotLink");
+      const tgShareLink = document.getElementById("tgShareLink");
+
+      function buildRequestText() {
+        const lines = ["Заявка (демо): " + displayBusiness];
+        if (state.size > 0) {
+          lines.push("");
+          lines.push("Выбранные позиции:");
+          state.forEach(function (qty, idx) {
+            const item = catalog[idx];
+            lines.push("• " + item.name + " × " + qty + " (" + item.price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя: " + (nameInput.value.trim() || "не указано"));
+        lines.push("Контакт: " + (contactInput.value.trim() || "не указан"));
+        lines.push("Адрес / время: " + (addressInput.value.trim() || "уточняется"));
+        if (commentInput.value.trim()) {
+          lines.push("Комментарий: " + commentInput.value.trim());
+        }
+        lines.push("");
+        lines.push("Код демо: " + safeLeadSlug);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const text = buildRequestText();
+        previewBox.textContent = text;
+        tgBotLink.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + encodeURIComponent(safeLeadSlug);
+        tgShareLink.href = "https://t.me/share/url?text=" + encodeURIComponent(text);
+      }
+
+      [nameInput, contactInput, addressInput, commentInput].forEach(function (el) {
+        el.addEventListener("input", updatePreview);
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      copyBtn.addEventListener("click", function () {
+        const text = buildRequestText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showCopied();
+          } catch (e) {
+            copyFeedback.textContent = "Не удалось скопировать автоматически — выделите текст выше.";
+          }
+          document.body.removeChild(ta);
+        }
+        function showCopied() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyFeedback.textContent = "Текст заявки скопирован. Вставьте его в чат Telegram.";
+          setTimeout(function () {
+            copyBtn.textContent = "Скопировать заявку";
+          }, 2200);
+        }
+      });
+
+      renderCatalog();
+      renderSelected();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>

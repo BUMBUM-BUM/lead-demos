@@ -4,8 +4,8 @@
                   "qualified":  6,
                   "demos_built":  6,
                   "qa_passed":  6,
-                  "outreach_ready":  5,
-                  "sent":  1,
+                  "outreach_ready":  4,
+                  "sent":  2,
                   "replies":  0,
                   "dialogs":  0,
                   "paid":  0
@@ -35,7 +35,7 @@
                                           "https://orgs.biz"
                                       ],
                       "icp_score":  96,
-                      "status":  "outreach_ready",
+                      "status":  "sent_manually",
                       "template":  "apparel",
                       "preferred_channel":  "telegram",
                       "needs_review":  true,

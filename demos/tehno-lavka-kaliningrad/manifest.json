@@ -1,0 +1,11 @@
+{
+  "lead_id": "tehno-lavka-kaliningrad",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/",
+  "repo_path": "demos/tehno-lavka-kaliningrad/",
+  "mockup_desktop": "mockups/tehno-lavka-kaliningrad/desktop.png",
+  "mockup_mobile": "mockups/tehno-lavka-kaliningrad/mobile.png",
+  "qa_status": "pending",
+  "errors": [],
+  "built_at": "2026-12-29T13:14:00Z"
+}

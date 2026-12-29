@@ -16,6 +16,7 @@
       --accent-2: #1d4ed8;
       --ok: #22c55e;
       --warn: #f59e0b;
+      --bad: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,237 +27,62 @@
       min-height: 100vh;
       padding: 28px 18px 60px;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(59,130,246,.16);
-      border: 1px solid rgba(59,130,246,.35);
-      color: #bfdbfe;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(59,130,246,.16); border: 1px solid rgba(59,130,246,.35); color: #bfdbfe; font-size: 12px; font-weight: 600; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
     h1 { font-size: clamp(24px, 3vw, 34px); margin: 10px 0 6px; letter-spacing: -.02em; }
-    .subtitle { color: var(--muted); margin: 0; font-size: 14px; max-width: 720px; line-height: 1.5; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 14px; max-width: 760px; line-height: 1.5; }
     .actions-top { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color .15s, background .15s, transform .1s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
     .btn:hover { border-color: var(--accent); background: #1d3152; }
-    .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--accent-2); border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent); }
     .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin: 22px 0 26px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin: 22px 0 24px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
     .stat .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
     .stat .val { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 18px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .filters input, .filters select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13px;
-      outline: none;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .filters input, .filters select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; outline: none; }
     .filters input { flex: 1 1 240px; }
-    .filters input:focus, .filters select:focus { border-color: var(--accent); }
-    .lead-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
-      display: grid;
-      grid-template-columns: 1.05fr 1.25fr 1.1fr;
-      gap: 18px;
-    }
-    @media (max-width: 1080px) {
-      .lead-card { grid-template-columns: 1fr; }
-    }
-    .col {
-      background: rgba(8,17,31,.45);
-      border: 1px solid rgba(37,56,88,.8);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .lead-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px; }
-    .lead-name { font-size: 20px; font-weight: 800; margin: 0; }
-    .lead-meta { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
+    .lead-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 20px; display: grid; grid-template-columns: 1.05fr 1.2fr 1.15fr; gap: 16px; }
+    @media (max-width: 1100px) { .lead-card { grid-template-columns: 1fr; } }
+    .col { background: rgba(8,17,31,.45); border: 1px solid rgba(37,56,88,.8); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 11px; }
+    .lead-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px; }
+    .lead-name { font-size: 19px; font-weight: 800; margin: 0; }
+    .lead-meta { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
     .pill-ok { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
     .pill-warn { background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+    .pill-bad { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
     .pill-blue { background: rgba(59,130,246,.16); color: #93c5fd; border: 1px solid rgba(59,130,246,.35); }
-    .kv { display: grid; grid-template-columns: 100px 1fr; gap: 6px 10px; font-size: 13px; line-height: 1.45; }
+    .kv { display: grid; grid-template-columns: 92px 1fr; gap: 5px 10px; font-size: 12.5px; line-height: 1.45; }
     .kv .k { color: var(--muted); }
     .kv .v { word-break: break-word; }
-    .copy-inline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: #bfdbfe;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 11px;
-      cursor: pointer;
-      margin-left: 6px;
-    }
-    .copy-inline:hover { border-color: var(--accent); color: #fff; }
     .mockups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mock-thumb {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070d18;
-      display: flex;
-      flex-direction: column;
-    }
+    .mock-thumb { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #070d18; }
     .mock-thumb img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
-    .mock-thumb .cap {
-      padding: 7px 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .mock-thumb .cap { padding: 6px 9px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .mock-thumb a { color: #93c5fd; text-decoration: none; font-weight: 600; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .tab { padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer; }
     .tab.active { background: var(--accent-2); border-color: var(--accent); color: #fff; }
-    .msg-box {
-      width: 100%;
-      min-height: 170px;
-      background: var(--bg);
-      color: #e5eef9;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 12.5px;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #93c5fd; margin: 0; }
-    .note {
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(245,158,11,.08);
-      border: 1px solid rgba(245,158,11,.25);
-      border-radius: 9px;
-      padding: 8px 10px;
-      line-height: 1.45;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-top: 28px;
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 13px; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid rgba(37,56,88,.6); text-align: left; vertical-align: top; }
+    .msg-box { width: 100%; min-height: 180px; background: var(--bg); color: #e5eef9; border: 1px solid var(--border); border-radius: 10px; padding: 11px; font-family: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #93c5fd; margin: 0; }
+    .signal-box { font-size: 12px; color: #dbeafe; background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28); border-radius: 9px; padding: 8px 10px; line-height: 1.45; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin-top: 26px; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 12.5px; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid rgba(37,56,88,.6); text-align: left; vertical-align: top; }
     th { color: #bfdbfe; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: rgba(8,17,31,.55); }
-    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
-    .tpl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .15s;
-    }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .tpl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-decoration: none; color: inherit; }
     .tpl-card:hover { border-color: var(--accent); }
     .tpl-card strong { display: block; margin-bottom: 4px; }
     .tpl-card span { font-size: 12px; color: var(--muted); }
     footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #14532d;
-      color: #dcfce7;
-      border: 1px solid #22c55e;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .2s, transform .2s;
-      pointer-events: none;
-      z-index: 99;
-    }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #14532d; color: #dcfce7; border: 1px solid #22c55e; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 99; }
     .toast.show { opacity: 1; transform: translateY(0); }
     a.clean-link { color: #93c5fd; text-decoration: none; font-weight: 600; }
     a.clean-link:hover { text-decoration: underline; }
@@ -266,9 +92,9 @@
   <div class="wrap">
     <div class="topbar">
       <div>
-        <span class="badge"><span class="dot"></span>ArchAgent • Рабочий центр отправки</span>
+        <span class="badge"><span class="dot"></span>ArchAgent • Рабочий центр отправки (6 лидов)</span>
         <h1>Лиды, демо-сайты, мокапы и сообщения</h1>
-        <p class="subtitle">Всё в одном месте для ручной отправки: контакты, презентационные мокапы, тексты для Telegram / WhatsApp / VK, HTML-письмо и статистика воронки. Автоотправка отключена.</p>
+        <p class="subtitle">Отсортировано по приоритету и реальным сигналам боли/перегруза ЛС: сверху — самые горячие (`low risk`), ниже — средний и высокий риск из-за агрегаторов. Все каналы связи (TG, WA, Email, IG, VK), презентационные мокапы, HTML-письма и тексты в одном месте.</p>
       </div>
       <div class="actions-top">
         <a class="btn btn-primary" href="./data/dashboard.html">Открыть таблицу лидов →</a>
@@ -280,30 +106,32 @@
     <div class="stats-grid" id="statsGrid"></div>
 
     <div class="filters">
-      <input id="searchInput" type="search" placeholder="Поиск по названию, городу, телефону или нише..." />
+      <input id="searchInput" type="search" placeholder="Поиск по названию, городу, нише или сигналу..." />
+      <select id="riskFilter">
+        <option value="all">Все уровни риска</option>
+        <option value="low">low risk (Приоритет №1)</option>
+        <option value="medium">medium risk</option>
+        <option value="high">high risk</option>
+      </select>
       <select id="statusFilter">
         <option value="all">Все статусы</option>
         <option value="outreach_ready">outreach_ready</option>
-        <option value="demo_ready">demo_ready</option>
         <option value="sent_manually">sent_manually</option>
-        <option value="replied">replied</option>
-        <option value="dialog">dialog</option>
-        <option value="paid">paid</option>
       </select>
       <span style="color:var(--muted);font-size:12px" id="resultCount"></span>
     </div>
 
     <div id="leadsContainer"></div>
 
-    <h2 style="font-size:16px;margin:30px 0 8px;color:#dbeafe">Компактная сводка воронки</h2>
+    <h2 style="font-size:16px;margin:28px 0 8px;color:#dbeafe">Компактная сводка воронки</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Лид / город</th>
             <th>Статус</th>
-            <th>ICP</th>
-            <th>Контакты</th>
+            <th>Риск / ICP</th>
+            <th>Каналы связи</th>
             <th>Демо / мокапы</th>
             <th>Email HTML</th>
             <th>Шаблон</th>
@@ -313,12 +141,12 @@
       </table>
     </div>
 
-    <h2 style="font-size:16px;margin:30px 0 6px;color:#dbeafe">5 базовых шаблонов</h2>
+    <h2 style="font-size:16px;margin:28px 0 6px;color:#dbeafe">5 базовых шаблонов</h2>
     <div class="tpl-grid">
       <a class="tpl-card" href="./templates/premium/"><strong>premium</strong><span>Премиум / люкс</span></a>
-      <a class="tpl-card" href="./templates/services/"><strong>services</strong><span>Услуги / ремонт / клининг</span></a>
-      <a class="tpl-card" href="./templates/food/"><strong>food</strong><span>Кафе / кулинария / доставка</span></a>
-      <a class="tpl-card" href="./templates/apparel/"><strong>apparel</strong><span>Одежда / retail</span></a>
+      <a class="tpl-card" href="./templates/services/"><strong>services</strong><span>Услуги / ремонт / барбер</span></a>
+      <a class="tpl-card" href="./templates/food/"><strong>food</strong><span>Кафе / кондитерская / доставка</span></a>
+      <a class="tpl-card" href="./templates/apparel/"><strong>apparel</strong><span>Одежда / шоурумы</span></a>
       <a class="tpl-card" href="./templates/utility/"><strong>utility</strong><span>Канцелярия / товары для дома</span></a>
     </div>
 
@@ -329,64 +157,8 @@
 
   <div class="toast" id="toast">Скопировано</div>
 
-  <script id="fallback-data" type="application/json">
-  {
-    "stats": {
-      "leads_found": 3,
-      "qualified": 1,
-      "demos_built": 1,
-      "qa_passed": 1,
-      "outreach_ready": 0,
-      "sent": 1,
-      "replies": 0,
-      "dialogs": 0,
-      "paid": 0
-    },
-    "leads": [
-      {
-        "lead_id": "tehno-lavka-kaliningrad",
-        "business_name": "Техно-Лавка",
-        "niche": "services",
-        "city": "Калининград",
-        "address": "ул. Киевская, 71В (Московский район, ориентир — Киевский сквер / ост. «КДЦ»)",
-        "email": null,
-        "hours": "ежедневно с 10:00 до 20:00",
-        "channels": {
-          "telegram": "https://telegram.me/+79633518239",
-          "whatsapp": "https://wa.me/79633518239",
-          "email": null,
-          "instagram": null,
-          "vk": null
-        },
-        "source_urls": [
-          "https://technolavka.clients.site",
-          "https://yandex.ru/maps/org/58617822810",
-          "https://2gis.ru/kaliningrad/"
-        ],
-        "icp_score": 92,
-        "status": "sent_manually",
-        "template": "services",
-        "preferred_channel": "telegram",
-        "needs_review": true,
-        "demo_path": "./demos/tehno-lavka-kaliningrad/",
-        "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/",
-        "mockup_desktop": "./mockups/tehno-lavka-kaliningrad/desktop.png",
-        "mockup_mobile": "./mockups/tehno-lavka-kaliningrad/mobile.png",
-        "email_html": "./outreach/tehno-lavka-kaliningrad/email.html",
-        "social_txt": "./outreach/tehno-lavka-kaliningrad/social.txt",
-        "messages": {
-          "telegram_main": "Здравствуйте! Увидел «Техно-Лавка» и заметил главную точку роста: у вас нет собственного сайта. Его создание откроет дополнительный канал для новых клиентов (включая поиск Google и Яндекс) и значительно упростит работу с большим потоком однотипных запросов.\n\nСобрал под вашу мастерскую концепт с реальными услугами, ценами и удобной текстовой заявкой в Telegram (без онлайн-оплаты и комиссий).\n\nПосмотреть: [Демо-сайт «Техно-Лавка»](https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/)\n\nТакже прикрепил два превью (компьютер и телефон). Напишите, если хотите обсудить запуск (сайт, хостинг, домен и ограниченный период правок — далее по договорённости).",
-          "telegram_link": "Здравствуйте! Увидел «Техно-Лавка» на Яндекс.Картах (5.0, «Хорошее место», ул. Киевская, 71В). Собрал для вас черновой пример отдельного сайта с заявкой в Telegram (без оплаты и комиссий) и возможностью запуска в поиск Google и Яндекс для привлечения клиентов рядом.\n\nОткрыть демо-версию: [Демо-сайт «Техно-Лавка»](https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/)\n\nЕсли заинтересует — обсудим запуск (сайт, хостинг, домен и ограниченный период правок, далее по договорённости).",
-          "whatsapp": "Добрый день! Нашёл «Техно-Лавка» на Яндекс.Картах (рейтинг 5.0, знак «Хорошее место», ул. Киевская, 71В) и заметил, что нет отдельного сайта. Сделал для вас наглядное превью демо-страницы с услугами, графиком и текстовой заявкой в Telegram (без сложной оплаты и комиссий).\n\nОтдельный сайт также можно подключить к поиску Google и Яндекс — для ремонта техники это полезный канал заявок от клиентов поблизости.\n\nМогу прислать сюда превью и ссылку, чтобы вы спокойно посмотрели.",
-          "vk": "Здравствуйте! Увидел «Техно-Лавка» в Калининграде (5.0 на Яндекс.Картах, ~50–60 оценок, Московский район). Подготовил черновой вариант сайта специально под вашу мастерскую — с удобным списком услуг и формой заявки в Telegram.\n\nПлюс такой сайт можно подключить к поиску Google и Яндекс, чтобы клиенты из района находили вас напрямую.\n\nНапишите, если удобно — скину два превью и ссылку на демо."
-        }
-      }
-    ]
-  }
-  </script>
-
   <script>
-    const FALLBACK = JSON.parse(document.getElementById("fallback-data").textContent);
+    let DATA = { stats: {}, leads: [] };
     const toast = document.getElementById("toast");
 
     function showToast(msg) {
@@ -410,17 +182,19 @@
       }
     }
 
-    function escapeHtml(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function riskPill(r) {
+      if (r === "low") return `<span class="pill pill-ok">risk: low</span>`;
+      if (r === "medium") return `<span class="pill pill-warn">risk: medium</span>`;
+      return `<span class="pill pill-bad">risk: high</span>`;
     }
 
     function renderStats(stats) {
       const items = [
-        ["Найдено лидов", stats.leads_found ?? 0],
+        ["Найдено (всего)", stats.leads_found ?? 0],
         ["Квалифицировано", stats.qualified ?? 0],
         ["Демо собрано", stats.demos_built ?? 0],
         ["QA passed", stats.qa_passed ?? 0],
@@ -430,151 +204,155 @@
         ["Оплат", stats.paid ?? 0]
       ];
       document.getElementById("statsGrid").innerHTML = items
-        .map(([l, v]) => `<div class="stat"><div class="label">${escapeHtml(l)}</div><div class="val">${escapeHtml(v)}</div></div>`)
+        .map(([l, v]) => `<div class="stat"><div class="label">${esc(l)}</div><div class="val">${esc(v)}</div></div>`)
         .join("");
     }
 
-    function renderLeads(leads) {
+    function chanBtn(label, href) {
+      if (!href) return `<span class="btn btn-sm" style="opacity:.4;cursor:default">${label}: нет</span>`;
+      return `<a class="btn btn-sm" href="${esc(href)}" target="_blank" rel="noopener">${label} →</a>`;
+    }
+
+    function renderLeads() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const st = document.getElementById("statusFilter").value;
-      const filtered = leads.filter(l => {
-        const hay = `${l.business_name} ${l.city} ${l.niche} ${l.phone || ""} ${l.address || ""}`.toLowerCase();
-        const matchQ = !q || hay.includes(q);
-        const matchSt = st === "all" || l.status === st;
-        return matchQ && matchSt;
+      const rf = document.getElementById("riskFilter").value;
+      const sf = document.getElementById("statusFilter").value;
+      const filtered = (DATA.leads || []).filter(l => {
+        const hay = `${l.business_name} ${l.city} ${l.niche} ${l.signal_verdict || ""} ${l.address || ""}`.toLowerCase();
+        return (!q || hay.includes(q)) && (rf === "all" || l.interest_risk === rf) && (sf === "all" || l.status === sf);
       });
-      document.getElementById("resultCount").textContent = `Показано: ${filtered.length} из ${leads.length}`;
+      document.getElementById("resultCount").textContent = `Показано: ${filtered.length} из ${DATA.leads.length}`;
 
       const box = document.getElementById("leadsContainer");
-      box.innerHTML = filtered.map((l, idx) => {
-        const hasEmail = Boolean(l.email);
-        const msgs = l.messages || {};
-        const firstTab = "telegram_main";
+      box.innerHTML = filtered.map(l => {
+        const c = l.channels || {};
+        const hasEmail = Boolean(c.email);
+        const m = l.messages || {};
         return `
-        <article class="lead-card" data-idx="${idx}">
+        <article class="lead-card">
           <div class="col">
             <div class="lead-head">
               <div>
-                <h2 class="lead-name">${escapeHtml(l.business_name)}</h2>
-                <p class="lead-meta">${escapeHtml(l.city)} · ${escapeHtml(l.niche)} · шаблон ${escapeHtml(l.template)}</p>
+                <h2 class="lead-name">${esc(l.business_name)}</h2>
+                <p class="lead-meta">${esc(l.city)} · ${esc(l.niche)} · шаблон ${esc(l.template)}</p>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <span class="pill pill-ok">${escapeHtml(l.status)}</span>
-                <span class="pill pill-blue">ICP ${escapeHtml(l.icp_score)}/100</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                <span class="pill ${l.status==="sent_manually"?"pill-blue":"pill-ok"}">${esc(l.status)}</span>
+                ${riskPill(l.interest_risk)}
+                <span class="pill pill-blue">ICP ${esc(l.icp_score)}</span>
               </div>
             </div>
-            <p class="section-title">Каналы связи и соцсети (без звонков)</p>
+            <div class="signal-box"><strong>Аудит сигналов:</strong> ${esc(l.signal_verdict || "—")}</div>
+            <p class="section-title">Каналы связи (без звонков)</p>
             <div class="row-btns">
-              ${(l.channels && l.channels.telegram) ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(l.channels.telegram)}" target="_blank" rel="noopener">Telegram →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Telegram: нет</span>`}
-              ${(l.channels && l.channels.whatsapp) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.whatsapp)}" target="_blank" rel="noopener">WhatsApp →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">WhatsApp: нет</span>`}
-              ${(l.channels && l.channels.email) ? `<a class="btn btn-sm" href="mailto:${escapeHtml(l.channels.email)}">Email →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Email: нет</span>`}
-              ${(l.channels && l.channels.instagram) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.instagram)}" target="_blank" rel="noopener">Instagram →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Instagram: нет</span>`}
-              ${(l.channels && l.channels.vk) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.vk)}" target="_blank" rel="noopener">VK →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">VK: нет</span>`}
+              ${c.telegram ? `<a class="btn btn-primary btn-sm" href="${esc(c.telegram)}" target="_blank" rel="noopener">Telegram →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Telegram: нет</span>`}
+              ${chanBtn("WhatsApp", c.whatsapp)}
+              ${hasEmail ? `<a class="btn btn-sm" href="mailto:${esc(c.email)}">Email →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Email: нет</span>`}
+              ${chanBtn("Instagram", c.instagram)}
+              ${chanBtn("VK", c.vk)}
             </div>
             <div class="kv">
-              <div class="k">Приоритет</div>
-              <div class="v"><strong style="color:#86efac">${escapeHtml(l.preferred_channel || "—")}</strong></div>
-              <div class="k">График</div>
-              <div class="v">${escapeHtml(l.hours || "уточняется")}</div>
-              <div class="k">Адрес</div>
-              <div class="v">${escapeHtml(l.address || "уточняется")}</div>
-              <div class="k">Источники</div>
-              <div class="v">${(l.source_urls || []).map((u, i) => `<a class="clean-link" href="${escapeHtml(u)}" target="_blank" rel="noopener">Карточка ${i + 1}</a>`).join(" · ")}</div>
+              <div class="k">Приоритет</div><div class="v">${esc(l.preferred_channel || "—")}</div>
+              <div class="k">График</div><div class="v">${esc(l.hours || "уточняется")}</div>
+              <div class="k">Адрес</div><div class="v">${esc(l.address || "уточняется")}</div>
+              <div class="k">Источники</div><div class="v">${(l.source_urls||[]).slice(0,3).map((u,i)=>`<a class="clean-link" href="${esc(u)}" target="_blank" rel="noopener">Карточка ${i+1}</a>`).join(" · ")}</div>
             </div>
-            ${l.needs_review ? `<div class="note"><strong>needs_review:</strong> перед отправкой проверьте канал связи${hasEmail ? "" : " (email отсутствует)"} и прикрепите мокапы вручную.</div>` : ""}
           </div>
 
           <div class="col">
             <p class="section-title">Демо-сайт и презентационные мокапы</p>
             <div class="row-btns">
-              <a class="btn btn-primary btn-sm" href="${escapeHtml(l.demo_path)}" target="_blank" rel="noopener">Открыть демо-сайт →</a>
-              <button class="btn btn-sm" data-copy="${escapeHtml(l.demo_url)}" data-label="Ссылка на демо скопирована">Копировать ссылку (скрыто)</button>
+              <a class="btn btn-primary btn-sm" href="${esc(l.demo_path)}" target="_blank" rel="noopener">Открыть демо-сайт →</a>
+              <button class="btn btn-sm" data-copy="${esc(l.demo_url)}" data-label="Ссылка на демо скопирована">Копировать ссылку</button>
             </div>
             <div class="mockups-grid">
               <div class="mock-thumb">
-                <img src="${escapeHtml(l.mockup_desktop)}" alt="Мокап desktop для ${escapeHtml(l.business_name)}" loading="lazy" />
-                <div class="cap"><span>Desktop</span><a href="${escapeHtml(l.mockup_desktop)}" target="_blank" rel="noopener">Открыть</a></div>
+                <img src="${esc(l.mockup_desktop)}" alt="Desktop ${esc(l.business_name)}" loading="lazy" />
+                <div class="cap"><span>Desktop</span><a href="${esc(l.mockup_desktop)}" target="_blank" rel="noopener">Открыть</a></div>
               </div>
               <div class="mock-thumb">
-                <img src="${escapeHtml(l.mockup_mobile)}" alt="Мокап mobile для ${escapeHtml(l.business_name)}" loading="lazy" />
-                <div class="cap"><span>Mobile</span><a href="${escapeHtml(l.mockup_mobile)}" target="_blank" rel="noopener">Открыть</a></div>
+                <img src="${esc(l.mockup_mobile)}" alt="Mobile ${esc(l.business_name)}" loading="lazy" />
+                <div class="cap"><span>Mobile</span><a href="${esc(l.mockup_mobile)}" target="_blank" rel="noopener">Открыть</a></div>
               </div>
             </div>
-            <p class="section-title" style="margin-top:4px">HTML-письмо для почты</p>
+            <p class="section-title">HTML-письмо для почты</p>
             <div class="row-btns">
-              <a class="btn btn-sm" href="${escapeHtml(l.email_html)}" target="_blank" rel="noopener">${hasEmail ? "Открыть письмо email.html" : "Предпросмотр email.html (если найдётся почта)"}</a>
-              <button class="btn btn-sm" data-copy-file="${escapeHtml(l.email_html)}">Копировать HTML</button>
+              <a class="btn btn-sm" href="${esc(l.email_html)}" target="_blank" rel="noopener">${hasEmail ? "Открыть письмо email.html" : "Предпросмотр email.html"}</a>
+              <button class="btn btn-sm" data-copy-file="${esc(l.email_html)}">Копировать HTML</button>
             </div>
-            <div style="font-size:11.5px;color:var(--muted)">Совет: чтобы не показывать клиенту сырой адрес github.io, отправляйте мокапы картинками или используйте скрытую ссылку-анкор.</div>
           </div>
 
           <div class="col">
-            <p class="section-title">Рекомендуемые сообщения (без цены)</p>
-            <div class="tabs" data-lead="${escapeHtml(l.lead_id)}">
-              <button class="tab active" data-tab="telegram_main">TG (основное + анкор)</button>
-              <button class="tab" data-tab="telegram_link">TG (короткое)</button>
+            <p class="section-title">Коммерческое предложение (без цены)</p>
+            <div class="tabs" data-lead="${esc(l.lead_id)}">
+              <button class="tab active" data-tab="telegram_main">TG (+ анкор)</button>
               <button class="tab" data-tab="whatsapp">WhatsApp</button>
               <button class="tab" data-tab="vk">VK</button>
+              <button class="tab" data-tab="instagram">Instagram</button>
             </div>
-            <textarea class="msg-box" readonly data-msg-for="${escapeHtml(l.lead_id)}">${escapeHtml(msgs[firstTab] || "")}</textarea>
+            <textarea class="msg-box" readonly data-msg-for="${esc(l.lead_id)}">${esc(m.telegram_main || "")}</textarea>
             <div class="row-btns">
-              <button class="btn btn-primary btn-sm" data-copy-msg="${escapeHtml(l.lead_id)}">Скопировать текст</button>
-              <a class="btn btn-sm" href="${escapeHtml(l.social_txt)}" target="_blank" rel="noopener">Все варианты (.txt)</a>
+              <button class="btn btn-primary btn-sm" data-copy-msg="${esc(l.lead_id)}">Скопировать текст</button>
+              <a class="btn btn-sm" href="${esc(l.social_txt)}" target="_blank" rel="noopener">Все варианты (.txt)</a>
             </div>
           </div>
         </article>`;
       }).join("");
 
-      document.getElementById("summaryTbody").innerHTML = filtered.map(l => `
+      document.getElementById("summaryTbody").innerHTML = filtered.map(l => {
+        const c = l.channels || {};
+        return `
         <tr>
-          <td><strong>${escapeHtml(l.business_name)}</strong><br><span style="color:var(--muted);font-size:12px">${escapeHtml(l.city)}</span></td>
-          <td><span class="pill pill-ok">${escapeHtml(l.status)}</span></td>
-          <td>${escapeHtml(l.icp_score)}/100</td>
-          <td>${(l.channels && l.channels.telegram) ? `<a class="clean-link" href="${escapeHtml(l.channels.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "TG: —"} · ${(l.channels && l.channels.whatsapp) ? `<a class="clean-link" href="${escapeHtml(l.channels.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "WA: —"}<br><span style="color:var(--muted);font-size:12px">Email: ${escapeHtml((l.channels && l.channels.email) || "—")} · IG: ${escapeHtml((l.channels && l.channels.instagram) ? "есть" : "—")} · VK: ${escapeHtml((l.channels && l.channels.vk) ? "есть" : "—")}</span></td>
-          <td><a class="clean-link" href="${escapeHtml(l.demo_path)}" target="_blank" rel="noopener">Демо-сайт</a> · <a class="clean-link" href="${escapeHtml(l.mockup_desktop)}" target="_blank" rel="noopener">Desktop</a> · <a class="clean-link" href="${escapeHtml(l.mockup_mobile)}" target="_blank" rel="noopener">Mobile</a></td>
-          <td><a class="clean-link" href="${escapeHtml(l.email_html)}" target="_blank" rel="noopener">Открыть email.html</a></td>
-          <td>${escapeHtml(l.template)}</td>
-        </tr>
-      `).join("");
+          <td><strong>${esc(l.business_name)}</strong><br><span style="color:var(--muted);font-size:11.5px">${esc(l.city)}</span></td>
+          <td><span class="pill ${l.status==="sent_manually"?"pill-blue":"pill-ok"}">${esc(l.status)}</span></td>
+          <td>${riskPill(l.interest_risk)}<br><span style="color:var(--muted);font-size:11.5px">ICP ${esc(l.icp_score)}/100</span></td>
+          <td>${c.telegram?`<a class="clean-link" href="${esc(c.telegram)}" target="_blank">TG</a>`:"TG —"} · ${c.whatsapp?`<a class="clean-link" href="${esc(c.whatsapp)}" target="_blank">WA</a>`:"WA —"} · ${c.vk?`<a class="clean-link" href="${esc(c.vk)}" target="_blank">VK</a>`:"VK —"} · ${c.instagram?`<a class="clean-link" href="${esc(c.instagram)}" target="_blank">IG</a>`:"IG —"}<br><span style="color:var(--muted);font-size:11.5px">Email: ${esc(c.email||"—")}</span></td>
+          <td><a class="clean-link" href="${esc(l.demo_path)}" target="_blank">Демо</a> · <a class="clean-link" href="${esc(l.mockup_desktop)}" target="_blank">Desktop</a> · <a class="clean-link" href="${esc(l.mockup_mobile)}" target="_blank">Mobile</a></td>
+          <td><a class="clean-link" href="${esc(l.email_html)}" target="_blank">email.html</a></td>
+          <td>${esc(l.template)}</td>
+        </tr>`;
+      }).join("");
 
       box.querySelectorAll("[data-copy]").forEach(btn => {
-        btn.onclick = () => copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label") || "Скопировано");
+        btn.onclick = () => copyText(btn.dataset.copy, btn.dataset.label || "Скопировано");
       });
       box.querySelectorAll("[data-copy-file]").forEach(btn => {
         btn.onclick = async () => {
-          try {
-            const res = await fetch(btn.getAttribute("data-copy-file"));
-            const html = await res.text();
-            copyText(html, "HTML-код письма скопирован");
-          } catch {
-            showToast("Откройте email.html и скопируйте вручную");
-          }
+          try { copyText(await (await fetch(btn.dataset.copyFile)).text(), "HTML-код письма скопирован"); }
+          catch { showToast("Откройте email.html вручную"); }
         };
       });
-      box.querySelectorAll(".tabs").forEach(tabBar => {
-        const lid = tabBar.getAttribute("data-lead");
-        const lead = leads.find(x => x.lead_id === lid);
+      box.querySelectorAll(".tabs").forEach(bar => {
+        const lid = bar.dataset.lead;
+        const lead = DATA.leads.find(x => x.lead_id === lid);
         const ta = box.querySelector(`[data-msg-for="${lid}"]`);
-        tabBar.querySelectorAll(".tab").forEach(t => {
+        bar.querySelectorAll(".tab").forEach(t => {
           t.onclick = () => {
-            tabBar.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+            bar.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
             t.classList.add("active");
-            ta.value = (lead.messages || {})[t.getAttribute("data-tab")] || "";
+            ta.value = (lead.messages || {})[t.dataset.tab] || "";
           };
         });
       });
       box.querySelectorAll("[data-copy-msg]").forEach(btn => {
-        btn.onclick = () => {
-          const ta = box.querySelector(`[data-msg-for="${btn.getAttribute("data-copy-msg")}"]`);
-          copyText(ta.value, "Текст сообщения скопирован");
-        };
+        btn.onclick = () => copyText(box.querySelector(`[data-msg-for="${btn.dataset.copyMsg}"]`).value, "Текст сообщения скопирован");
       });
     }
 
-    renderStats(FALLBACK.stats);
-    renderLeads(FALLBACK.leads);
-    document.getElementById("searchInput").oninput = () => renderLeads(FALLBACK.leads);
-    document.getElementById("statusFilter").onchange = () => renderLeads(FALLBACK.leads);
+    fetch("./data/panel_data.json")
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        renderStats(DATA.stats);
+        renderLeads();
+      })
+      .catch(() => {
+        document.getElementById("leadsContainer").innerHTML = `<div class="signal-box">Не удалось загрузить ./data/panel_data.json. Откройте страницу через GitHub Pages или локальный HTTP-сервер.</div>`;
+      });
+
+    document.getElementById("searchInput").oninput = renderLeads;
+    document.getElementById("riskFilter").onchange = renderLeads;
+    document.getElementById("statusFilter").onchange = renderLeads;
   </script>
 </body>
 </html>

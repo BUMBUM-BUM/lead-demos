@@ -267,19 +267,12 @@
               <button class="btn btn-sm" data-copy="${esc(l.demo_url)}" data-label="Ссылка на демо скопирована">Копировать ссылку</button>
             </div>
             <div class="mockups-grid">
-              <div class="mock-thumb">
-                <img src="${esc(l.mockup_desktop)}" alt="Desktop ${esc(l.business_name)}" loading="lazy" />
-                <div class="cap"><span>Desktop</span><a href="${esc(l.mockup_desktop)}" target="_blank" rel="noopener">Открыть</a></div>
-              </div>
-              <div class="mock-thumb">
-                <img src="${esc(l.mockup_mobile)}" alt="Mobile ${esc(l.business_name)}" loading="lazy" />
-                <div class="cap"><span>Mobile</span><a href="${esc(l.mockup_mobile)}" target="_blank" rel="noopener">Открыть</a></div>
-              </div>
+              ${l.mockup_desktop ? `<div class="mock-thumb"><img src="${esc(l.mockup_desktop)}" alt="Desktop ${esc(l.business_name)}" loading="lazy" /><div class="cap"><span>Desktop</span><a href="${esc(l.mockup_desktop)}" target="_blank" rel="noopener">Открыть</a></div></div>` : `<div class="mock-thumb" style="padding:18px;text-align:center;color:var(--muted);font-size:12px">Desktop мокап удалён (отправлено)</div>`}
+              ${l.mockup_mobile ? `<div class="mock-thumb"><img src="${esc(l.mockup_mobile)}" alt="Mobile ${esc(l.business_name)}" loading="lazy" /><div class="cap"><span>Mobile</span><a href="${esc(l.mockup_mobile)}" target="_blank" rel="noopener">Открыть</a></div></div>` : `<div class="mock-thumb" style="padding:18px;text-align:center;color:var(--muted);font-size:12px">Mobile мокап удалён (отправлено)</div>`}
             </div>
             <p class="section-title">HTML-письмо для почты</p>
             <div class="row-btns">
-              <a class="btn btn-sm" href="${esc(l.email_html)}" target="_blank" rel="noopener">${hasEmail ? "Открыть письмо email.html" : "Предпросмотр email.html"}</a>
-              <button class="btn btn-sm" data-copy-file="${esc(l.email_html)}">Копировать HTML</button>
+              ${l.email_html ? `<a class="btn btn-sm" href="${esc(l.email_html)}" target="_blank" rel="noopener">${hasEmail ? "Открыть письмо email.html" : "Предпросмотр email.html"}</a><button class="btn btn-sm" data-copy-file="${esc(l.email_html)}">Копировать HTML</button>` : `<span class="btn btn-sm" style="opacity:.5;cursor:default">email.html удалён (отправлено на почту)</span>`}
             </div>
           </div>
 

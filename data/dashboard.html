@@ -107,11 +107,11 @@
           </td>
           <td>
             <a href=".${r.demo_path}" target="_blank">Открыть демо →</a><br>
-            <a href=".${r.email_html}" target="_blank" style="display:inline-block;margin-top:6px">email.html</a>
+            ${r.email_html ? `<a href=".${r.email_html}" target="_blank" style="display:inline-block;margin-top:6px">email.html</a>` : `<span class="small">email.html удалён</span>`}
           </td>
           <td>
-            <a href=".${r.mockup_desktop}" target="_blank"><img class="thumb" src=".${r.mockup_desktop}" alt="Desktop"></a>
-            <a href=".${r.mockup_mobile}" target="_blank" class="small">Mobile →</a>
+            ${r.mockup_desktop ? `<a href=".${r.mockup_desktop}" target="_blank"><img class="thumb" src=".${r.mockup_desktop}" alt="Desktop"></a>` : `<span class="small">удалены</span>`}
+            ${r.mockup_mobile ? `<a href=".${r.mockup_mobile}" target="_blank" class="small">Mobile →</a>` : ""}
           </td>
           <td><textarea data-i="${i}" data-f="msg_tg">${r.msg_tg}</textarea><br><button class="copy-btn" data-copy="${i}">Скопировать</button></td>
           <td><textarea data-i="${i}" data-f="notes">${r.notes}</textarea></td>

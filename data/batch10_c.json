@@ -1,0 +1,370 @@
+[
+  {
+    "lead_id": "richel-nch",
+    "business_name": "Типография «РИЧЕЛ»",
+    "legal_name": null,
+    "niche": "Типография / печать на одежде, мерч и сувениры на заказ",
+    "city": "Набережные Челны",
+    "address": "г. Набережные Челны, пр-т Мира, д. 65 (18/05), ТЦ «Муравейник», 2 этаж, павильон 10 (в конце дальнего коридора)",
+    "phone": "+7 (919) 698-24-44",
+    "email": "richel2017@mail.ru",
+    "channels": {
+      "telegram": "https://t.me/richel_nch1",
+      "whatsapp": null,
+      "email": "richel2017@mail.ru",
+      "instagram": null,
+      "vk": "https://vk.com/richel_nch"
+    },
+    "website": "https://taplink.cc/richel_nch",
+    "socials": {
+      "telegram": "https://t.me/richel_nch1",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Типография РИЧЕЛ",
+      "telegram_channel": null,
+      "telegram_channel_subscribers": null,
+      "vk": "https://vk.com/richel_nch",
+      "instagram": null
+    },
+    "hours": "Пн–Сб: 10:00–19:30, Вс: выходной",
+    "services": [
+      {
+        "name": "Чёрно-белая печать и ксерокопия А4 (80 г/м²)",
+        "price": "от 9 до 15 ₽/прогон",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Цветная печать А4 (80 г/м²)",
+        "price": "от 30 до 45 ₽/шт",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Цветное сканирование",
+        "price": "35 ₽/прогон (отправка на почту/мессенджеры — 100 ₽)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Фото на документы (3×4, 3,5×4,5)",
+        "price": "400–450 ₽/комплект",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Фотопечать 10×15 (глянец 230 г/м²)",
+        "price": "15–25 ₽/шт",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Фото в стиле «Полароид» 90×110 мм",
+        "price": "30–40 ₽/шт",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Кружка белая с фотопечатью (330 мл)",
+        "price": "600 ₽ (по акции)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Кружка-хамелеон (чёрный/красный/синий)",
+        "price": "800 ₽",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Промо бейсболки с нанесением",
+        "price": "550 ₽",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Картина на холсте с фото (А4–А0)",
+        "price": "от 950 до 7 500 ₽",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Подушка с фото 40×40 (с пайетками)",
+        "price": "1 200 ₽ (белая/атлас — 1 000 ₽)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Значок металлический на булавке (25/44/56 мм)",
+        "price": "50 / 75 / 100 ₽/шт (от 20 шт — от 40 ₽)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Блокноты на металлической пружинке (А6/А5/А4)",
+        "price": "250 / 300 / 500 ₽/шт",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Ручки с надписью",
+        "price": "350 ₽/шт (от 20 шт — 100 ₽/шт)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Термонаклейки на одежду в детсад",
+        "price": "15 ₽/шт (на обувь — 18 ₽/пара)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Печать визиток 50×90 мм (1- и 2-сторонние)",
+        "price": "от 2,5 до 15 ₽/шт (макет — 950 / 1 500 ₽)",
+        "source": "https://taplink.cc/richel_nch"
+      },
+      {
+        "name": "Горячая ламинация А4 / А3",
+        "price": "от 50 до 100 ₽/шт",
+        "source": "https://taplink.cc/richel_nch"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#122294", "#343a40", "#d30c6f", "#3d3b3c", "#0091ff"],
+    "description": "Типография и салон печати «РИЧЕЛ» в Набережных Челнах (пр-т Мира, 65, ТЦ «Муравейник», 2 этаж). Полиграфия, фотопечать, фото на документы, термонаклейки, печать на кружках, бейсболках, подушках, холстах, ручках и значках. В 2ГИС рейтинг 4.9/5 (более 220 оценок и отзывов), на Яндекс.Картах — 4.3/5 (~28 оценок).",
+    "hooks": [
+      "Сломанная кнопка email прямо на Taplink: value=\"richel2017@mail.ru:\" (двоеточие в конце вместо mailto:).",
+      "Опечатка в подписи телефона прямо на Taplink: «±7 919 698-24-44» вместо «+7».",
+      "Требования к макету визиток вынесены в файл на Яндекс.Диске: https://disk.yandex.ru/i/V862PJDs_-3DtA",
+      "Явные сигналы ручной обработки заявок и наличия на Taplink: «ЗАКАЗАТЬ/РАССЧИТАТЬ -> Написать в Telegram», «Цвета в ассортименте, по наличию уточнять в МАХ.», «Ручки в ассортименте, по наличию уточнять в МАХ.», «А4 формат - 250 мк - 100р/шт (НЕТ В НАЛИЧИИ)», «Заказ принимаем по заполненному нашему шаблону. Шаблон для термонаклеек можете спросить у нас», «Также имеются нестандартные размеры, уточняйте»."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink (https://taplink.cc/richel_nch) + витрина на Яндекс.Маркет; сломанная кнопка email (value с двоеточием), опечатка «±7» в телефоне, прайс в полотне текста, требования к макету в облаке на Яндекс.Диске",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/richel_nch",
+      "https://t.me/richel_nch1",
+      "https://vk.com/richel_nch",
+      "https://2gis.ru/nabchelny/firm/70000001026494203/center/52.4131%2C55.7471/zoom/17.7699",
+      "https://disk.yandex.ru/i/V862PJDs_-3DtA",
+      "Яндекс.Карты (поиск: «Типография Ричел» Набережные Челны — рейтинг 4.3, ~28 оценок)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "legal_name": 0.0,
+      "phone": 1.0,
+      "email": 1.0,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "vk": 1.0,
+      "address": 1.0,
+      "hours": 1.0,
+      "services": 1.0,
+      "ratings_reviews": 0.92,
+      "pain_signals": 1.0,
+      "has_site": 1.0
+    },
+    "needs_review": true,
+    "icp_score": 97,
+    "icp_reason": "Эталонный лид 1-го класса: оба открытых контакта (richel2017@mail.ru + прямой TG @richel_nch1 с кнопкой Send Message), живой VK, выдающаяся репутация в 2ГИС (4.9 / 220+ оценок) и 4.3 на Яндекс.Картах (~28 оценок), нет собственного сайта, объективные баги прямо на Taplink (сломанная кнопка email, опечатка ±7, требования в Яндекс.Диске), 17+ точных позиций прайса и прямые цитаты ручной обработки/уточнения наличия. needs_review=true только из-за отсутствия ИНН/юрлица в открытом Taplink.",
+    "captured_at": "2026-12-29T19:49:00+03:00"
+  },
+  {
+    "lead_id": "souvenirca-lyubertsy",
+    "business_name": "Студия полиграфии и печати «Сувенирка»",
+    "legal_name": null,
+    "niche": "Типография / фотокопицентр, печать на кружках, футболках и сувенирах",
+    "city": "Люберцы",
+    "address": "Московская обл., г. Люберцы, Комсомольский проспект, д. 18/1 (1 этаж, рядом с аптекой «Планета здоровья»); 2-й филиал: ул. 8 Марта, д. 12, корп. 1",
+    "phone": "+7 (925) 258-65-20",
+    "email": "pechatforyou@yandex.ru",
+    "channels": {
+      "telegram": "https://t.me/souvenircalyb",
+      "whatsapp": null,
+      "email": "pechatforyou@yandex.ru",
+      "instagram": null,
+      "vk": "https://vk.com/souvenirca"
+    },
+    "website": "https://taplink.cc/souvenirca",
+    "socials": {
+      "telegram": "https://t.me/souvenircalyb",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Сувенирка",
+      "telegram_channel": null,
+      "telegram_channel_subscribers": null,
+      "vk": "https://vk.com/souvenirca",
+      "instagram": null
+    },
+    "hours": "Комсомольский пр., 18/1: Пн–Пт 10:00–20:00, Сб 10:00–16:00, Вс — выходной (в шапке Taplink указано противоречиво «пн-суб 10-20»); ул. 8 Марта, 12 к1: Пн–Пт 10:00–20:00, Сб–Вс — выходной",
+    "services": [
+      {
+        "name": "Ксерокопия, ч/б и цветная печать, сканирование, отправка документов",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Фото на документы и печать фотографий",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Ламинирование и брошюровка",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Полиграфия (визитки, листовки, буклеты, наклейки, сертификаты)",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Широкоформатная и интерьерная печать, баннеры, картины на холсте",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Сувенирная продукция (кружки, футболки, подушки, брелоки, магниты)",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Изготовление печатей и штампов",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      },
+      {
+        "name": "Перевод документов с нотариальным заверением",
+        "price": null,
+        "source": "https://taplink.cc/souvenirca"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#635044", "#392f29", "#c92a2a", "#b59b81", "#171310"],
+    "description": "Студия полиграфии, печати и фотоуслуг «Сувенирка» — 2 филиала в Люберцах (Комсомольский пр., 18/1 и ул. 8 Марта, 12 к1). Дополнительный телефон 2-го филиала: +7 (925) 105-93-15, email 2-го филиала: fotokopii12.1@yandex.ru. На Яндекс.Картах точка на Комсомольском пр., 18/1 имеет рейтинг 5.0/5 (260+ оценок, 210+ отзывов) и награду «Хорошее место».",
+    "hooks": [
+      "Битая кнопка «Рассчитать стоимость» прямо на Taplink: https://taplink.cc/souvenirca/messege (опечатка в slug, возвращает HTTP 404!).",
+      "На публичном Taplink случайно вставлена служебная ссылка админки: https://taplink.ru/profile/10487733/pages/ (редиректит на экран входа в Taplink).",
+      "Устаревший баннер в самом верху страницы: «С 09.10 по 12.10 будем закрыты!».",
+      "Жёсткий сигнал ручной обработки файлов: «Флешки не принимаем!!!!».",
+      "Противоречивый график работы на одной странице Taplink: в шапке «пн-суб 10-20», а в карточке 1-го филиала «СУБ- с 10:00 до 16:00», 2-го — «СУБ- ВСК- Выходной»."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink (https://taplink.cc/souvenirca) с кнопкой HTTP 404 (/messege), утечкой ссылки админки (/profile/10487733/pages/), устаревшим баннером о закрытии, противоречивым графиком и полным отсутствием прайса",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/souvenirca",
+      "https://t.me/souvenircalyb",
+      "https://vk.com/souvenirca",
+      "Яндекс.Карты (поиск: «Сувенирка» Люберцы Комсомольский проспект 18/1 — рейтинг 5.0, 260+ оценок, 210+ отзывов, «Хорошее место»)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "legal_name": 0.0,
+      "phone": 1.0,
+      "email": 1.0,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "vk": 1.0,
+      "address": 1.0,
+      "hours": 0.9,
+      "services": 0.95,
+      "ratings_reviews": 0.95,
+      "pain_signals": 1.0,
+      "has_site": 1.0
+    },
+    "needs_review": true,
+    "icp_score": 96,
+    "icp_reason": "Эталонный лид 1-го класса: 2 физических филиала в Люберцах, выдающаяся репутация на Яндекс.Картах (5.0 / 260+ оценок / 210+ отзывов, значок «Хорошее место»), оба открытых контакта (pechatforyou@yandex.ru + прямой TG @souvenircalyb с кнопкой Send Message) и живой VK. Нет сайта, а на Taplink сразу 2 сломанные кнопки (HTTP 404 и ссылка в админку), устаревший баннер и противоречивый график. needs_review=true из-за отсутствия цен в открытом Taplink и юрлица.",
+    "captured_at": "2026-12-29T19:49:00+03:00"
+  },
+  {
+    "lead_id": "yuu-media-spb",
+    "business_name": "Типография «Ю Медиа» (Юмедиа)",
+    "legal_name": null,
+    "niche": "Типография / полиграфия, печати, штампы, листовки и наклейки",
+    "city": "Санкт-Петербург",
+    "address": "г. Санкт-Петербург, ул. Коллонтай, д. 20 (1 этаж, м. Проспект Большевиков)",
+    "phone": "+7 (981) 276-50-43",
+    "email": "media.yuu@mail.ru",
+    "channels": {
+      "telegram": "https://t.me/TEvErDaa",
+      "whatsapp": null,
+      "email": "media.yuu@mail.ru",
+      "instagram": null,
+      "vk": "https://vk.ru/ymediaspb"
+    },
+    "website": "https://taplink.cc/yuu_media.ru",
+    "socials": {
+      "telegram": "https://t.me/TEvErDaa",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": null,
+      "telegram_channel": null,
+      "telegram_channel_subscribers": null,
+      "vk": "https://vk.ru/ymediaspb",
+      "instagram": null
+    },
+    "hours": "На Taplink указано «Работаем 24/7» (требует уточнения по фактическому приёму в точке)",
+    "services": [
+      {
+        "name": "Срочное изготовление печатей и штампов (до 60 минут, скидка 10%)",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      },
+      {
+        "name": "Восстановление / дубликат печати по оттиску",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      },
+      {
+        "name": "Карманные печати («лягушка»)",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      },
+      {
+        "name": "Индивидуальные штампы и печати с логотипом",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      },
+      {
+        "name": "Факсимиле (печать с личной подписью)",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      },
+      {
+        "name": "Печать листовок, наклеек, визиток, брошюр, баннеров с разработкой макета",
+        "price": null,
+        "source": "https://taplink.cc/yuu_media.ru"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#ffffff", "#c92a2a", "#000000", "#d9480f", "#ffd43b"],
+    "description": "Типография «Ю Медиа» («Юмедиа») в Санкт-Петербурге (ул. Коллонтай, 20, м. Проспект Большевиков). Печати и штампы за 1 час, факсимиле, дубликаты по оттиску, листовки, стикеры, визитки, баннеры и разработка дизайн-макетов. На Яндекс.Картах карточка по ул. Коллонтай, 20 имеет рейтинг 4.3/5 (5 оценок).",
+    "hooks": [
+      "Прямое противоречие на Taplink: в текстах дважды написано «можно заказать на сайте» / «На нашем сайте можно заказать долговечный штамп», но реального сайта нет (yuu-media.ru / yuumedia.ru не отвечают, используется только https://taplink.cc/yuu_media.ru).",
+      "В разделе «Услуги и цены» на Taplink вообще нет цен — все расчёты идут вручную через телефон, Telegram или email.",
+      "В блоке «Отзывы заказчиков» на Taplink остались шаблонные/заглушечные имена: «Иванов И.И.», «Петрова А.С.», «Смирнов Д.К.», «ООО Вектор», «ООО Глобал».",
+      "В FAQ продублирован одинаковый вопрос «Что такое монохромная печать»."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink (https://taplink.cc/yuu_media.ru); домены yuu-media.ru и yuumedia.ru недоступны, нет цен в разделе «Услуги и цены», шаблонные отзывы-заглушки и дубли в FAQ",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/yuu_media.ru",
+      "https://t.me/TEvErDaa",
+      "https://vk.ru/ymediaspb",
+      "Яндекс.Карты (поиск: «Юмедиа» Коллонтай 20 Санкт-Петербург — рейтинг 4.3, 5 оценок)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "legal_name": 0.0,
+      "phone": 1.0,
+      "email": 1.0,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "vk": 1.0,
+      "address": 1.0,
+      "hours": 0.6,
+      "services": 0.95,
+      "ratings_reviews": 0.85,
+      "pain_signals": 0.95,
+      "has_site": 1.0
+    },
+    "needs_review": true,
+    "icp_score": 89,
+    "icp_reason": "Крепкий лид 1-го класса: оба открытых контакта (media.yuu@mail.ru + прямой TG @TEvErDaa с кнопкой Send Message), живой VK, 5 оценок (4.3/5) на Яндекс.Картах, нет рабочего сайта (только Taplink с упоминанием несуществующего сайта), отсутствие цен в разделе «Услуги и цены» и очевидные недоделки шаблона (Иванов И.И. / дубль FAQ). needs_review=true из-за отсутствия точных цен, юрлица и уточнения графика приёма (на Taplink написано 24/7).",
+    "captured_at": "2026-12-29T19:49:00+03:00"
+  }
+]

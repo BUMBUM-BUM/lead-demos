@@ -1,0 +1,275 @@
+[
+  {
+    "lead_id": "mia-mi-mebel-spb",
+    "business_name": "MIA-MI (Мебель, кухни, шкафы, спальни)",
+    "legal_name": "ИП Никифорова Анжелика Владимировна (ИНН 782600444570, ОГРНИП 324784700237499)",
+    "niche": "custom_furniture",
+    "city": "Санкт-Петербург",
+    "address": null,
+    "phone": "+7 (812) 924-95-69",
+    "email": "9700141@mail.ru",
+    "website": null,
+    "socials": [
+      "https://t.me/mebelmia_mi",
+      "https://t.me/Anzhlika",
+      "https://profi.ru"
+    ],
+    "channels": {
+      "telegram": "https://t.me/Anzhlika",
+      "whatsapp": null,
+      "email": "9700141@mail.ru",
+      "instagram": null,
+      "vk": null
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Кухни на заказ по индивидуальным проектам",
+        "price": null,
+        "source_url": "https://t.me/mebelmia_mi"
+      },
+      {
+        "name": "Шкафы-купе и гардеробные на заказ",
+        "price": null,
+        "source_url": "https://t.me/mebelmia_mi"
+      },
+      {
+        "name": "Прихожие, гостиные, детские, тумбы под ТВ",
+        "price": null,
+        "source_url": "https://t.me/s/mebelmia_mi"
+      }
+    ],
+    "products": [
+      {
+        "name": "Банкетка велюр (бежевый, 900×300×500)",
+        "price": "3 300 ₽",
+        "source_url": "https://t.me/s/mebelmia_mi"
+      },
+      {
+        "name": "Банкетка «Скандинавия» (стиль лофт, велюр)",
+        "price": null,
+        "source_url": "https://t.me/s/mebelmia_mi"
+      },
+      {
+        "name": "Стул «Элис» (велюр, металлический каркас)",
+        "price": null,
+        "source_url": "https://t.me/s/mebelmia_mi"
+      },
+      {
+        "name": "Столы «Тюльпан» и «Консул»",
+        "price": null,
+        "source_url": "https://t.me/s/mebelmia_mi"
+      },
+      {
+        "name": "Тумба под ТВ (фасады МДФ плёнка, фурнитура с доводкой)",
+        "price": null,
+        "source_url": "https://t.me/s/mebelmia_mi"
+      }
+    ],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Производство и продажа корпусной мебели по индивидуальным проектам в Санкт-Петербурге (кухни, шкафы-купе, гардеробные, прихожие, спальни), а также готовых интерьерных позиций (банкетки, пуфы, стулья, столы). Все заказы и консультации ведутся вручную через VK, Telegram и телефон.",
+    "hooks": [
+      "Оба открытых контакта: публичный email 9700141@mail.ru и прямой Telegram ЛС https://t.me/Anzhlika (HTTP 200, Send Message)",
+      "Доказанная цитата боли из описания TG-канала @mebelmia_mi: «Для заказа и уточнения любых вопросов можно писать: @Anzhlika»",
+      "Отсутствует собственный рабочий сайт — только VK-группа, Telegram-канал и анкета на Профи.ру (рейтинг 5.0)",
+      "Единый каталог с примерами проектов, ориентирами цен (напр., банкетка 3 300 ₽) и формой заявки на расчёт прямо в Telegram снизит ручную переписку по базовым вопросам"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://t.me/mebelmia_mi",
+      "https://t.me/s/mebelmia_mi",
+      "https://t.me/Anzhlika",
+      "https://profi.ru",
+      "https://checko.ru"
+    ],
+    "field_confidence": {
+      "business_name": 0.95,
+      "legal_name": 0.98,
+      "city": 0.99,
+      "address": 0.0,
+      "phone": 0.95,
+      "email": 0.97,
+      "website": 0.95,
+      "socials": 0.9,
+      "channels": 0.96,
+      "hours": 0.0,
+      "services": 0.9,
+      "products": 0.92,
+      "description": 0.92,
+      "hooks": 0.95,
+      "has_site": 0.95,
+      "preferred_channel": 0.95
+    },
+    "needs_review": true,
+    "icp_score": 90,
+    "icp_reason": "Сильный лид класса 1 (ICP 90/100): есть оба обязательных открытых контакта (полный email 9700141@mail.ru + прямой проверенный HTTP 200 Telegram ЛС @Anzhlika с кнопкой Send Message), подтверждённое юрлицо ИП Никифорова А.В. (ИНН 782600444570), нет собственного сайта, живые товары/цены в Telegram и высокая оценка 5.0 на Профи.ру, прямая цитата перевода всех вопросов в ЛС. needs_review=true: физический адрес салона/производства, часы работы и карточки с отзывами на Яндекс.Картах/2ГИС/Zoon не подтверждены.",
+    "captured_at": "2026-12-29T16:53:45Z"
+  },
+  {
+    "lead_id": "mtk-grup-nn",
+    "business_name": "МТК Групп (Мастер Кухни / Мебель на заказ)",
+    "legal_name": null,
+    "niche": "custom_furniture",
+    "city": "Нижний Новгород",
+    "address": null,
+    "phone": "+7 (930) 711-88-15",
+    "email": "vladimir.netkachev@mail.ru",
+    "website": null,
+    "socials": [
+      "https://t.me/kuchni52",
+      "https://t.me/kuchninn52",
+      "https://vk.ru/mtkgrup",
+      "https://id22964.idpro.me/",
+      "https://neuro-1445595.clients.site/",
+      "https://www.avito.ru/brands/faec274c25d7d590cba44f492a74fd27"
+    ],
+    "channels": {
+      "telegram": "https://t.me/kuchninn52",
+      "whatsapp": null,
+      "email": "vladimir.netkachev@mail.ru",
+      "instagram": null,
+      "vk": "https://vk.ru/mtkgrup"
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Кухни на заказ от производителя (ЛДСП Kronospan, фасады МДФ в плёнке ПВХ/пластике, HPL-столешницы, фурнитура PREMIAL с доводчиками)",
+        "price": null,
+        "source_url": "https://t.me/s/kuchni52"
+      },
+      {
+        "name": "Шкафы-купе, прихожие, гардеробные и мебель для детской",
+        "price": null,
+        "source_url": "https://t.me/s/kuchni52"
+      },
+      {
+        "name": "Бесплатный выезд на замер и 3D-проект",
+        "price": "0 ₽",
+        "source_url": "https://t.me/kuchni52"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Производитель корпусной мебели на заказ в Нижнем Новгороде и области (более 15 лет на рынке): кухни, шкафы, прихожие, гардеробные и детские. Бесплатный выезд на замер, 3D-проект, договор и гарантия. Вместо полноценного сайта использует авто-карточку clients.site, визитку idpro.me, Avito, VK и Telegram.",
+    "hooks": [
+      "Оба открытых контакта: публичный email vladimir.netkachev@mail.ru и прямой Telegram ЛС https://t.me/kuchninn52 (HTTP 200, Send Message)",
+      "Доказанная цитата ручного перевода всех обращений из описания TG-канала @kuchni52 (151 подписчик): «По всем вопросам обращаться по тел 89307118815, Телеграм, MAX @kuchninn52»",
+      "Нет собственного сайта — распыление между визиткой idpro.me, авто-страницей neuro-1445595.clients.site, VK, Avito и Telegram",
+      "15+ лет опыта и бесплатный выезд на замер отлично конвертятся на аккуратном сайте с портфолио проектов и формой заявки в Telegram"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://t.me/kuchni52",
+      "https://t.me/s/kuchni52",
+      "https://t.me/kuchninn52",
+      "https://vk.ru/mtkgrup",
+      "https://id22964.idpro.me/",
+      "https://neuro-1445595.clients.site/"
+    ],
+    "field_confidence": {
+      "business_name": 0.94,
+      "legal_name": 0.0,
+      "city": 0.98,
+      "address": 0.0,
+      "phone": 0.96,
+      "email": 0.95,
+      "website": 0.96,
+      "socials": 0.95,
+      "channels": 0.95,
+      "hours": 0.0,
+      "services": 0.93,
+      "products": 0.0,
+      "description": 0.93,
+      "hooks": 0.94,
+      "has_site": 0.96,
+      "preferred_channel": 0.95
+    },
+    "needs_review": true,
+    "icp_score": 88,
+    "icp_reason": "Сильный лид класса 1 (ICP 88/100): есть оба обязательных открытых контакта (полный email vladimir.netkachev@mail.ru + прямой проверенный HTTP 200 Telegram ЛС @kuchninn52 с Send Message), нет своего сайта (только авто-карточка clients.site и визитка idpro.me), 15+ лет опыта, живые публикации в TG (151 подписчик), VK и Avito, явный ручной поток обращений. needs_review=true: юрлицо, фиксированный адрес шоурума, часы работы, прайсы в цифрах и наличие отзывов на Яндекс.Картах/2ГИС не подтверждены (работают с выездным замером).",
+    "captured_at": "2026-12-29T16:53:45Z"
+  },
+  {
+    "lead_id": "u-krasnoy-gory-craft",
+    "business_name": "Мастерская «У Красной Горы» (Deloto)",
+    "legal_name": null,
+    "niche": "handmade_leather_decor",
+    "city": null,
+    "address": null,
+    "phone": null,
+    "email": "Deloto5151@gmail.com",
+    "website": null,
+    "socials": [
+      "https://t.me/Deloto_51",
+      "https://t.me/Deloto",
+      "https://vk.com/near_red_mountain",
+      "https://instagram.com/deloto5151/",
+      "https://youtube.com/@deloto"
+    ],
+    "channels": {
+      "telegram": "https://t.me/Deloto",
+      "whatsapp": null,
+      "email": "Deloto5151@gmail.com",
+      "instagram": "https://instagram.com/deloto5151/",
+      "vk": "https://vk.com/near_red_mountain"
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Авторские изделия и подарки ручной работы из кожи и смешанных материалов (сувениры, декор, аксессуары по мотивам игр и фэнтези)",
+        "price": null,
+        "source_url": "https://t.me/Deloto_51"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Крафтовая мастерская авторских изделий ручной работы (кожа, декор, сувениры и тематические аксессуары). Активный Telegram-канал (333 подписчика), сообщество ВКонтакте, Instagram и YouTube-канал. Заказы принимаются вручную через личные сообщения.",
+    "hooks": [
+      "Оба открытых контакта: публичный email Deloto5151@gmail.com и прямой Telegram ЛС https://t.me/Deloto (HTTP 200, Send Message)",
+      "Доказанная цитата из описания TG-канала @Deloto_51 (333 подписчика): «По заказам писать сюда или автору Deloto»",
+      "Полностью отсутствует собственный сайт — витрина разбросана между VK, Telegram, Instagram и YouTube",
+      "Каталог-витрина готовых работ с быстрой кнопкой заказа в Telegram уберёт потерю заказов в потоке постов"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://t.me/Deloto_51",
+      "https://t.me/s/Deloto_51",
+      "https://t.me/Deloto",
+      "https://vk.com/near_red_mountain"
+    ],
+    "field_confidence": {
+      "business_name": 0.92,
+      "legal_name": 0.0,
+      "city": 0.0,
+      "address": 0.0,
+      "phone": 0.0,
+      "email": 0.95,
+      "website": 0.95,
+      "socials": 0.93,
+      "channels": 0.94,
+      "hours": 0.0,
+      "services": 0.85,
+      "products": 0.0,
+      "description": 0.9,
+      "hooks": 0.92,
+      "has_site": 0.95,
+      "preferred_channel": 0.95
+    },
+    "needs_review": true,
+    "icp_score": 76,
+    "icp_reason": "Кандидат 3 (ICP 76/100): есть оба обязательных открытых контакта (полный email Deloto5151@gmail.com + прямой проверенный HTTP 200 Telegram ЛС @Deloto с Send Message), живая аудитория в TG (333 подписчика) + VK + YouTube + Instagram, нет сайта, прямая цитата «По заказам писать сюда или автору Deloto». needs_review=true: город, телефон, юрлицо, фиксированные цены и отзывы на Яндекс.Картах/2ГИС/Zoon не подтверждены (мастерская онлайн-формата).",
+    "captured_at": "2026-12-29T16:53:45Z"
+  }
+]

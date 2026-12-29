@@ -1,0 +1,285 @@
+[
+  {
+    "lead_id": "carlab-detail-mo",
+    "business_name": "Студия детейлинга «CarLab Detail»",
+    "legal_name": null,
+    "niche": "Детейлинг / оклейка плёнкой, полировка, химчистка салона",
+    "city": "Красногорск (Московская обл.)",
+    "address": "Московская область, г.о. Красногорск, Новорижское ш., 26-й км, Гипермаркет «Твой Дом», парковочный этаж",
+    "phone": "+7 (985) 225-60-00",
+    "email": "carlab.detail@yandex.ru",
+    "channels": {
+      "telegram": "https://t.me/detail_carlab",
+      "whatsapp": "https://api.whatsapp.com/send?phone=79852256000",
+      "email": "carlab.detail@yandex.ru",
+      "instagram": "https://instagram.com/detail_carlab/",
+      "vk": "https://vk.com/club236976607"
+    },
+    "website": "https://taplink.cc/carlabdetail",
+    "socials": {
+      "telegram": "https://t.me/detail_carlab",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "CarLab Detail Студия Детейлинга",
+      "vk": "https://vk.com/club236976607",
+      "instagram": "https://instagram.com/detail_carlab/"
+    },
+    "hours": null,
+    "services": [
+      { "name": "Оклейка автомобиля защитной пленкой", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Тонировка стекол", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Атермальная пленка", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Бронирование лобового стекла", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Полировка и керамика", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Шумоизоляция салона", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Ремонт вмятин без покраски (PDR)", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Ремонт стекол", "price": null, "source": "https://taplink.cc/carlabdetail" },
+      { "name": "Химчистка салона", "price": null, "source": "https://t.me/detail_carlab" }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#0a3556", "#ffffff"],
+    "description": "Студия автомобильного детейлинга на 26-м км Новорижского шоссе (парковочный этаж гипермаркета «Твой Дом»). Работает без собственного сайта — только через минимальную страницу Taplink с ручной записью в Telegram/WhatsApp.",
+    "hooks": [
+      "Нет собственного сайта — только Taplink без цен, калькулятора и формы заявки.",
+      "На Taplink стоят шаблонные кнопки «Задать вопрос или записаться» (в WhatsApp — «Добрый день! Нужна консультация»), расчёт стоимости ведётся вручную в переписке.",
+      "В блоке «Отзывы клиентов» на Taplink используются стоковые аватары Taplink (../g/a/m/eu/26.webp, ../g/a/f/eu/39.webp) — заметный признак недооформленного шаблона."
+    ],
+    "has_site": false,
+    "site_quality": "taplink_only_no_prices_template",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/carlabdetail",
+      "https://t.me/detail_carlab",
+      "https://vk.com/club236976607"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "address": 0.95,
+      "phone": 0.99,
+      "email": 0.99,
+      "telegram": 0.99,
+      "services": 0.95,
+      "prices": 0.0,
+      "hours": 0.0,
+      "reviews": 0.65
+    },
+    "needs_review": true,
+    "icp_score": 91,
+    "icp_reason": "Класс 1: оба открытых контакта (email + проверенный TG ЛС), нет своего сайта, локация в премиальном трафике (ТЦ «Твой Дом», Новорижское ш.), высокие оценки на картах (4.8–5.0, требуется сверка точного числа отзывов), на Taplink нет прайса и видны следы автошаблона.",
+    "captured_at": "2026-12-29T16:50:00Z"
+  },
+  {
+    "lead_id": "avtoliga-orsk",
+    "business_name": "Автотехцентр «Автолига»",
+    "legal_name": null,
+    "niche": "Автосервис / диагностика, ремонт двигателя, подвески, кузовной ремонт",
+    "city": "Орск",
+    "address": "Оренбургская область, г. Орск, проспект Мира, 15Г, корп. 2",
+    "phone": "+7 (905) 845-00-04",
+    "email": "servisk2@mail.ru",
+    "channels": {
+      "telegram": "https://t.me/AutoLiga56",
+      "whatsapp": null,
+      "email": "servisk2@mail.ru",
+      "instagram": null,
+      "vk": "https://vk.com/avtoliga56"
+    },
+    "website": "https://taplink.cc/avtoliga56",
+    "socials": {
+      "telegram": "https://t.me/AutoLiga56",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Автолига",
+      "vk": "https://vk.com/avtoliga56?w=club236751737",
+      "instagram": null
+    },
+    "hours": null,
+    "services": [
+      { "name": "Диагностика автомобиля", "price": null, "source": "https://taplink.cc/avtoliga56" },
+      { "name": "Ремонт двигателя", "price": null, "source": "https://taplink.cc/avtoliga56" },
+      { "name": "Ремонт подвески / ходовой части", "price": null, "source": "https://taplink.cc/avtoliga56" },
+      { "name": "Кузовной ремонт и покраска", "price": null, "source": "https://taplink.cc/avtoliga56" },
+      { "name": "Электроработы", "price": null, "source": "https://taplink.cc/avtoliga56" },
+      { "name": "Автоэкспертиза", "price": null, "source": "https://taplink.cc/avtoliga56" }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#f2d589", "#1f2328"],
+    "description": "Автотехцентр в Орске (пр. Мира, 15Г, корп. 2). Рейтинг 4.4 на Яндекс.Картах (~34 оценки). Нет собственного сайта — только недоделанный Taplink из 4 блоков со сломанной кнопкой почты и дублирующимися заголовками.",
+    "hooks": [
+      "Сломанная кнопка email на Taplink: в ссылке записано «servisk2@mail.ru:» (лишнее двоеточие без mailto:).",
+      "Дважды продублирован заголовок «Наши соцсети» — очевидный недодел шаблона Taplink.",
+      "Нет прайса, каталога услуг и формы записи — только кнопка «Напишите нам в Telegram» и телефон."
+    ],
+    "has_site": false,
+    "site_quality": "taplink_broken_email_duplicate_blocks",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/avtoliga56",
+      "https://t.me/AutoLiga56",
+      "https://vk.com/avtoliga56"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "address": 0.9,
+      "phone": 0.99,
+      "email": 0.99,
+      "telegram": 0.99,
+      "services": 0.9,
+      "prices": 0.0,
+      "hours": 0.0,
+      "reviews": 0.85
+    },
+    "needs_review": true,
+    "icp_score": 89,
+    "icp_reason": "Класс 1: оба открытых контакта (email + проверенный TG ЛС), ~34 оценки / 4.4 на Яндекс.Картах, нет сайта, на Taplink два объективных бага (сломанная ссылка email с двоеточием и дубль блока «Наши соцсети») — сильный повод для персонализированного письма.",
+    "captured_at": "2026-12-29T16:50:00Z"
+  },
+  {
+    "lead_id": "armor-pro-krasnodar",
+    "business_name": "Студия детейлинга «Armor Pro»",
+    "legal_name": null,
+    "niche": "Детейлинг / оклейка полиуретановой плёнкой, полировка, химчистка салона",
+    "city": "Краснодар",
+    "address": "г. Краснодар, ул. Северная, 299",
+    "phone": "+7 (918) 085-96-94",
+    "email": "armorprosevernaya@mail.ru",
+    "channels": {
+      "telegram": "https://t.me/Radik_armenovich",
+      "whatsapp": null,
+      "email": "armorprosevernaya@mail.ru",
+      "instagram": "https://instagram.com/armorprodeteiling/",
+      "vk": null
+    },
+    "website": "https://taplink.cc/armorprodetailing",
+    "socials": {
+      "telegram": "https://t.me/Radik_armenovich",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Радик Арменович",
+      "vk": null,
+      "instagram": "https://instagram.com/armorprodeteiling/"
+    },
+    "hours": "Ежедневно 10:00–20:00 (ориентировочно, по данным 2ГИС)",
+    "services": [
+      { "name": "Оклейка кузова защитной (полиуретановой) и виниловой плёнкой", "price": null, "source": "https://yandex.ru/maps" },
+      { "name": "Бронирование зон риска и лобового стекла", "price": null, "source": "https://yandex.ru/maps" },
+      { "name": "Детейлинг-полировка кузова", "price": null, "source": "https://yandex.ru/maps" },
+      { "name": "Химчистка салона и озонирование", "price": null, "source": "https://yandex.ru/maps" },
+      { "name": "Тонирование стёкол", "price": null, "source": "https://yandex.ru/maps" },
+      { "name": "Удаление вмятин без покраски (PDR)", "price": null, "source": "https://yandex.ru/maps" }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/6/0/7/f/32786757.jpg?0"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#f36a09", "#fbc886", "#181818"],
+    "description": "Студия детейлинга в центре Краснодара (ул. Северная, 299). Гарантия на работы 5 лет. Нет собственного сайта — только короткий Taplink со сломанной кнопкой email и без прайса/формы заявки.",
+    "hooks": [
+      "Сломанная кнопка «Отправить email» на Taplink: в value указано «armorprosevernaya@mail.ru:» (лишнее двоеточие, нет mailto:).",
+      "Опечатка в кнопке соцсетей: «Наш Инстраграм».",
+      "На Taplink нет списка услуг, цен и формы заявки — только баннер «Работаем с поверхностями любой сложности.» и кнопка «Записаться» на звонок."
+    ],
+    "has_site": false,
+    "site_quality": "taplink_broken_email_no_services",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/armorprodetailing",
+      "https://t.me/Radik_armenovich",
+      "https://yandex.ru/maps/-/CPb1MBj3"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "address": 0.98,
+      "phone": 0.99,
+      "email": 0.99,
+      "telegram": 0.99,
+      "services": 0.85,
+      "prices": 0.0,
+      "hours": 0.7,
+      "reviews": 0.7
+    },
+    "needs_review": true,
+    "icp_score": 88,
+    "icp_reason": "Класс 1: оба открытых контакта (email + прямой TG ЛС руководителя Радика Арменовича), нет сайта, центр Краснодара, рейтинг 4.3–4.5 на картах, явные баги на Taplink (сломанная кнопка email, опечатка «Инстраграм», нет списка услуг и прайса).",
+    "captured_at": "2026-12-29T16:50:00Z"
+  },
+  {
+    "lead_id": "ard-detailing-vl",
+    "business_name": "Студия детейлинга «ARD (Autoroom Detailing)»",
+    "legal_name": null,
+    "niche": "Детейлинг / PDR удаление вмятин без покраски, полировка, керамика, химчистка",
+    "city": "Владивосток",
+    "address": "г. Владивосток, ул. Выселковая, 92",
+    "phone": "+7 (968) 337-88-88",
+    "email": "autoroom.detailing@mail.ru",
+    "channels": {
+      "telegram": "https://t.me/ardetailing_vl",
+      "whatsapp": "https://wa.me/message/U5BRZZMVP7DSG1",
+      "email": "autoroom.detailing@mail.ru",
+      "instagram": "https://www.instagram.com/ard_detailing_vl",
+      "vk": "https://vk.com/club235599863"
+    },
+    "website": "https://taplink.cc/autoroom.detailingmail.ru",
+    "socials": {
+      "telegram": "https://t.me/ardetailing_vl",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Autoroom Detailing",
+      "telegram_channel": "https://t.me/ard_autoroom_detailing",
+      "telegram_channel_subscribers": 441,
+      "vk": "https://vk.com/club235599863",
+      "instagram": "https://www.instagram.com/ard_detailing_vl",
+      "max": "https://max.ru/join/hFZdJ8ZfXflxc0JLYj0Fcx4nsXkkOvcSEVjXzIU7-gQ"
+    },
+    "hours": null,
+    "services": [
+      { "name": "Локальное удаление вмятин без покраски (PDR)", "price": null, "source": "https://t.me/ard_autoroom_detailing" },
+      { "name": "Удаление битума и дорожных загрязнений", "price": null, "source": "https://t.me/ard_autoroom_detailing" },
+      { "name": "Полировка кузова и нанесение керамики", "price": null, "source": "https://zoon.ru" },
+      { "name": "Химчистка салона", "price": null, "source": "https://zoon.ru" },
+      { "name": "Предпродажная подготовка", "price": null, "source": "https://zoon.ru" }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/p/c/a/e/5/70290977.jpg?0"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#13171a", "#228be6", "#ffffff"],
+    "description": "Студия детейлинга во Владивостоке (ул. Выселковая, 92) с живым Telegram-каналом (441 подписчик). Нет собственного сайта — Taplink служит только витриной ссылок без прайса, услуг и формы заявки.",
+    "hooks": [
+      "Крупный живой TG-канал (@ard_autoroom_detailing, 441 подписчик), но вместо сайта — Taplink-визитка ссылок без прайса и списка услуг.",
+      "Кнопка «Написать в Telegram» ведёт на ручную консультацию с шаблонным текстом «Здравствуйте! Хочу проконсультироваться...».",
+      "На Taplink ссылка Instagram обрезана троеточием (?igsh=NXJja..)."
+    ],
+    "has_site": false,
+    "site_quality": "taplink_links_only_broken_ig",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/autoroom.detailingmail.ru",
+      "https://t.me/ardetailing_vl",
+      "https://t.me/ard_autoroom_detailing",
+      "https://yandex.ru/maps/org/autoroom_deteiling/238284941541/",
+      "https://2gis.ru/vladivostok/firm/70000001110837718"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "address": 0.95,
+      "phone": 0.99,
+      "email": 0.99,
+      "telegram": 0.99,
+      "services": 0.9,
+      "prices": 0.0,
+      "hours": 0.0,
+      "reviews": 0.55
+    },
+    "needs_review": true,
+    "icp_score": 85,
+    "icp_reason": "Класс 1 по контактам и аудитории: оба открытых контакта (email + проверенный TG ЛС), 441 подписчик в TG-канале, нет сайта, Taplink только со ссылками (обрезанная ссылка IG, нет прайса). Требуется проверка активности карточки на Яндекс.Картах/2ГИС (единичные оценки).",
+    "captured_at": "2026-12-29T16:50:00Z"
+  }
+]

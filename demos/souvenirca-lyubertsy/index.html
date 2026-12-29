@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия «Сувенирка» — Полиграфия и сувениры в Люберцах (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #271C3B;
+      --secondary: #3A2956;
+      --accent: #EC4899;
+      --accent-text: #BE185D;
+      --accent-hover: #DB2777;
+      --accent-soft: #FCE7F3;
+      --bg: #F8F5FB;
+      --surface: #FFFFFF;
+      --text: #1B1329;
+      --muted: #5A4E6E;
+      --border: #E2D9EE;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Top bar */
+    .topbar {
+      background: #1A1128;
+      color: #E9DDF7;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(236, 72, 153, 0.34);
+    }
+
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.28);
+      flex-shrink: 0;
+    }
+
+    .topbar-right {
+      color: #F9A8D4;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 2. Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--primary);
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-top: 1px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .nav a:hover {
+      color: var(--accent-text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-phone {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    /* 3. Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1A1128 0%, #271C3B 55%, #3A2956 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+      padding: 62px 0 92px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(236, 72, 153, 0.48);
+      backdrop-filter: blur(8px);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FDF2F8;
+      margin-bottom: 22px;
+    }
+
+    .rating-stars {
+      color: #F472B6;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.06;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: #F472B6;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: #E2D6F0;
+      max-width: 590px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-accent {
+      background: #DB2777;
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: #BE185D;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: var(--secondary);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 630px;
+    }
+
+    .fact-card {
+      background: rgba(58, 41, 86, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .fact-card strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .fact-card span {
+      font-size: 12px;
+      color: #D7C6EB;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(160deg, rgba(58, 41, 86, 0.88) 0%, rgba(26, 17, 40, 0.94) 100%);
+      border: 1px solid rgba(236, 72, 153, 0.42);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(10, 5, 18, 0.48);
+    }
+
+    .hero-card-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F9A8D4;
+      margin-bottom: 12px;
+    }
+
+    .hero-img-box {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 248px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+      background: #1A1128;
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-caption {
+      font-size: 11px;
+      color: #CDBCE3;
+      margin: 0 0 14px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F5ECFF;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* 4. Highlights */
+    .highlights-wrap {
+      position: relative;
+      z-index: 5;
+      background: var(--bg);
+      padding-bottom: 12px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: -42px;
+    }
+
+    .hl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 30px rgba(39, 28, 59, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hl-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .hl-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .hl-tag.dark {
+      background: #EDE7F6;
+      color: var(--primary);
+    }
+
+    .hl-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .hl-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* 5. Services */
+    .services-section {
+      background: var(--bg);
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      letter-spacing: -0.025em;
+      color: var(--primary);
+      line-height: 1.12;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 460px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .showcase-card {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 40px rgba(39, 28, 59, 0.16);
+    }
+
+    .showcase-media {
+      background: #1A1128;
+      min-height: 250px;
+    }
+
+    .showcase-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 250px;
+    }
+
+    .showcase-body {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .showcase-body .section-eyebrow {
+      color: #F9A8D4;
+    }
+
+    .showcase-body h3 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .showcase-body p {
+      margin: 0;
+      font-size: 15px;
+      color: #E2D6F0;
+    }
+
+    .showcase-list {
+      margin: 4px 0 8px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 14px;
+      color: #F5ECFF;
+      font-weight: 600;
+    }
+
+    .showcase-list li::before {
+      content: "▸ ";
+      color: #F472B6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 4px 14px rgba(39, 28, 59, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(39, 28, 59, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .service-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #F1EAF8;
+      color: var(--secondary);
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.32;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #EFE9F5;
+    }
+
+    .service-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-add {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-add.is-added {
+      background: #DB2777;
+      border-color: #DB2777;
+      color: #FFFFFF;
+    }
+
+    /* 6. Steps */
+    .steps-section {
+      background: var(--surface);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .step-num {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-text);
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 7. Request Builder */
+    .request-section {
+      background: var(--bg);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .request-shell {
+      background: linear-gradient(145deg, #1A1128 0%, #271C3B 54%, #3A2956 100%);
+      border-radius: 24px;
+      padding: 36px;
+      color: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(39, 28, 59, 0.28);
+    }
+
+    .request-head {
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .request-head .section-eyebrow {
+      color: #F9A8D4;
+    }
+
+    .request-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3vw, 35px);
+      color: #FFFFFF;
+      font-weight: 900;
+    }
+
+    .request-head p {
+      margin: 0;
+      font-size: 15px;
+      color: #E2D6F0;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 270px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+      padding-right: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      font-size: 13px;
+      color: #F5ECFF;
+    }
+
+    .check-row input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-price {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F9A8D4;
+      white-space: nowrap;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #EFE5FA;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(26, 17, 40, 0.72);
+      color: #FFFFFF;
+      padding: 11px 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #B4A1CB;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .preview-card {
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .preview-card h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .preview-card .sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 220px;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .stack .btn {
+      width: 100%;
+    }
+
+    .copy-msg {
+      min-height: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* 8. FAQ & Branches */
+    .faq-section {
+      background: var(--surface);
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details.faq-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    details.faq-card summary {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-card summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent-text);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    details.faq-card[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-card p {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .contacts-section {
+      background: var(--bg);
+      padding: 64px 0;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .branch-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .contact-card p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .contact-card strong {
+      color: var(--primary);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      margin-top: 10px;
+      margin-right: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1A1128;
+      color: #E9DDF7;
+      padding: 40px 0 92px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-disclaimer {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      color: #F5ECFF;
+      line-height: 1.55;
+    }
+
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(39, 28, 59, 0.12);
+    }
+
+    .mobile-cta-bar .btn {
+      flex: 1;
+      padding: 11px 10px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 1025px) {
+      .footer {
+        padding-bottom: 36px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .showcase-card,
+      .builder-grid,
+      .faq-grid,
+      .contacts-grid,
+      .steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .highlights-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .topbar-right,
+      .header-phone {
+        display: none;
+      }
+
+      .hero-grid {
+        padding: 40px 0 68px;
+        gap: 26px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero-facts,
+      .highlights-grid,
+      .services-grid,
+      .showcase-list,
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .showcase-body {
+        padding: 22px;
+      }
+
+      .request-shell {
+        padding: 22px 16px;
+        border-radius: 18px;
+      }
+
+      .mobile-cta-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Top bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Люберцы · 2 филиала: Комсомольский пр., 18/1 и ул. 8 Марта, 12 к1</span>
+      </div>
+      <div class="topbar-right">Демо-версия • Не официальный сайт</div>
+    </div>
+  </div>
+
+  <!-- 2. Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Студия полиграфии и печати Сувенирка">
+        <svg width="46" height="40" viewBox="0 0 46 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="46" height="40" rx="10" fill="#271C3B"/>
+          <path d="M2 2H44V38H2V2Z" stroke="#EC4899" stroke-width="1.5" stroke-opacity="0.9"/>
+          <text x="23" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="19" font-weight="900">С</text>
+        </svg>
+        <span>
+          <span class="brand-title">Сувенирка</span>
+          <span class="brand-sub">Студия печати · Люберцы</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">2 филиала</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79252586520">+7 (925) 258-65-20</a>
+        <a class="header-cta" href="#request">Заявка (<span id="headerCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. Hero -->
+    <section class="hero">
+      <svg class="hero-art" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="pinkGlow" cx="76%" cy="35%" r="48%">
+            <stop offset="0%" stop-color="#EC4899" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#1A1128" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="720" fill="url(#pinkGlow)"/>
+        <path d="M0 580 L1440 340" stroke="#EC4899" stroke-opacity="0.18" stroke-width="1.5"/>
+        <path d="M0 620 L1440 380" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="rating-badge">
+              <span class="rating-stars">★★★★★</span>
+              <span>5,0 на Яндекс.Картах · 260+ оценок · «Хорошее место»</span>
+            </div>
+
+            <h1>Полиграфия, фото и <span>сувенирная печать</span> в Люберцах</h1>
+            <p class="hero-lead">Студия «Сувенирка» — два удобных филиала в Люберцах: оперативная печать и фотоуслуги, широкоформатная печать, кружки, футболки, печати и штампы, а также перевод документов с нотариальным заверением.</p>
+
+            <div class="hero-buttons">
+              <a href="#services" class="btn btn-accent">Выбрать услуги</a>
+              <a href="#request" class="btn btn-glass">Рассчитать в Telegram</a>
+            </div>
+
+            <div class="hero-facts">
+              <div class="fact-card">
+                <strong>2 филиала</strong>
+                <span>Комсомольский пр. и 8 Марта</span>
+              </div>
+              <div class="fact-card">
+                <strong>5,0 рейтинг</strong>
+                <span>210+ отзывов на Картах</span>
+              </div>
+              <div class="fact-card">
+                <strong>8 направлений</strong>
+                <span>От копий до сувениров</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Студия Сувенирка Люберцы">
+            <div class="hero-card-eyebrow">2 точки в Люберцах · «Хорошее место»</div>
+            <div class="hero-img-box">
+              <img src="./assets/hero.jpg" alt="Иллюстративный снимок полиграфии, блокнотов, визиток и веера цветов" />
+            </div>
+            <p class="img-caption">Иллюстративное фото — не снимок реального помещения студии.</p>
+            <div class="hero-tags">
+              <span class="hero-tag">Печать и копии</span>
+              <span class="hero-tag">Фото на документы</span>
+              <span class="hero-tag">Кружки и футболки</span>
+              <span class="hero-tag">Баннеры и холсты</span>
+              <span class="hero-tag">Печати и штампы</span>
+              <span class="hero-tag">Переводы</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Highlights -->
+    <section class="highlights-wrap" aria-label="Ключевые направления">
+      <div class="container">
+        <div class="highlights-grid">
+          <a href="#services" class="hl-card">
+            <span class="hl-tag">Оперативно</span>
+            <h3>Печать и копицентр</h3>
+            <div class="hl-bottom"><span>уточняется</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag">Подарки</span>
+            <h3>Кружки, футболки, магниты</h3>
+            <div class="hl-bottom"><span>уточняется</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag dark">Для бизнеса</span>
+            <h3>Печати, штампы и визитки</h3>
+            <div class="hl-bottom"><span>уточняется</span><span>→</span></div>
+          </a>
+          <a href="#contacts" class="hl-card">
+            <span class="hl-tag dark">Удобно рядом</span>
+            <h3>2 филиала в Люберцах</h3>
+            <div class="hl-bottom"><span>Смотреть адреса</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Services -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Каталог направлений</span>
+            <h2>Услуги студии «Сувенирка»</h2>
+          </div>
+          <p>В открытом Taplink цены не опубликованы — стоимость честно отмечена как «уточняется». Выберите услуги и нужный филиал для расчёта в Telegram.</p>
+        </div>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img src="./assets/hero.jpg" alt="Иллюстративный снимок полиграфии и печатных материалов" />
+          </div>
+          <div class="showcase-body">
+            <span class="section-eyebrow" style="margin:0;">Чистая навигация без сломанных ссылок</span>
+            <h3>Выберите филиал и отправьте макет в Telegram</h3>
+            <p>В отличие от устаревших ссылок и противоречивого графика, здесь оба филиала Люберец разложены понятно — с отдельными телефонами, почтами и режимом работы.</p>
+            <ul class="showcase-list">
+              <li>Комсомольский пр., 18/1 (5,0)</li>
+              <li>ул. 8 Марта, 12, корп. 1</li>
+              <li>Передача файлов онлайн</li>
+              <li>Расчёт без звонков вслепую</li>
+            </ul>
+            <div>
+              <a href="#request" class="btn btn-accent">Перейти к заявке</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Steps -->
+    <section class="steps-section" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Как это работает</span>
+            <h2>Заказ за 3 шага</h2>
+          </div>
+          <p>Без онлайн-оплаты: соберите список услуг, выберите удобный филиал и отправьте готовый текст заявки.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Отметьте нужные услуги</h3>
+            <p>Выберите печать, фотоуслуги, полиграфию, сувениры, изготовление штампов или перевод документов.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Выберите филиал</h3>
+            <p>Укажите точку на Комсомольском проспекте или на улице 8 Марта, чтобы забрать заказ там, где удобнее.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Отправьте в Telegram</h3>
+            <p>Скопируйте текст заявки или откройте бота @gem315432g_bot для отправки запроса на расчёт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Request Builder -->
+    <section class="request-section" id="request">
+      <div class="container">
+        <div class="request-shell">
+          <div class="request-head">
+            <span class="section-eyebrow">Локальный конструктор заявки</span>
+            <h2>Заявка на расчёт в Telegram</h2>
+            <p>Никакой оплаты на сайте: данные остаются в вашем браузере и формируют готовое сообщение.</p>
+          </div>
+
+          <div class="builder-grid">
+            <div class="form-card">
+              <div class="checklist" id="checklist"></div>
+
+              <div class="field">
+                <label for="fBranch">Удобный филиал</label>
+                <select id="fBranch">
+                  <option value="Комсомольский пр., д. 18/1 (Пн–Пт 10–20, Сб 10–16)">Комсомольский пр., д. 18/1 (Пн–Пт 10–20, Сб 10–16)</option>
+                  <option value="ул. 8 Марта, д. 12, корп. 1 (Пн–Пт 10–20)">ул. 8 Марта, д. 12, корп. 1 (Пн–Пт 10–20)</option>
+                  <option value="Уточнить удобный филиал">Уточнить удобный филиал</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fName">Ваше имя</label>
+                  <input id="fName" type="text" placeholder="Екатерина" />
+                </div>
+                <div class="field">
+                  <label for="fContact">Телефон или @telegram</label>
+                  <input id="fContact" type="text" placeholder="+7 999 000-00-00" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fTime">Желаемый срок / время</label>
+                <input id="fTime" type="text" placeholder="Сегодня до 19:00 или на этой неделе" />
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label for="fComment">Комментарий</label>
+                <textarea id="fComment" placeholder="Тираж, формат, наличие макета или пожелания по сувенирам"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <h3>Предпросмотр заявки</h3>
+              <p class="sub">Готовый текст для отправки в Telegram.</p>
+              <div class="preview-box" id="previewText" aria-live="polite"></div>
+
+              <div class="stack">
+                <button type="button" class="btn btn-dark" id="copyBtn">Скопировать заявку</button>
+                <a class="btn btn-accent" id="botLink" href="https://t.me/gem315432g_bot?start=demo_souvenirca-lyubertsy" target="_blank" rel="noopener noreferrer">Открыть бота @gem315432g_bot</a>
+                <a class="btn btn-outline" id="shareLink" href="https://t.me/share/url?text=" target="_blank" rel="noopener noreferrer">Поделиться в Telegram</a>
+              </div>
+              <div class="copy-msg" id="copyMsg" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Полезно знать</span>
+            <h2>Частые вопросы</h2>
+          </div>
+          <p>Ответы про филиалы, передачу файлов и расчёт стоимости услуг.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-card" open>
+            <summary>Почему на услуги указана цена «уточняется»?</summary>
+            <p>В открытой карточке Taplink прайс не опубликован: стоимость зависит от тиража, формата и материала. Сформируйте заявку для точного расчёта.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Какой режим работы у двух филиалов?</summary>
+            <p>Комсомольский пр., 18/1: Пн–Пт 10:00–20:00, Сб 10:00–16:00, Вс — выходной (в шапке Taplink также встречается общая подпись «пн-суб 10-20»). Филиал на ул. 8 Марта, 12 к1: Пн–Пт 10:00–20:00, Сб–Вс — выходной.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Как лучше передать файлы для печати?</summary>
+            <p>В открытых источниках указано, что студия не принимает флешки — удобнее отправлять файлы заранее на почту нужного филиала или в Telegram.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Куда отправляются данные из формы?</summary>
+            <p>Никуда автоматически. Демо-страница работает локально в браузере и без онлайн-оплаты.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Contacts (2 branches) -->
+    <section class="contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Два филиала</span>
+            <h2>Адреса и контакты в Люберцах</h2>
+          </div>
+          <p>Выберите ближайшую точку — у каждого филиала свои контакты для отправки файлов.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="branch-badge">Филиал 1 · Рейтинг 5,0</span>
+            <h3>Комсомольский проспект, д. 18/1</h3>
+            <p><strong>Ориентир:</strong> 1 этаж, рядом с аптекой «Планета здоровья»</p>
+            <p><strong>График:</strong> Пн–Пт 10:00–20:00, Сб 10:00–16:00, Вс — выходной</p>
+            <p><strong>Телефон:</strong> <a href="tel:+79252586520" style="color:var(--accent-text);font-weight:700;">+7 (925) 258-65-20</a></p>
+            <p><strong>Email:</strong> <a href="mailto:pechatforyou@yandex.ru" style="color:var(--accent-text);font-weight:600;">pechatforyou@yandex.ru</a></p>
+            <p><strong>Отзывы:</strong> Яндекс.Карты 5,0/5 (260+ оценок, 210+ отзывов, «Хорошее место»)</p>
+            <a class="contact-link" href="https://t.me/souvenircalyb" target="_blank" rel="noopener noreferrer">Telegram @souvenircalyb →</a>
+            <a class="contact-link" href="https://vk.com/souvenirca" target="_blank" rel="noopener noreferrer">ВКонтакте →</a>
+          </div>
+
+          <div class="contact-card">
+            <span class="branch-badge">Филиал 2</span>
+            <h3>ул. 8 Марта, д. 12, корп. 1</h3>
+            <p><strong>Город:</strong> Московская обл., г. Люберцы</p>
+            <p><strong>График:</strong> Пн–Пт 10:00–20:00, Сб–Вс — выходной</p>
+            <p><strong>Телефон:</strong> <a href="tel:+79251059315" style="color:var(--accent-text);font-weight:700;">+7 (925) 105-93-15</a></p>
+            <p><strong>Email:</strong> <a href="mailto:fotokopii12.1@yandex.ru" style="color:var(--accent-text);font-weight:600;">fotokopii12.1@yandex.ru</a></p>
+            <p><strong>Примечание:</strong> режим работы в выходные рекомендуется уточнить перед визитом</p>
+            <a class="contact-link" href="https://t.me/souvenircalyb" target="_blank" rel="noopener noreferrer">Telegram @souvenircalyb →</a>
+            <a class="contact-link" href="https://taplink.cc/souvenirca" target="_blank" rel="noopener noreferrer">Taplink →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand" style="color:#FFFFFF;">
+          <svg width="40" height="34" viewBox="0 0 46 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="46" height="40" rx="10" fill="#3A2956"/>
+            <path d="M2 2H44V38H2V2Z" stroke="#EC4899" stroke-width="1.5" stroke-opacity="0.85"/>
+            <text x="23" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="900">С</text>
+          </svg>
+          <span style="font-weight:800;">Студия «Сувенирка» · Люберцы (2 филиала)</span>
+        </div>
+        <div style="font-size:13.5px;color:#D7C6EB;">+7 (925) 258-65-20 · +7 (925) 105-93-15</div>
+      </div>
+
+      <div class="footer-disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными. Изображение на странице носит иллюстративный характер и не является фотографиями студии.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" aria-label="Быстрые действия">
+    <a href="tel:+79252586520" class="btn btn-dark">Позвонить</a>
+    <a href="#request" class="btn btn-accent">Заявка в TG</a>
+  </div>
+
+  <script>
+    (function () {
+      const BOT_USERNAME = "gem315432g_bot";
+      const LEAD_ID = "souvenirca-lyubertsy";
+      const BUSINESS_NAME = "Студия «Сувенирка»";
+
+      const services = [
+        { icon: "🖨", tag: "Копицентр", name: "Ксерокопия, ч/б и цветная печать, сканирование, отправка документов", desc: "Оперативная работа с документами для учёбы, офиса и повседневных задач.", price: "уточняется" },
+        { icon: "📸", tag: "Фото", name: "Фото на документы и печать фотографий", desc: "Снимки на паспорт, визу, пропуска и печать любимых кадров.", price: "уточняется" },
+        { icon: "📎", tag: "Оформление", name: "Ламинирование и брошюровка", desc: "Защита документов плёнкой и аккуратный переплёт материалов.", price: "уточняется" },
+        { icon: "💳", tag: "Полиграфия", name: "Полиграфия (визитки, листовки, буклеты, наклейки, сертификаты)", desc: "Деловая и рекламная полиграфия под тираж и формат задачи.", price: "уточняется" },
+        { icon: "🖼", tag: "Интерьер", name: "Широкоформатная и интерьерная печать, баннеры, картины на холсте", desc: "Печать крупных форматов для оформления мероприятий и помещений.", price: "уточняется" },
+        { icon: "🎁", tag: "Сувениры", name: "Сувенирная продукция (кружки, футболки, подушки, брелоки, магниты)", desc: "Персональные подарки и брендированный мерч с вашим дизайном.", price: "уточняется" },
+        { icon: "🔖", tag: "Бизнес", name: "Изготовление печатей и штампов", desc: "Печати и штампы для организаций, ИП и индивидуальных задач.", price: "уточняется" },
+        { icon: "🌐", tag: "Документы", name: "Перевод документов с нотариальным заверением", desc: "Подготовка переводов документов с последующим заверением.", price: "уточняется" }
+      ];
+
+      const selected = new Set();
+      const servicesGrid = document.getElementById("servicesGrid");
+      const checklist = document.getElementById("checklist");
+      const headerCount = document.getElementById("headerCount");
+
+      function renderServices() {
+        servicesGrid.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const isAdded = selected.has(idx);
+          const card = document.createElement("article");
+          card.className = "service-card";
+
+          const top = document.createElement("div");
+          top.className = "service-top";
+          const icon = document.createElement("span");
+          icon.className = "service-icon";
+          icon.textContent = it.icon;
+          const tag = document.createElement("span");
+          tag.className = "service-tag";
+          tag.textContent = it.tag;
+          top.appendChild(icon);
+          top.appendChild(tag);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = it.name;
+          const p = document.createElement("p");
+          p.textContent = it.desc;
+
+          const foot = document.createElement("div");
+          foot.className = "service-foot";
+          const price = document.createElement("span");
+          price.className = "service-price";
+          price.textContent = it.price;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-add" + (isAdded ? " is-added" : "");
+          btn.textContent = isAdded ? "✓ В заявке" : "+ В заявку";
+          btn.addEventListener("click", function () {
+            if (selected.has(idx)) selected.delete(idx);
+            else selected.add(idx);
+            syncUI();
+          });
+
+          foot.appendChild(price);
+          foot.appendChild(btn);
+          card.appendChild(top);
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(foot);
+          servicesGrid.appendChild(card);
+        });
+      }
+
+      function renderChecklist() {
+        checklist.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const row = document.createElement("label");
+          row.className = "check-row";
+
+          const left = document.createElement("span");
+          left.className = "check-left";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = selected.has(idx);
+          cb.addEventListener("change", function () {
+            if (cb.checked) selected.add(idx);
+            else selected.delete(idx);
+            syncUI();
+          });
+          const title = document.createElement("span");
+          title.textContent = it.name;
+          left.appendChild(cb);
+          left.appendChild(title);
+
+          const pr = document.createElement("span");
+          pr.className = "check-price";
+          pr.textContent = it.price;
+
+          row.appendChild(left);
+          row.appendChild(pr);
+          checklist.appendChild(row);
+        });
+      }
+
+      const fBranch = document.getElementById("fBranch");
+      const fName = document.getElementById("fName");
+      const fContact = document.getElementById("fContact");
+      const fTime = document.getElementById("fTime");
+      const fComment = document.getElementById("fComment");
+      const previewText = document.getElementById("previewText");
+      const botLink = document.getElementById("botLink");
+      const shareLink = document.getElementById("shareLink");
+
+      function buildText() {
+        const lines = ["Заявка (демо): " + BUSINESS_NAME + " (Люберцы)"];
+        lines.push("Филиал: " + fBranch.value);
+        if (selected.size > 0) {
+          lines.push("");
+          lines.push("Выбранные услуги:");
+          selected.forEach(function (idx) {
+            lines.push("• " + services[idx].name + " (" + services[idx].price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя: " + (fName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (fContact.value.trim() || "не указан"));
+        lines.push("Желаемое время: " + (fTime.value.trim() || "уточняется"));
+        if (fComment.value.trim()) lines.push("Комментарий: " + fComment.value.trim());
+        lines.push("Код демо: " + LEAD_ID);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        previewText.textContent = t;
+        botLink.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + LEAD_ID;
+        shareLink.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      function syncUI() {
+        headerCount.textContent = String(selected.size);
+        renderServices();
+        renderChecklist();
+        updatePreview();
+      }
+
+      [fBranch, fName, fContact, fTime, fComment].forEach(function (el) {
+        el.addEventListener("input", updatePreview);
+        el.addEventListener("change", updatePreview);
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const text = buildText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyMsg.textContent = "Заявка скопирована в буфер обмена!";
+            setTimeout(function () { copyMsg.textContent = ""; }, 2600);
+          }).catch(function () {
+            copyMsg.textContent = "Выделите текст выше и скопируйте вручную.";
+          });
+        } else {
+          copyMsg.textContent = "Выделите текст выше и скопируйте вручную.";
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

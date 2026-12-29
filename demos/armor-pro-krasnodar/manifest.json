@@ -1,0 +1,16 @@
+{
+  "lead_id": "armor-pro-krasnodar",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/armor-pro-krasnodar/",
+  "repo_path": "demos/armor-pro-krasnodar/",
+  "mockup_desktop": "mockups/armor-pro-krasnodar/desktop.jpg",
+  "mockup_mobile": "mockups/armor-pro-krasnodar/mobile.jpg",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "Цены на услуги не опубликованы в открытых источниках (помечено «уточняется»)",
+    "График работы указан ориентировочно по данным 2ГИС (10:00–20:00)",
+    "Использовано иллюстративное студийное фото ./assets/hero.jpg (не фото клиента)"
+  ],
+  "built_at": "2026-12-29T16:58:00Z"
+}

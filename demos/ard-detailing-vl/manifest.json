@@ -1,0 +1,16 @@
+{
+  "lead_id": "ard-detailing-vl",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/ard-detailing-vl/",
+  "repo_path": "demos/ard-detailing-vl/",
+  "mockup_desktop": "mockups/ard-detailing-vl/desktop.jpg",
+  "mockup_mobile": "mockups/ard-detailing-vl/mobile.jpg",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "Цены на услуги не опубликованы в открытых источниках (помечено «уточняется»)",
+    "График работы не указан в открытых источниках (помечено «уточняется»)",
+    "Использовано иллюстративное студийное фото ./assets/hero.jpg (не фото клиента)"
+  ],
+  "built_at": "2026-12-29T16:58:00Z"
+}

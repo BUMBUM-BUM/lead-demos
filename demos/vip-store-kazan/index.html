@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Store — Шоурум мужской и женской одежды в Казани (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #18181B;
+      --secondary: #3F3B37;
+      --accent: #7F2F2B;
+      --accent-hover: #993C37;
+      --gold: #C6AD87;
+      --bg: #F3EEE6;
+      --surface: #FAF7F2;
+      --card: #FFFFFF;
+      --text: #1B1918;
+      --muted: #5F5852;
+      --border: #DDD4C8;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Announcement / Disclaimer Top Bar */
+    .topbar {
+      background: #111113;
+      color: #E7E0D5;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #C6AD87;
+      box-shadow: 0 0 0 3px rgba(198, 173, 135, 0.22);
+      flex-shrink: 0;
+    }
+
+    .topbar-right {
+      color: #C6AD87;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary);
+    }
+
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(198, 173, 135, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .nav a {
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-phone {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #FAF7F2;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #18181B;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(900px 520px at 82% 28%, rgba(127, 47, 43, 0.36), transparent 62%),
+        radial-gradient(680px 440px at 14% 78%, rgba(198, 173, 135, 0.16), transparent 65%),
+        linear-gradient(135deg, #131315 0%, #1F1D1B 52%, #141211 100%);
+      color: #FAF7F2;
+      padding: 76px 0 116px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 70% 45%, black 18%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.08);
+      border: 1px solid rgba(198, 173, 135, 0.42);
+      color: #F4EDE2;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stars {
+      color: #E2B86B;
+      letter-spacing: 1px;
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 5.6vw, 72px);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      color: #FAF7F2;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 32px;
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: #D6CFC5;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--accent);
+      color: #FAF7F2;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(250, 247, 242, 0.28);
+      background: rgba(250, 247, 242, 0.04);
+      color: #FAF7F2;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(198, 173, 135, 0.12);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(250, 247, 242, 0.12);
+      font-size: 13px;
+      color: #CFC7BC;
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: #FAF7F2;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Editorial Hero Poster Composition (No Fake Photos) */
+    .hero-editorial {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .lookbook-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 4.8;
+      border-radius: 6px;
+      padding: 28px;
+      background:
+        linear-gradient(160deg, rgba(127, 47, 43, 0.52) 0%, rgba(28, 25, 23, 0.92) 52%, #121110 100%);
+      border: 1px solid rgba(198, 173, 135, 0.34);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .lookbook-frame::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(198, 173, 135, 0.22);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .lookbook-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .lookbook-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .lookbook-svg {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      opacity: 0.88;
+    }
+
+    .lookbook-wordmark {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 0.95;
+      color: #FAF7F2;
+      text-transform: uppercase;
+    }
+
+    .lookbook-tagline {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #DDD4C8;
+    }
+
+    .lookbook-bottom {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(198, 173, 135, 0.22);
+      font-size: 11.5px;
+      color: #D8D0C4;
+    }
+
+    .lookbook-bottom span strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #FAF7F2;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Overlapping Category Strip */
+    .highlights-wrap {
+      position: relative;
+      z-index: 10;
+      margin-top: -58px;
+      margin-bottom: 64px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 20px 48px rgba(24, 24, 27, 0.09);
+      overflow: hidden;
+    }
+
+    .highlight-item {
+      padding: 24px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .highlight-item:last-child {
+      border-right: 0;
+    }
+
+    .highlight-item:hover {
+      background: var(--surface);
+    }
+
+    .hl-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .hl-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .hl-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .hl-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 440px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Catalog Poster Cards */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.44fr 0.56fr;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(24, 24, 27, 0.08);
+      border-color: #C4B7A6;
+    }
+
+    .poster-visual {
+      position: relative;
+      min-height: 230px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FAF7F2;
+      overflow: hidden;
+    }
+
+    .poster-visual::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(250, 247, 242, 0.22);
+      pointer-events: none;
+    }
+
+    .poster-outerwear {
+      background: linear-gradient(155deg, #27272A 0%, #161618 55%, #5E2623 100%);
+    }
+
+    .poster-suits {
+      background: linear-gradient(155deg, #3A332C 0%, #201C18 60%, #141210 100%);
+    }
+
+    .poster-shoes {
+      background: linear-gradient(155deg, #5C2B27 0%, #2B1716 58%, #181414 100%);
+    }
+
+    .poster-base {
+      background: linear-gradient(155deg, #4B463F 0%, #292522 58%, #191817 100%);
+    }
+
+    .poster-index {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .poster-label {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+    }
+
+    .poster-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.72);
+    }
+
+    .product-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--primary);
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: #FAF7F2;
+    }
+
+    .add-btn.added {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF7F2;
+    }
+
+    /* Editorial Promo Banner */
+    .promo-strip {
+      margin-top: 28px;
+      padding: 20px 26px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #1E1A18 0%, #312321 100%);
+      color: #FAF7F2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(198, 173, 135, 0.25);
+    }
+
+    .promo-strip strong {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    .promo-strip span {
+      font-size: 14px;
+      color: #E2DBD0;
+    }
+
+    /* 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      padding: 28px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .step-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Dark Telegram Order Builder */
+    .order-section {
+      background:
+        radial-gradient(840px 460px at 88% 18%, rgba(127, 47, 43, 0.30), transparent 62%),
+        linear-gradient(145deg, #121214 0%, #1C1917 58%, #141211 100%);
+      color: #FAF7F2;
+      padding: 80px 0;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .order-panel {
+      background: rgba(250, 247, 242, 0.04);
+      border: 1px solid rgba(198, 173, 135, 0.24);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #D9D1C5;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 4px;
+      border: 1px solid rgba(250, 247, 242, 0.18);
+      background: rgba(17, 17, 19, 0.72);
+      color: #FAF7F2;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 173, 135, 0.34);
+      background: rgba(250, 247, 242, 0.05);
+      color: #EDE6DC;
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s ease;
+    }
+
+    .chip-check input {
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .chip-check.active {
+      background: rgba(127, 47, 43, 0.55);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .preview-box {
+      background: #0F0F10;
+      border: 1px solid rgba(198, 173, 135, 0.28);
+      border-radius: 6px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #EFE8DD;
+      white-space: pre-wrap;
+      min-height: 220px;
+      margin-bottom: 16px;
+    }
+
+    .order-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-tg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 0;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-tg:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 4px;
+      background: transparent;
+      color: #FAF7F2;
+      border: 1px solid rgba(198, 173, 135, 0.45);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(198, 173, 135, 0.14);
+    }
+
+    .order-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: #B8AEA2;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-body {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Contacts & Socials */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .contact-val {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      background: #121214;
+      color: #C7BFB3;
+      padding: 40px 0 36px;
+      border-top: 1px solid rgba(198, 173, 135, 0.18);
+    }
+
+    .disclaimer-box {
+      padding: 14px 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(198, 173, 135, 0.38);
+      background: rgba(198, 173, 135, 0.08);
+      color: #EFE7DA;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #9A9288;
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(20, 19, 18, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(198, 173, 135, 0.28);
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .mb-call {
+      background: transparent;
+      border: 1px solid rgba(250, 247, 242, 0.32);
+      color: #FAF7F2;
+    }
+
+    .mb-order {
+      background: var(--accent);
+      color: #FAF7F2;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #18181B;
+      color: #FAF7F2;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-editorial {
+        justify-content: flex-start;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .highlight-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .highlight-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 66px;
+      }
+
+      .topbar-right,
+      .nav,
+      .header-phone {
+        display: none;
+      }
+
+      .header-inner {
+        min-height: 62px;
+      }
+
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 36px 0 74px;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+
+      .hero-subtitle {
+        font-size: 14.5px;
+        margin-bottom: 22px;
+      }
+
+      .rating-badge {
+        font-size: 11.5px;
+        padding: 6px 12px;
+        margin-bottom: 16px;
+      }
+
+      .lookbook-frame {
+        display: none;
+      }
+
+      .highlights-wrap {
+        margin-top: -40px;
+        margin-bottom: 42px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .highlight-item {
+        padding: 16px 14px;
+      }
+
+      .hl-title {
+        font-size: 18px;
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .poster-visual {
+        min-height: 150px;
+      }
+
+      .steps-grid,
+      .contacts-grid,
+      .field-grid,
+      .order-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="live-dot"></span>
+        <span>Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников.</span>
+      </div>
+      <div class="topbar-right">Казань · пр. Ямашева, 17 · Ежедневно 11:00–21:00</div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram">VS</span>
+        <span class="brand-text">
+          <span class="brand-name">VIP Store</span>
+          <span class="brand-sub">Showroom · Казань</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#catalog">Коллекции</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#order">Заявка</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79872393939">+7 (987) 239-39-39</a>
+        <a class="header-cta" href="#order">
+          Заявка <span class="cart-pill" id="headerCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="rating-badge">
+          <span class="stars">★★★★★</span>
+          <span>5,0 · ~23 900 подписчиков в VK</span>
+        </div>
+
+        <h1 class="hero-title">
+          Мужской и женский <em>шоурум</em> на каждый день и особый случай
+        </h1>
+
+        <p class="hero-subtitle">
+          Направления VIP Store и VIP Store Girls в Казани: верхняя одежда, костюмы, обувь из натуральной кожи, база и джинсы. Выберите категории и оформите быструю текстовую заявку в Telegram — уточним размер и наличие без ожидания.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#order">Оформить заявку в TG</a>
+          <a class="btn-ghost" href="#catalog">Смотреть категории</a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>Ежедневно 11:00–21:00</strong>
+            пр. Ямашева, 17, Казань
+          </div>
+          <div>
+            <strong>До −50%</strong>
+            на последние размеры
+          </div>
+          <div>
+            <strong>Без онлайн-оплаты</strong>
+            только уточнение и резерв
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-editorial" aria-hidden="true">
+        <div class="lookbook-frame">
+          <div class="lookbook-top">
+            <span>Kazan · Est. Showroom</span>
+            <span>Vol. 01</span>
+          </div>
+
+          <div class="lookbook-center">
+            <svg class="lookbook-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="44" stroke="#C6AD87" stroke-width="1" stroke-dasharray="3 4"/>
+              <path d="M50 18L76 50L50 82L24 50L50 18Z" stroke="#FAF7F2" stroke-width="1.2"/>
+              <path d="M50 30L64 50L50 70L36 50L50 30Z" stroke="#C6AD87" stroke-width="1"/>
+              <circle cx="50" cy="50" r="4" fill="#C6AD87"/>
+            </svg>
+            <div class="lookbook-wordmark">VIP<br/>Store</div>
+            <div class="lookbook-tagline">Men &amp; Girls · Apparel &amp; Shoes</div>
+          </div>
+
+          <div class="lookbook-bottom">
+            <span><strong>5,0</strong>Яндекс и 2ГИС</span>
+            <span><strong>23,9K</strong>Подписчиков VK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlapping Category Highlights -->
+  <div class="container highlights-wrap">
+    <div class="highlights-grid">
+      <a href="#catalog" class="highlight-item">
+        <span class="hl-num">01 · Верхняя одежда</span>
+        <span class="hl-title">Куртки и пуховики</span>
+        <span class="hl-price">8 500 – 12 000 ₽</span>
+        <span class="hl-note">Ориентир цен из открытых источников</span>
+      </a>
+      <a href="#catalog" class="highlight-item">
+        <span class="hl-num">02 · Образы</span>
+        <span class="hl-title">Костюмы</span>
+        <span class="hl-price">7 500 – 12 500 ₽</span>
+        <span class="hl-note">Повседневные, спортивные, утеплённые</span>
+      </a>
+      <a href="#catalog" class="highlight-item">
+        <span class="hl-num">03 · Обувь</span>
+        <span class="hl-title">Кожа, замша, мех</span>
+        <span class="hl-price">4 300 – 8 600 ₽</span>
+        <span class="hl-note">Наличие размеров уточняется</span>
+      </a>
+      <a href="#catalog" class="highlight-item">
+        <span class="hl-num">04 · Гардероб</span>
+        <span class="hl-title">База и джинсы</span>
+        <span class="hl-price">2 000 – 4 500 ₽</span>
+        <span class="hl-note">Толстовки, лонгсливы, брюки</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Основные направления</span>
+          <h2 class="section-title">Категории шоурума</h2>
+        </div>
+        <p class="section-desc">
+          Нажмите «+ В заявку» на нужных категориях — они автоматически добавятся в конструктор сообщения для Telegram. Фото шоурума в демо-версии не выдумываются: используются редакционные постерные карточки.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="product-card">
+          <div class="poster-visual poster-outerwear">
+            <span class="poster-index">Категория 01</span>
+            <div class="poster-label">Outerwear &amp; Down</div>
+            <span class="poster-sub">VIP Store · Kazan</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-cat">Верхняя одежда</div>
+              <h3 class="product-title">Куртки и пуховики</h3>
+              <p class="product-desc">Сезонные модели для города и повседневной носки. Поможем подобрать посадку и размер по замерам.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">8 500 – 12 000 ₽</span>
+              <button class="add-btn" type="button" data-item="Куртки и пуховики (8 500 – 12 000 ₽)">+ В заявку</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="poster-visual poster-suits">
+            <span class="poster-index">Категория 02</span>
+            <div class="poster-label">Suits &amp; Sets</div>
+            <span class="poster-sub">Men &amp; Girls</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-cat">Комплекты</div>
+              <h3 class="product-title">Костюмы</h3>
+              <p class="product-desc">Повседневные, спортивные и утеплённые комплекты. Уточняем цвета и размеры по запросу.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">7 500 – 12 500 ₽</span>
+              <button class="add-btn" type="button" data-item="Костюмы (7 500 – 12 500 ₽)">+ В заявку</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="poster-visual poster-shoes">
+            <span class="poster-index">Категория 03</span>
+            <div class="poster-label">Leather &amp; Suede</div>
+            <span class="poster-sub">Footwear Edit</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-cat">Обувь</div>
+              <h3 class="product-title">Обувь (натуральная кожа, замша, мех)</h3>
+              <p class="product-desc">Подбор пары под сезон и длину стопы. Возможна примерка в шоуруме на пр. Ямашева, 17.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">4 300 – 8 600 ₽</span>
+              <button class="add-btn" type="button" data-item="Обувь (4 300 – 8 600 ₽)">+ В заявку</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="poster-visual poster-base">
+            <span class="poster-index">Категория 04</span>
+            <div class="poster-label">Essentials &amp; Denim</div>
+            <span class="poster-sub">Daily Wardrobe</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-cat">Базовый гардероб</div>
+              <h3 class="product-title">Толстовки, лонгсливы, брюки и джинсы</h3>
+              <p class="product-desc">Универсальная база на каждый день для мужского и женского направлений шоурума.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">2 000 – 4 500 ₽</span>
+              <button class="add-btn" type="button" data-item="База и джинсы (2 000 – 4 500 ₽)">+ В заявку</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="promo-strip">
+        <div>
+          <strong>Скидки до 50%</strong>
+          <span>на последние размеры — отметьте свой размер в заявке, чтобы сразу проверить остатки.</span>
+        </div>
+        <a class="btn-primary" href="#order">Уточнить наличие</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Steps -->
+  <section class="section section-surface" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Без лишних переписок</span>
+          <h2 class="section-title">3 шага до примерки</h2>
+        </div>
+        <p class="section-desc">
+          Заменяет десятки однотипных сообщений «какая цена / есть ли размер» в разных соцсетях одним аккуратным запросом.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Выберите категории</h3>
+          <p class="step-text">Отметьте верхнюю одежду, костюмы, обувь или базу — ориентиры цен подставятся автоматически.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Укажите размер и время</h3>
+          <p class="step-text">Напишите нужный размер (мужской / женский), удобный контакт и когда планируете визит.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Отправьте в Telegram</h3>
+          <p class="step-text">Скопируйте готовый текст или откройте предзаполненную заявку в боте — без онлайн-оплаты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Telegram Order Builder -->
+  <section class="order-section" id="order">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <div>
+          <span class="eyebrow" style="color: var(--gold);">Конструктор заявки</span>
+          <h2 class="section-title" style="color: #FAF7F2;">Собрать заявку в Telegram</h2>
+        </div>
+        <p class="section-desc" style="color: #D2C9BC;">
+          Это демо-конструктор без оплаты и без сохранения данных на сторонних серверах. Текст формируется прямо в браузере.
+        </p>
+      </div>
+
+      <div class="order-grid">
+        <div class="order-panel">
+          <div class="field">
+            <label>Интересующие категории</label>
+            <div class="chips-wrap" id="categoryChips">
+              <label class="chip-check"><input type="checkbox" value="Куртки и пуховики (8 500 – 12 000 ₽)" />Куртки и пуховики</label>
+              <label class="chip-check"><input type="checkbox" value="Костюмы (7 500 – 12 500 ₽)" />Костюмы</label>
+              <label class="chip-check"><input type="checkbox" value="Обувь (4 300 – 8 600 ₽)" />Обувь</label>
+              <label class="chip-check"><input type="checkbox" value="База и джинсы (2 000 – 4 500 ₽)" />База и джинсы</label>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="clientName">Ваше имя</label>
+              <input id="clientName" type="text" placeholder="Например, Алина" />
+            </div>
+            <div class="field">
+              <label for="clientContact">Телефон или @username</label>
+              <input id="clientContact" type="text" placeholder="+7 (___) ___-__-__" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="department">Направление</label>
+              <select id="department">
+                <option value="Мужской и женский отделы">Мужской и женский</option>
+                <option value="VIP Store (мужской)">VIP Store (мужской)</option>
+                <option value="VIP Store Girls (женский)">VIP Store Girls (женский)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="visitTime">Удобное время / адрес</label>
+              <input id="visitTime" type="text" placeholder="Сегодня к 18:00, пр. Ямашева, 17" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="clientComment">Размер, цвет, комментарий</label>
+            <textarea id="clientComment" placeholder="Например: интересует пуховик размера M и уточнить акции на последние размеры"></textarea>
+          </div>
+        </div>
+
+        <div class="order-panel">
+          <label style="display:block;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#C6AD87;margin-bottom:10px;">
+            Предпросмотр заявки
+          </label>
+          <div class="preview-box" id="orderPreview"></div>
+
+          <div class="order-actions">
+            <button type="button" class="btn-copy" id="copyOrderBtn">Скопировать заявку</button>
+            <a class="btn-tg" id="tgShareBtn" href="https://t.me/gem315432g_bot?start=demo_vip-store-kazan" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a>
+          </div>
+          <p class="order-note">
+            Бот демонстрации: <a href="https://t.me/gem315432g_bot?start=demo_vip-store-kazan" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">@gem315432g_bot</a> ·
+            <a href="https://t.me/share/url" id="tgTextLink" target="_blank" rel="noopener noreferrer" style="color:#E7E0D5;text-decoration:underline;">Отправить готовый текст через TG</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-surface" id="faq">
+    <div class="container">
+      <div class="section-head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;">
+        <span class="eyebrow">Вопросы и ответы</span>
+        <h2 class="section-title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Можно ли оплатить заказ прямо на сайте?</summary>
+          <div class="faq-body">
+            Нет. В этой демо-версии онлайн-оплата отключена. Вы формируете текстовую заявку, чтобы уточнить точный размер, цвет и актуальное наличие.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Где находится шоурум VIP Store в Казани?</summary>
+          <div class="faq-body">
+            В открытых источниках указан адрес: пр. Ямашева, 17 (также встречается ориентир пр. Ямашева, 97). Перед визитом рекомендуем уточнить точный вход по телефону или в соцсетях.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Актуальны ли указанные цены?</summary>
+          <div class="faq-body">
+            Цены в демо-каталоге приведены как ориентиры из открытых источников (2 000–12 500 ₽ в зависимости от категории). Итоговая стоимость и наличие скидок до 50% на последние размеры уточняются у менеджера.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Какие направления представлены?</summary>
+          <div class="faq-body">
+            Мужское и женское направления — VIP Store и VIP Store Girls. В каталоге собраны куртки и пуховики, костюмы, обувь и базовый гардероб.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Связаться и найти</span>
+          <h2 class="section-title">Контакты шоурума</h2>
+        </div>
+        <p class="section-desc">
+          Данные взяты из открытых карточек и сообществ. Email не указан, чтобы не выдумывать недостоверные реквизиты.
+        </p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <div class="contact-label">Телефон</div>
+          <div class="contact-val"><a href="tel:+79872393939">+7 (987) 239-39-39</a></div>
+          <p class="contact-sub">Ежедневно с 11:00 до 21:00</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-label">Адрес в Казани</div>
+          <div class="contact-val">пр. Ямашева, 17</div>
+          <p class="contact-sub">Также встречается ориентир: пр. Ямашева, 97 (уточняется перед визитом).</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-label">Соцсети и каналы</div>
+          <div class="contact-val">VIP Store Online</div>
+          <div class="social-row">
+            <a class="social-link" href="https://vk.com/vip_store_kzn" target="_blank" rel="noopener noreferrer">VK (основное)</a>
+            <a class="social-link" href="https://vk.com/vipstoregirls" target="_blank" rel="noopener noreferrer">VK Girls</a>
+            <a class="social-link" href="https://t.me/VipStoregirls" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="social-link" href="https://wa.me/79872393939" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>Дисклеймер:</strong> Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+      <div class="footer-bottom">
+        <span>VIP Store · Казань (демо-концепт сайта и конструктора заявки)</span>
+        <span>Без онлайн-оплаты · Без аналитики · Без хранения персональных данных</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar">
+    <a class="mb-call" href="tel:+79872393939">Позвонить</a>
+    <a class="mb-order" href="#order">Заявка в TG</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Текст заявки скопирован</div>
+
+  <script>
+    (function () {
+      const BOT_URL = "https://t.me/gem315432g_bot?start=demo_vip-store-kazan";
+      const checkboxes = Array.from(document.querySelectorAll('#categoryChips input[type="checkbox"]'));
+      const addBtns = Array.from(document.querySelectorAll(".add-btn"));
+      const nameInput = document.getElementById("clientName");
+      const contactInput = document.getElementById("clientContact");
+      const deptSelect = document.getElementById("department");
+      const timeInput = document.getElementById("visitTime");
+      const commentInput = document.getElementById("clientComment");
+      const previewEl = document.getElementById("orderPreview");
+      const headerCount = document.getElementById("headerCount");
+      const copyBtn = document.getElementById("copyOrderBtn");
+      const tgShareBtn = document.getElementById("tgShareBtn");
+      const tgTextLink = document.getElementById("tgTextLink");
+      const toast = document.getElementById("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function syncUI() {
+        const selected = [];
+        checkboxes.forEach((cb) => {
+          const label = cb.closest(".chip-check");
+          if (cb.checked) {
+            selected.push(cb.value);
+            if (label) label.classList.add("active");
+          } else if (label) {
+            label.classList.remove("active");
+          }
+        });
+
+        addBtns.forEach((btn) => {
+          const item = btn.getAttribute("data-item");
+          const match = checkboxes.find((cb) => cb.value === item);
+          const isAdded = Boolean(match && match.checked);
+          btn.classList.toggle("added", isAdded);
+          btn.textContent = isAdded ? "✓ В заявке" : "+ В заявку";
+        });
+
+        headerCount.textContent = String(selected.length);
+
+        const lines = [
+          "Заявка в шоурум VIP Store (Казань) — демо",
+          "",
+          "Категории:",
+          selected.length ? selected.map((x) => "• " + x).join("\n") : "• Не выбраны (уточню в сообщении)",
+          "",
+          "Направление: " + deptSelect.value,
+          "Имя: " + (nameInput.value.trim() || "не указано"),
+          "Контакт: " + (contactInput.value.trim() || "не указан"),
+          "Время / адрес: " + (timeInput.value.trim() || "по согласованию (пр. Ямашева, 17)"),
+          "Комментарий: " + (commentInput.value.trim() || "уточнить наличие и размеры"),
+          "",
+          "Без онлайн-оплаты. Просьба подтвердить наличие."
+        ];
+
+        const text = lines.join("\n");
+        previewEl.textContent = text;
+        tgShareBtn.href = BOT_URL;
+        tgTextLink.href = "https://t.me/share/url?url=" + encodeURIComponent(BOT_URL) + "&text=" + encodeURIComponent(text);
+      }
+
+      addBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.getAttribute("data-item");
+          const match = checkboxes.find((cb) => cb.value === item);
+          if (match) {
+            match.checked = !match.checked;
+            syncUI();
+            showToast(match.checked ? "Категория добавлена в заявку" : "Категория убрана из заявки");
+          }
+        });
+      });
+
+      checkboxes.forEach((cb) => cb.addEventListener("change", syncUI));
+      [nameInput, contactInput, deptSelect, timeInput, commentInput].forEach((el) => {
+        el.addEventListener("input", syncUI);
+        el.addEventListener("change", syncUI);
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const text = previewEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("Текст заявки скопирован"),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Текст заявки скопирован");
+        } catch (e) {
+          showToast("Не удалось скопировать");
+        }
+        document.body.removeChild(ta);
+      }
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

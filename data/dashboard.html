@@ -103,7 +103,7 @@
             ${r.channels?.whatsapp ? `<a href="${r.channels.whatsapp}" target="_blank">WhatsApp →</a><br>` : `<span class="small">WA: нет</span><br>`}
             ${r.channels?.vk ? `<a href="${r.channels.vk}" target="_blank">VK →</a> · ` : ""}
             ${r.channels?.instagram ? `<a href="${r.channels.instagram}" target="_blank">IG →</a>` : ""}
-            <div class="small">Email: ${r.channels?.email ? `<a href="mailto:${r.channels.email}">${r.channels.email}</a>` : "нет"}</div>
+            <div class="small">Email: ${r.channels?.email ? `<span style="user-select:all">${r.channels.email}</span> · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.channels.email)}" target="_blank" rel="noopener">Gmail →</a>` : "нет"}</div>
           </td>
           <td>
             <a href=".${r.demo_path}" target="_blank">Открыть демо →</a><br>

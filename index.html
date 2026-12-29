@@ -247,11 +247,12 @@
             <div class="row-btns">
               ${c.telegram ? `<a class="btn btn-primary btn-sm" href="${esc(c.telegram)}" target="_blank" rel="noopener">Telegram →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Telegram: нет</span>`}
               ${chanBtn("WhatsApp", c.whatsapp)}
-              ${hasEmail ? `<a class="btn btn-sm" href="mailto:${esc(c.email)}">Email →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Email: нет</span>`}
+              ${hasEmail ? `<a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent('Предложение по сайту для «' + l.business_name + '»')}" target="_blank" rel="noopener">Gmail →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Email: нет</span>`}
               ${chanBtn("Instagram", c.instagram)}
               ${chanBtn("VK", c.vk)}
             </div>
             <div class="kv">
+              <div class="k">Email</div><div class="v">${hasEmail ? `<span style="user-select:all">${esc(c.email)}</span> <button class="btn btn-sm" style="padding:2px 7px;font-size:11px;margin-left:4px" data-copy="${esc(c.email)}" data-label="Email скопирован">коп.</button>` : "—"}</div>
               <div class="k">Приоритет</div><div class="v">${esc(l.preferred_channel || "—")}</div>
               <div class="k">График</div><div class="v">${esc(l.hours || "уточняется")}</div>
               <div class="k">Адрес</div><div class="v">${esc(l.address || "уточняется")}</div>

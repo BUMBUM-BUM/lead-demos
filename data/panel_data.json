@@ -1,16 +1,147 @@
 {
     "stats":  {
-                  "leads_found":  3,
-                  "qualified":  3,
-                  "demos_built":  3,
-                  "qa_passed":  3,
-                  "outreach_ready":  0,
+                  "leads_found":  6,
+                  "qualified":  6,
+                  "demos_built":  6,
+                  "qa_passed":  6,
+                  "outreach_ready":  3,
                   "sent":  3,
                   "replies":  0,
                   "dialogs":  0,
                   "paid":  0
               },
     "leads":  [
+                  {
+                      "lead_id":  "mamascake-ekb",
+                      "business_name":  "Мамин торт",
+                      "niche":  "Авторская кондитерская / торты на заказ",
+                      "city":  "Екатеринбург",
+                      "address":  "Свердловская область, г. Екатеринбург, с. Горный Щит, ул. Будённого, 1М (также выдача: мкр. Солнечный, ул. Лучистая, 2 по договорённости)",
+                      "email":  null,
+                      "hours":  "Доставка с 09:00 до 21:00 (самовывоз по предварительной договорённости)",
+                      "channels":  {
+                                       "telegram":  null,
+                                       "whatsapp":  null,
+                                       "email":  null,
+                                       "instagram":  null,
+                                       "vk":  null
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/mamascakewithlove",
+                                          "https://t.me/mamascakewithlove",
+                                          "https://vk.com/mamascakeekb",
+                                          "https://cloud.mail.ru/public/w8GP/m9teaWnUZ",
+                                          "2ГИС (поиск: «Мамин торт» с. Горный Щит, ул. Будённого, 1М — рейтинг 5.0 / 15 оценок)",
+                                          "Яндекс.Карты (поиск: «Мамин торт» Екатеринбург, ул. Будённого, 1М — ~2 отзыва)"
+                                      ],
+                      "icp_score":  92,
+                      "status":  "outreach_ready",
+                      "template":  "food",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС Send Message): прайс в Облаке Mail.ru + ручная анкета из 7 пунктов в ЛС. 5.0 в 2ГИС (15 отзывов).",
+                      "demo_path":  "./demos/mamascake-ekb/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/mamascake-ekb/",
+                      "mockup_desktop":  "./mockups/mamascake-ekb/desktop.png",
+                      "mockup_mobile":  "./mockups/mamascake-ekb/mobile.png",
+                      "email_html":  "./outreach/mamascake-ekb/email.html",
+                      "social_txt":  "./outreach/mamascake-ekb/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что прайс выложен в Облаке Mail.ru, а анкету заказа из 7 пунктов приходится собирать вручную в переписке! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Мамин торт»](https://bumbum-bum.github.io/lead-demos/demos/mamascake-ekb/).\n\nВ демо все 7 пунктов заказа уже собраны в удобной форме — готовая текстовая заявка сразу приходит в Telegram (без онлайн-оплаты и комиссий). Также сайт можно запустить в поиск Google и Яндекс: с доменом, хостингом и ограниченным периодом правок, далее по договорённости. У вас отличный рейтинг 5.0 на 2ГИС, и такой сайт поможет удобнее конвертировать клиентов.\n\nБуду рад показать детали, если интересно.\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что прайс выложен в Облаке Mail.ru, а анкету заказа из 7 пунктов приходится собирать вручную в переписке! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/mamascake-ekb/\n\nВ демо все 7 пунктов заказа уже в удобной форме с отправкой текстовой заявки в Telegram (без онлайн-оплаты и комиссий), плюс сайт можно запустить в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nЕсли интересно — напишите, обсудим детали.\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что прайс открывается через Облако Mail.ru, а анкету из 7 пунктов нужно заполнять вручную в переписке! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/mamascake-ekb/\n\nВнутри — удобная форма со всеми 7 пунктами заказа и отправкой текстовой заявки в Telegram (без онлайн-оплаты и комиссий), а также возможность запуска сайта в поиск Google и Яндекс. Входит сайт, хостинг, домен и ограниченный период правок, далее по договорённости.\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Посмотрел ваш Taplink — прайс в Облаке Mail.ru и анкету из 7 пунктов в переписке легко заменить удобной формой. Уже собрал готовое демо «Мамин торт» с текстовой заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Могу прислать ссылку?\n\nС уважением, Insight_Creators"
+                                   }
+                  },
+                  {
+                      "lead_id":  "star-cleaning-tomsk",
+                      "business_name":  "Стар Клининг (Star Cleaning)",
+                      "niche":  "Клининг и выездная химчистка",
+                      "city":  "Томск",
+                      "address":  "г. Томск и г. Северск (ранее указывался пр. Мира, 21 — уточнить актуальный офис)",
+                      "email":  null,
+                      "hours":  null,
+                      "channels":  {
+                                       "telegram":  null,
+                                       "whatsapp":  null,
+                                       "email":  null,
+                                       "instagram":  null,
+                                       "vk":  null
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/star_cleaning",
+                                          "https://t.me/star_cleaning_tom",
+                                          "https://vk.com/starcleaning",
+                                          "http://www.starcleaning.pro",
+                                          "2ГИС / Яндекс.Карты (поиск: «Стар Клининг» Томск — рейтинг ~3.8/5)"
+                                      ],
+                      "icp_score":  88,
+                      "status":  "outreach_ready",
+                      "template":  "services",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС Send Message): старый сайт starcleaning.pro мёртв (HTTP 456), расчёт вручную в ЛС.",
+                      "demo_path":  "./demos/star-cleaning-tomsk/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/star-cleaning-tomsk/",
+                      "mockup_desktop":  "./mockups/star-cleaning-tomsk/desktop.png",
+                      "mockup_mobile":  "./mockups/star-cleaning-tomsk/mobile.png",
+                      "email_html":  "./outreach/star-cleaning-tomsk/email.html",
+                      "social_txt":  "./outreach/star-cleaning-tomsk/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш профиль и заметил, что старый сайт starcleaning.pro не работает, а расчёт стоимости ведётся вручную в ЛС! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Стар Клининг»](https://bumbum-bum.github.io/lead-demos/demos/star-cleaning-tomsk/).\n\nВ демо собраны ваши основные направления для Томска и Северска, плюс удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий). Сайт можно запустить в поиск Google и Яндекс: с доменом, хостингом и ограниченным периодом правок, далее по договорённости.\n\nБуду рад показать детали, если интересно.\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш профиль и заметил, что старый сайт starcleaning.pro не работает, а расчёт стоимости ведётся вручную в ЛС! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/star-cleaning-tomsk/\n\nВ демо — все услуги для Томска и Северска и отправка текстовой заявки в Telegram (без онлайн-оплаты и комиссий), плюс возможность запуска сайта в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nЕсли интересно — напишите, обсудим детали.\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш профиль и заметил, что старый сайт starcleaning.pro не работает, а расчёт стоимости ведётся вручную в ЛС! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/star-cleaning-tomsk/\n\nНа сайте — удобная форма текстовой заявки в Telegram (без онлайн-оплаты и комиссий) и возможность запуска в поиск Google и Яндекс. Входит сайт, хостинг, домен и ограниченный период правок, далее по договорённости.\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Заметил, что старый сайт starcleaning.pro не работает, а расчёт стоимости ведётся вручную в ЛС. Уже собрал готовое демо «Стар Клининг» с текстовой заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Могу прислать ссылку?\n\nС уважением, Insight_Creators"
+                                   }
+                  },
+                  {
+                      "lead_id":  "clean-hit-nsk",
+                      "business_name":  "Clean Hit",
+                      "niche":  "Химчистка и ремонт обуви и кожи",
+                      "city":  "Новосибирск",
+                      "address":  "г. Новосибирск, ул. Гоголя, 42, этаж 1, офис 14 (вход со двора, м. Маршала Покрышкина)",
+                      "email":  null,
+                      "hours":  "пн–пт 12:00–20:00, сб–вс 12:00–18:00 (по предварительной записи, источник: Zoon)",
+                      "channels":  {
+                                       "telegram":  null,
+                                       "whatsapp":  null,
+                                       "email":  null,
+                                       "instagram":  null,
+                                       "vk":  null
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/cleanhit__",
+                                          "https://t.me/gusyatnikov_alexander",
+                                          "https://vk.com/cleanhit",
+                                          "https://novosibirsk.flamp.ru/firm/clean_hit-70000001053171100",
+                                          "help-tel.ru (email cleanhit1023@mail.ru)",
+                                          "Яндекс.Карты (рейтинг 4.1/5) / Zoon (рейтинг 5.0/5)"
+                                      ],
+                      "icp_score":  84,
+                      "status":  "outreach_ready",
+                      "template":  "services",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС Send Message): на Taplink не работают кнопки «Оставить заявку» и «Прайс» (null). Zoon 5.0 / Яндекс 4.1.",
+                      "demo_path":  "./demos/clean-hit-nsk/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/clean-hit-nsk/",
+                      "mockup_desktop":  "./mockups/clean-hit-nsk/desktop.png",
+                      "mockup_mobile":  "./mockups/clean-hit-nsk/mobile.png",
+                      "email_html":  "./outreach/clean-hit-nsk/email.html",
+                      "social_txt":  "./outreach/clean-hit-nsk/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что главные кнопки «Оставить заявку» и «Прайс» не работают, из-за чего клиенты уходят! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Clean Hit»](https://bumbum-bum.github.io/lead-demos/demos/clean-hit-nsk/).\n\nВ демо все услуги и кнопка записи работают без ограничений Taplink — текстовая заявка сразу уходит в Telegram (без онлайн-оплаты и комиссий). Сайт можно запустить в поиск Google и Яндекс: с доменом, хостингом и ограниченным периодом правок, далее по договорённости.\n\nБуду рад показать детали, если интересно.\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что главные кнопки «Оставить заявку» и «Прайс» не работают, из-за чего клиенты уходят! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/clean-hit-nsk/\n\nВ демо — рабочие кнопки, описание услуг и отправка текстовой заявки в Telegram (без онлайн-оплаты и комиссий), плюс возможность запуска сайта в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nЕсли интересно — напишите, обсудим детали.\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что главные кнопки «Оставить заявку» и «Прайс» не работают, из-за чего клиенты уходят! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/clean-hit-nsk/\n\nНа сайте — удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий) и возможность запуска в поиск Google и Яндекс. Входит сайт, хостинг, домен и ограниченный период правок, далее по договорённости.\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Заметил на вашем Taplink, что не работают кнопки «Оставить заявку» и «Прайс». Уже собрал готовое демо Clean Hit с текстовой заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Могу прислать ссылку?\n\nС уважением, Insight_Creators"
+                                   }
+                  },
                   {
                       "lead_id":  "vip-store-kazan",
                       "business_name":  "VIP Store",

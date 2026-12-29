@@ -1,0 +1,15 @@
+{
+  "lead_id": "star-cleaning-tomsk",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/star-cleaning-tomsk/",
+  "repo_path": "demos/star-cleaning-tomsk/",
+  "mockup_desktop": "mockups/star-cleaning-tomsk/desktop.png",
+  "mockup_mobile": "mockups/star-cleaning-tomsk/mobile.png",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "needs_review=true в LeadProfile (актуальный офисный адрес и график работы уточняются)",
+    "Использована демонстрационная иллюстрация hero.jpg (явно отмечено в дисклеймере)"
+  ],
+  "built_at": "2026-12-29T18:52:45+03:00"
+}

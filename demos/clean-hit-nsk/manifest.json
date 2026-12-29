@@ -1,0 +1,15 @@
+{
+  "lead_id": "clean-hit-nsk",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/clean-hit-nsk/",
+  "repo_path": "demos/clean-hit-nsk/",
+  "mockup_desktop": "mockups/clean-hit-nsk/desktop.png",
+  "mockup_mobile": "mockups/clean-hit-nsk/mobile.png",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "needs_review=true в LeadProfile (цены не указаны в открытых источниках; актуальность точки на ул. Гоголя, 42 уточнить)",
+    "Использована демонстрационная иллюстрация hero.jpg (явно отмечено в дисклеймере)"
+  ],
+  "built_at": "2026-12-29T18:53:40+03:00"
+}

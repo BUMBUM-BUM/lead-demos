@@ -1,0 +1,15 @@
+{
+  "lead_id": "mamascake-ekb",
+  "template": "food",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/mamascake-ekb/",
+  "repo_path": "demos/mamascake-ekb/",
+  "mockup_desktop": "mockups/mamascake-ekb/desktop.png",
+  "mockup_mobile": "mockups/mamascake-ekb/mobile.png",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "needs_review=true в LeadProfile (подписчики VK/Instagram не спарсены; email уточнить напрямую в VK)",
+    "Использована демонстрационная иллюстрация hero.jpg (явно отмечено в дисклеймере)"
+  ],
+  "built_at": "2026-12-29T18:52:00+03:00"
+}

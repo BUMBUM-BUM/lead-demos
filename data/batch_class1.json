@@ -1,0 +1,280 @@
+[
+  {
+    "lead_id": "mamascake-ekb",
+    "business_name": "Мамин торт",
+    "legal_name": null,
+    "niche": "Авторская кондитерская / торты на заказ",
+    "city": "Екатеринбург",
+    "address": "Свердловская область, г. Екатеринбург, с. Горный Щит, ул. Будённого, 1М (также выдача: мкр. Солнечный, ул. Лучистая, 2 по договорённости)",
+    "phone": "+7 (953) 009-25-34",
+    "email": "mamascake@mail.ru",
+    "website": "https://taplink.cc/mamascakewithlove",
+    "socials": {
+      "telegram": "https://t.me/mamascakewithlove",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Анна",
+      "vk": "https://vk.com/mamascakeekb",
+      "instagram": "https://www.instagram.com/mamascakewithlove",
+      "max": "https://max.ru/u/f9LHodD0cOKNIH6Fcl8GKVPuBx4pyDydJ8D9h45fcKzM_UvWXjioBYNZ71A",
+      "price_cloud_url": "https://cloud.mail.ru/public/w8GP/m9teaWnUZ",
+      "subscribers": {
+        "vk": null,
+        "instagram": null,
+        "note": "Прямой парсинг числа подписчиков VK/Instagram закрыт антибот-/JS-защитой; требуется ручная сверка"
+      }
+    },
+    "hours": "Доставка с 09:00 до 21:00 (самовывоз по предварительной договорённости)",
+    "services": [
+      {
+        "name": "Бенто-торты",
+        "price": "от 1 800 ₽",
+        "source": "2ГИС"
+      },
+      {
+        "name": "Классические торты на заказ",
+        "price": "от 2 400 ₽",
+        "source": "2ГИС"
+      },
+      {
+        "name": "Меренговые рулеты, трайфлы и клубника в шоколаде",
+        "price": null,
+        "source": "2ГИС"
+      },
+      {
+        "name": "Сладкие мастер-классы (групповые и индивидуальные)",
+        "price": null,
+        "source": "https://taplink.cc/mamascakewithlove"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/0/5/3/4/39475677.jpg",
+      "https://p.taplink.st/a/0/7/3/2/65429049.jpg",
+      "https://p.taplink.st/a/1/3/4/b/65429021.jpg",
+      "https://p.taplink.st/a/1/5/e/7/65747426.jpg",
+      "https://p.taplink.st/a/1/6/4/d/39475665.jpg",
+      "https://p.taplink.st/a/2/4/5/7/65429026.jpg"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#faa2c1", "#ffc9c9", "#8fbe4b", "#ffffff"],
+    "description": "Семейная кондитерская студия «Мамин торт» в Екатеринбурге (с. Горный Щит). Изготовление тортов на заказ, бенто-тортов, трайфлов, меренговых рулетов и клубники в шоколаде, а также проведение сладких мастер-классов. На 2ГИС рейтинг 5.0 из 5 (15 оценок и отзывов).",
+    "hooks": [
+      "Нет собственного сайта: используется только Taplink (custom_domain=false), а прайс-лист выложен ссылкой на Облако Mail.ru (https://cloud.mail.ru/public/w8GP/m9teaWnUZ).",
+      "Вся анкета заказа из 7 пунктов собирается вручную в переписке (цитата с Taplink): «1. Необходимо написать ДАТУ ТОРЖЕСТВА. 2. Выбираете начинку или пишите любимый ингредиент, посоветуем. 3. Выбираете оформление... 4. Нужна ли надпись... 5. Определиться с весом... 6. Нужна ли доставка? ... 7. За 5-3 дней до торжества у нас существует предоплата.»",
+      "Расписание мастер-классов и стоимость доставки также уточняются вручную: «За расписанием можно следить через наши социальные сети», «Стоимость доставки зависит от времени и адреса доставки», «по предварительной договоренности».",
+      "Сильная репутация (2ГИС 5.0/5, 15 оценок/отзывов + Яндекс.Карты ~2 отзыва) — готовый трафик для конверсии на собственном сайте-каталоге с конструктором/квизом заказа торта."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink без своего домена (custom_domain=false); прайс-лист на cloud.mail.ru",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/mamascakewithlove",
+      "https://t.me/mamascakewithlove",
+      "https://vk.com/mamascakeekb",
+      "https://cloud.mail.ru/public/w8GP/m9teaWnUZ",
+      "2ГИС (поиск: «Мамин торт» с. Горный Щит, ул. Будённого, 1М — рейтинг 5.0 / 15 оценок)",
+      "Яндекс.Карты (поиск: «Мамин торт» Екатеринбург, ул. Будённого, 1М — ~2 отзыва)"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "phone": 0.95,
+      "email": 0.85,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 0.95,
+      "services": 0.9,
+      "ratings_reviews": 0.9,
+      "pain_signals": 0.98,
+      "has_site": 0.98,
+      "subscribers": 0.0
+    },
+    "needs_review": true,
+    "icp_score": 92,
+    "icp_reason": "Идеальный лид 1-го класса: нет собственного сайта (только Taplink + прайс на Облако Mail.ru), оба открытых контакта (mamascake@mail.ru + личный Telegram @mamascakewithlove с кнопкой Send Message), ярчайшая боль ручной анкеты из 7 пунктов в ЛС, рейтинг 5.0 (15 оценок) в 2ГИС, понятные цены и не зависим от Flowwow. needs_review=true только из-за отсутствия точного числа подписчиков VK/Instagram (JS-блок) и перепроверки email напрямую в VK.",
+    "captured_at": "2026-12-29T18:50:40+03:00"
+  },
+  {
+    "lead_id": "star-cleaning-tomsk",
+    "business_name": "Стар Клининг (Star Cleaning)",
+    "legal_name": null,
+    "niche": "Клининг и выездная химчистка",
+    "city": "Томск",
+    "address": "г. Томск и г. Северск (ранее указывался пр. Мира, 21 — уточнить актуальный офис)",
+    "phone": "+7 (3822) 32-00-90",
+    "email": "info.starcleaning@mail.ru",
+    "website": "https://taplink.cc/star_cleaning",
+    "socials": {
+      "telegram": "https://t.me/star_cleaning_tom",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Клининг Это Просто",
+      "vk": "https://vk.com/starcleaning",
+      "max": "https://max.ru/u/f9LHodD0cOKKDSQQ4xEUL7a6Cm6pVHaa3xddTVQSBwzdVQfjL62cFLDFhxU",
+      "dead_site": "http://www.starcleaning.pro (HTTP 456)",
+      "subscribers": {
+        "vk": 133,
+        "source": "search_web по vk.com/starcleaning"
+      }
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Уборка жилых помещений",
+        "price": "От 3 500 ₽",
+        "description": "Качественная еженедельная и генеральная уборка квартир и домов в Томске, Томской области и Северске.",
+        "source": "https://taplink.cc/star_cleaning"
+      },
+      {
+        "name": "Уборка коммерческих помещений",
+        "price": "Индивидуальный расчет",
+        "description": "Поддержание чистоты и порядка в коммерческих помещениях любого размера, обслуживание торговых центров.",
+        "source": "https://taplink.cc/star_cleaning"
+      },
+      {
+        "name": "Химчистка мебели и ковров",
+        "price": "3 500 ₽",
+        "description": "Удаление пятен, загрязнений и запахов с мягкой мебели и ковров с применением профессионального оборудования.",
+        "source": "https://taplink.cc/star_cleaning"
+      },
+      {
+        "name": "Уборка придомовых территорий",
+        "price": "Индивидуальный расчет",
+        "description": "Уборка и благоустройство территорий вокруг домов и офисов, включая вывоз мусора и уборку снега.",
+        "source": "https://taplink.cc/star_cleaning"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/3/d/5/2/69565344.webp",
+      "https://p.taplink.st/a/3/f/d/b/69565329.jpg",
+      "https://p.taplink.st/a/7/e/1/8/69565354.webp",
+      "https://p.taplink.st/a/9/9/e/d/69565361.webp",
+      "https://p.taplink.st/a/d/c/5/2/69565369.jpg"
+    ],
+    "logo_url": null,
+    "brand_colors": null,
+    "description": "Профессиональная клининговая компания в Томске и Северске: уборка квартир, домов и коммерческих помещений, выездная химчистка мягкой мебели и ковров, уборка придомовых территорий. Ранее действовал сайт starcleaning.pro (сейчас недоступен, HTTP 456).",
+    "hooks": [
+      "Старый сайт http://www.starcleaning.pro не работает (HTTP 456) — компания потеряла веб-присутствие и перешла на Taplink без своего домена (custom_domain=false).",
+      "Нет онлайн-калькулятора стоимости: 2 из 4 услуг на Taplink помечены как «Индивидуальный расчет» (коммерческая уборка и уборка территорий); в VK для расчёта стоимости предлагают писать в сообщения сообщества или мессенджеры.",
+      "Активная заявка ведётся вручную в Telegram («Заказать уборку со скидкой» → t.me/star_cleaning_tom) и Max.",
+      "На 2ГИС/Яндекс.Картах рейтинг ~3.8/5, есть реальные отзывы (хвалят химчистку диванов и оперативность, но встречаются замечания по качеству генеральной уборки) — современный сайт с прозрачным чек-листом, фото до/после и формой оценки поможет укрепить доверие."
+    ],
+    "has_site": false,
+    "site_quality": "Старый домен starcleaning.pro мёртв (HTTP 456); живой только Taplink без своего домена (custom_domain=false)",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/star_cleaning",
+      "https://t.me/star_cleaning_tom",
+      "https://vk.com/starcleaning",
+      "http://www.starcleaning.pro",
+      "2ГИС / Яндекс.Карты (поиск: «Стар Клининг» Томск — рейтинг ~3.8/5)"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "phone": 0.9,
+      "email": 1.0,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 0.65,
+      "hours": 0.0,
+      "services": 1.0,
+      "ratings_reviews": 0.85,
+      "pain_signals": 0.9,
+      "has_site": 1.0,
+      "subscribers": 0.85
+    },
+    "needs_review": true,
+    "icp_score": 88,
+    "icp_reason": "Отличный лид 1-го класса в нише клининга: оба контакта подтверждены напрямую на Taplink (info.starcleaning@mail.ru + прямой TG @star_cleaning_tom с кнопкой Send Message), старый сайт starcleaning.pro упал (HTTP 456), есть живая группа VK (~133 подписчика), отзывы на 2ГИС и Яндекс.Картах (~3.8/5), точные карточки услуг и цен с Taplink, явная ручная обработка («Индивидуальный расчет» + перевод в ЛС). needs_review=true из-за неточности актуального офисного адреса и отсутствия точного графика работы.",
+    "captured_at": "2026-12-29T18:50:40+03:00"
+  },
+  {
+    "lead_id": "clean-hit-nsk",
+    "business_name": "Clean Hit",
+    "legal_name": null,
+    "niche": "Химчистка и ремонт обуви и кожи",
+    "city": "Новосибирск",
+    "address": "г. Новосибирск, ул. Гоголя, 42, этаж 1, офис 14 (вход со двора, м. Маршала Покрышкина)",
+    "phone": "+7 (995) 892-86-50",
+    "email": "cleanhit1023@mail.ru",
+    "website": "https://taplink.cc/cleanhit__",
+    "socials": {
+      "telegram": "https://t.me/gusyatnikov_alexander",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "vk": "https://vk.com/cleanhit",
+      "flamp": "https://novosibirsk.flamp.ru/firm/clean_hit-70000001053171100",
+      "subscribers": {
+        "vk": null,
+        "note": "Прямой парсинг числа подписчиков VK закрыт JS-защитой; требуется ручная сверка"
+      }
+    },
+    "hours": "пн–пт 12:00–20:00, сб–вс 12:00–18:00 (по предварительной записи, источник: Zoon)",
+    "services": [
+      {
+        "name": "Комплексная химчистка обуви (кожа, замша, нубук, текстиль)",
+        "price": null,
+        "source": "Яндекс.Карты / Zoon"
+      },
+      {
+        "name": "Дезодорация и озонирование обуви",
+        "price": null,
+        "source": "Яндекс.Карты / Zoon"
+      },
+      {
+        "name": "Ремонт обуви и уход за изделиями из кожи",
+        "price": null,
+        "source": "Яндекс.Карты / Zoon"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/1/e/6/5/30143025.png",
+      "https://p.taplink.st/a/3/7/5/0/30143001.png",
+      "https://p.taplink.st/a/6/e/4/c/34126442.png",
+      "https://p.taplink.st/a/9/d/c/e/30143007.png",
+      "https://p.taplink.st/a/d/7/e/1/30017247.png",
+      "https://p.taplink.st/a/d/b/9/c/30142986.png"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#364fc7", "#e64980", "#5c940d"],
+    "description": "Сервис химчистки, ухода и ремонта обуви и изделий из кожи, замши, нубука и текстиля в Новосибирске. Детальная чистка подошвы, шнурков, внутренних элементов, дезодорация и озонирование. Приём по предварительной записи.",
+    "hooks": [
+      "КРИТИЧЕСКАЯ БОЛЬ НА TAPLINK: обе ключевые кнопки — «ОСТАВИТЬ ЗАЯВКУ на сайте» и «ПРАЙС На услуги» — не работают (\"value\": null, \"tariff\": \"business\" — отключены тарифом Taplink).",
+      "Клиентам приходится вручную переходить в WhatsApp (шаблон «Здравствуйте. Хочу оставить заявку.»), VK (vk.me/cleanhit) или Telegram (@gusyatnikov_alexander).",
+      "Приём ведётся «по предварительной записи» — по отзывам попасть спонтанно не всегда удобно, а онлайн-записи и прайса на странице нет.",
+      "Есть реальные отзывы на Яндекс.Картах (4.1/5) и Zoon (5.0/5), а также профиль на Flamp."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink без своего домена (custom_domain=false) со сломанными кнопками заявки и прайса (tariff: business)",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/cleanhit__",
+      "https://t.me/gusyatnikov_alexander",
+      "https://vk.com/cleanhit",
+      "https://novosibirsk.flamp.ru/firm/clean_hit-70000001053171100",
+      "help-tel.ru (email cleanhit1023@mail.ru)",
+      "Яндекс.Карты (рейтинг 4.1/5) / Zoon (рейтинг 5.0/5)"
+    ],
+    "field_confidence": {
+      "business_name": 0.98,
+      "phone": 1.0,
+      "email": 0.85,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 0.9,
+      "hours": 0.75,
+      "services": 0.85,
+      "ratings_reviews": 0.85,
+      "pain_signals": 1.0,
+      "has_site": 1.0,
+      "subscribers": 0.0
+    },
+    "needs_review": true,
+    "icp_score": 84,
+    "icp_reason": "Очень яркий кейс для аутрича: на Taplink literalmente сломаны кнопки «ОСТАВИТЬ ЗАЯВКУ» и «ПРАЙС» (ограничение бесплатного тарифа business), есть прямой личный Telegram @gusyatnikov_alexander (кнопка Send Message) и публичный email cleanhit1023@mail.ru, работа по предварительной записи, отзывы на Яндекс.Картах (4.1) и Zoon (5.0). needs_review=true из-за: 1) отсутствия точного числа подписчиков VK, 2) упоминания в одном источнике возможного изменения статуса точки по адресу ул. Гоголя, 42 — стоит уточнить актуальность работы.",
+    "captured_at": "2026-12-29T18:50:40+03:00"
+  }
+]

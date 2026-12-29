@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean Hit — Химчистка и ремонт обуви и кожи в Новосибирске (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #141418;
+      --secondary: #2E2E36;
+      --accent: #16A34A;
+      --accent-bright: #22C55E;
+      --bg: #F6F7F8;
+      --surface: #FFFFFF;
+      --text: #141418;
+      --muted: #52525B;
+      --border: #E2E4E9;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      background: #0D0D10;
+      color: #E4E4E7;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+    .topbar-left { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+    .topbar-right { color: #86EFAC; font-weight: 500; white-space: nowrap; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--primary);
+      letter-spacing: -0.025em;
+    }
+    .brand-mark { width: 40px; height: 40px; flex-shrink: 0; display: inline-flex; }
+    .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .nav a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .header-phone { font-weight: 700; font-size: 14px; color: var(--primary); white-space: nowrap; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+    .header-cta:hover { background: var(--accent); }
+
+    .hero {
+      position: relative;
+      background: #101014;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.9;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16, 16, 20, 0.94) 0%, rgba(20, 20, 24, 0.78) 50%, rgba(20, 20, 24, 0.26) 100%),
+        linear-gradient(180deg, rgba(16, 16, 20, 0.28) 0%, rgba(16, 16, 20, 0.78) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 64px 0 98px;
+      max-width: 720px;
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.36);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 600;
+      color: #DCFCE7;
+      margin-bottom: 20px;
+    }
+    .rating-stars { color: var(--accent-bright); }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(35px, 4.8vw, 56px);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .hero h1 span { color: var(--accent-bright); }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: #E4E4E7;
+      max-width: 590px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: #15803D; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-dark { background: var(--primary); color: #FFFFFF; }
+    .btn-dark:hover { background: #000000; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 650px;
+    }
+    .fact-card {
+      background: rgba(16, 16, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .fact-card strong { display: block; font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 2px; }
+    .fact-card span { font-size: 12.5px; color: #D4D4D8; }
+
+    .highlights-wrap {
+      position: relative;
+      z-index: 5;
+      background: var(--bg);
+      padding-bottom: 24px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: -46px;
+    }
+    .hl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 32px rgba(20, 20, 24, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .hl-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .hl-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hl-tag.green { background: #DCFCE7; color: #166534; }
+    .hl-tag.dark { background: #E4E4E7; color: #141418; }
+    .hl-tag.slate { background: #F1F5F9; color: #334155; }
+    .hl-card h3 { margin: 0; font-size: 16.5px; color: var(--primary); }
+    .hl-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hl-bottom.is-muted { color: var(--muted); font-weight: 600; }
+
+    .services-section {
+      background: var(--bg);
+      padding: 48px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .section-head p { margin: 0; max-width: 460px; font-size: 14.5px; color: var(--muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(20, 20, 24, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(20, 20, 24, 0.08);
+    }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #141418;
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .service-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F4F4F5;
+      color: var(--secondary);
+    }
+    .service-card h3 { margin: 0; font-size: 17.5px; line-height: 1.3; color: var(--primary); }
+    .service-card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #ECEEF2;
+    }
+    .service-price { font-size: 14.5px; font-weight: 700; color: var(--muted); }
+    .btn-add {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-add:hover { background: var(--primary); color: #FFFFFF; }
+    .btn-add.is-added {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pain-banner {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid #D4EEDB;
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+    .pain-banner strong { color: var(--primary); }
+
+    /* Request Builder */
+    .request-section {
+      background: var(--surface);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .request-shell {
+      background: linear-gradient(145deg, #141418 0%, #1F1F26 100%);
+      border-radius: 26px;
+      padding: 38px;
+      color: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(20, 20, 24, 0.24);
+    }
+    .request-head { margin-bottom: 28px; max-width: 700px; }
+    .request-head .section-eyebrow { color: var(--accent-bright); }
+    .request-head h2 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 35px); color: #FFFFFF; }
+    .request-head p { margin: 0; font-size: 15px; color: #D4D4D8; }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      font-size: 13.5px;
+      color: #F4F4F5;
+    }
+    .check-row input { accent-color: var(--accent-bright); width: 16px; height: 16px; flex-shrink: 0; }
+    .check-left { display: flex; align-items: center; gap: 10px; }
+    .check-price { font-size: 12.5px; font-weight: 600; color: #86EFAC; white-space: nowrap; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E4E4E7;
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 10, 14, 0.56);
+      color: #FFFFFF;
+      padding: 11px 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+    .field select option { background: #141418; color: #FFFFFF; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #9CA3AF; }
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .preview-card { background: #FFFFFF; color: var(--text); border-radius: 20px; padding: 24px; }
+    .preview-card h3 { margin: 0 0 4px; font-size: 20px; color: var(--primary); }
+    .preview-card .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .preview-box {
+      background: #F6F7F8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 220px;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .stack { display: flex; flex-direction: column; gap: 9px; }
+    .stack .btn { width: 100%; }
+    .copy-msg {
+      min-height: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Contacts */
+    .contacts-section { background: var(--bg); padding: 64px 0; }
+    .contacts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .contact-card h3 { margin: 0 0 12px; font-size: 20px; color: var(--primary); }
+    .contact-card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+    .contact-card strong { color: var(--primary); }
+    .contact-link {
+      display: inline-flex;
+      margin-top: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .footer { background: #0D0D10; color: #E4E4E7; padding: 38px 0 92px; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-disclaimer {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--accent-bright);
+      font-size: 13px;
+      color: #F4F4F5;
+      line-height: 1.5;
+    }
+
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(20, 20, 24, 0.12);
+    }
+    .mobile-cta-bar .btn { flex: 1; padding: 11px 10px; font-size: 14px; }
+
+    @media (min-width: 1025px) { .footer { padding-bottom: 36px; } }
+    @media (max-width: 1024px) {
+      .highlights-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-grid, .contacts-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-right, .header-phone { display: none; }
+      .hero-inner { padding: 40px 0 72px; }
+      .hero h1 { font-size: 32px; }
+      .hero-facts, .highlights-grid, .services-grid, .form-row { grid-template-columns: minmax(0, 1fr); }
+      .hero-buttons .btn { width: 100%; }
+      .request-shell { padding: 24px 16px; border-radius: 18px; }
+      .mobile-cta-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Новосибирск, ул. Гоголя, 42, офис 14 · По предварительной записи</span>
+      </div>
+      <div class="topbar-right">Демо-версия • Не официальный сайт</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="#141418"/>
+            <rect x="2" y="2" width="36" height="36" rx="9" stroke="#22C55E" stroke-opacity="0.7" stroke-width="1.3"/>
+            <text x="20" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.02em">CH</text>
+          </svg>
+        </span>
+        <span>
+          Clean Hit
+          <span class="brand-sub">Уход за обувью и кожей · НСК</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79958928650">+7 (995) 892-86-50</a>
+        <a class="header-cta" href="#request">Заявка (<span id="headerCount">1</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-bg" src="./assets/hero.jpg" alt="Демонстрационная иллюстрация очищенной кожаной обуви" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="rating-badge">
+            <span class="rating-stars">★</span>
+            <span>Zoon 5,0 · Яндекс 4,1 · Новосибирск</span>
+          </div>
+
+          <h1>Химчистка и ремонт <span>обуви и кожи</span></h1>
+          <p class="hero-lead">Детальный уход за обувью и изделиями из кожи, замши, нубука и текстиля: чистка подошвы, шнурков и внутренних элементов, дезодорация и озонирование. Приём по предварительной записи.</p>
+
+          <div class="hero-buttons">
+            <a href="#request" class="btn btn-accent">Оставить заявку в Telegram</a>
+            <a href="#services" class="btn btn-glass">Смотреть услуги</a>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact-card">
+              <strong>пн–пт 12–20</strong>
+              <span>сб–вс 12:00–18:00 (по записи)</span>
+            </div>
+            <div class="fact-card">
+              <strong>м. Покрышкина</strong>
+              <span>ул. Гоголя, 42, офис 14</span>
+            </div>
+            <div class="fact-card">
+              <strong>Zoon 5,0</strong>
+              <span>Яндекс.Карты 4,1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights-wrap" aria-label="Ключевые направления">
+      <div class="container">
+        <div class="highlights-grid">
+          <a href="#services" class="hl-card">
+            <span class="hl-tag green">Чистка</span>
+            <h3>Комплексная химчистка обуви</h3>
+            <div class="hl-bottom is-muted"><span>Цена: уточняется</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag dark">Гигиена</span>
+            <h3>Дезодорация и озонирование</h3>
+            <div class="hl-bottom is-muted"><span>Цена: уточняется</span><span>→</span></div>
+          </a>
+          <a href="#services" class="hl-card">
+            <span class="hl-tag slate">Уход</span>
+            <h3>Ремонт обуви и изделий из кожи</h3>
+            <div class="hl-bottom is-muted"><span>Цена: уточняется</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Направления сервиса</span>
+            <h2>Услуги Clean Hit</h2>
+          </div>
+          <p>Позиции взяты из открытых карточек Яндекс.Карт и Zoon. Нажмите «+ В заявку», чтобы собрать сообщение и уточнить стоимость.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+
+        <div class="pain-banner">
+          <div><strong>Рабочая заявка вместо неактивных кнопок на Taplink:</strong> здесь клиент сразу выбирает услугу, материал пары и удобное время визита — и получает готовый текст для Telegram.</div>
+          <a href="#request" class="btn btn-dark" style="padding:10px 18px;font-size:13.5px;">Открыть форму →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="container">
+        <div class="request-shell">
+          <div class="request-head">
+            <span class="section-eyebrow">Рабочий конструктор заявки</span>
+            <h2>Записаться на чистку или ремонт</h2>
+            <p>Без онлайн-оплаты и сломанных ссылок: выберите нужные работы, укажите материал и время визита — готовый текст формируется мгновенно прямо в браузере.</p>
+          </div>
+
+          <div class="builder-grid">
+            <div class="form-card">
+              <div class="checklist" id="checklist"></div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fMaterial">Материал пары / изделия</label>
+                  <select id="fMaterial">
+                    <option value="Кожа">Кожа</option>
+                    <option value="Замша">Замша</option>
+                    <option value="Нубук">Нубук</option>
+                    <option value="Текстиль / сетка">Текстиль / сетка</option>
+                    <option value="Комбинированный / другое">Комбинированный / другое</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fTime">Желаемое время визита</label>
+                  <input id="fTime" type="text" placeholder="Завтра в 15:00 (по записи)" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fName">Ваше имя</label>
+                  <input id="fName" type="text" placeholder="Дмитрий" />
+                </div>
+                <div class="field">
+                  <label for="fContact">Телефон или @telegram</label>
+                  <input id="fContact" type="text" placeholder="+7 999 000-00-00" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label for="fComment">Описание и комментарий</label>
+                <textarea id="fComment" placeholder="Например: белые кроссовки, сильные загрязнения на подошве и замше"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <h3>Предпросмотр заявки</h3>
+              <p class="sub">Готовый текст для отправки в Telegram.</p>
+              <div class="preview-box" id="previewText" aria-live="polite"></div>
+
+              <div class="stack">
+                <button type="button" class="btn btn-dark" id="copyBtn">Скопировать заявку</button>
+                <a class="btn btn-accent" id="botLink" href="https://t.me/gem315432g_bot?start=demo_clean-hit-nsk" target="_blank" rel="noopener noreferrer">Открыть бота @gem315432g_bot</a>
+                <a class="btn btn-outline" id="shareLink" href="https://t.me/share/url?text=" target="_blank" rel="noopener noreferrer">Отправить текст в Telegram</a>
+              </div>
+              <div class="copy-msg" id="copyMsg" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Адрес и связь</span>
+            <h2>Контакты Clean Hit</h2>
+          </div>
+          <p>Данные из открытых карточек Новосибирска. Перед визитом рекомендуется уточнить запись.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <h3>Адрес и режим работы</h3>
+            <p><strong>Адрес:</strong> г. Новосибирск, ул. Гоголя, 42, этаж 1, офис 14 (вход со двора, м. Маршала Покрышкина)</p>
+            <p><strong>График (Zoon):</strong> пн–пт 12:00–20:00, сб–вс 12:00–18:00 (по предварительной записи)</p>
+          </div>
+          <div class="contact-card">
+            <h3>Телефон, почта и рейтинг</h3>
+            <p><strong>Телефон:</strong> <a href="tel:+79958928650" style="color:var(--accent);font-weight:700;">+7 (995) 892-86-50</a></p>
+            <p><strong>Email:</strong> <a href="mailto:cleanhit1023@mail.ru" style="color:var(--accent);font-weight:600;">cleanhit1023@mail.ru</a></p>
+            <p><strong>Рейтинги:</strong> Zoon 5,0 / Яндекс.Карты 4,1</p>
+            <a class="contact-link" href="https://t.me/gem315432g_bot?start=demo_clean-hit-nsk" target="_blank" rel="noopener noreferrer">Открыть демо-бота в Telegram →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand" style="color:#FFFFFF;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="11" fill="#1F1F26"/>
+              <rect x="2" y="2" width="36" height="36" rx="9" stroke="#22C55E" stroke-opacity="0.7" stroke-width="1.3"/>
+              <text x="20" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">CH</text>
+            </svg>
+          </span>
+          <span>Clean Hit · Новосибирск</span>
+        </div>
+        <div style="font-size:13.5px;color:#A1A1AA;">+7 (995) 892-86-50 · cleanhit1023@mail.ru</div>
+      </div>
+
+      <div class="footer-disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными. Изображения/иллюстрации носят демонстрационный характер и не являются фотографиями мастерской.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" aria-label="Быстрые действия">
+    <a href="tel:+79958928650" class="btn btn-dark">Позвонить</a>
+    <a href="#request" class="btn btn-accent">Заявка в TG</a>
+  </div>
+
+  <script>
+    (function () {
+      const BOT_USERNAME = "gem315432g_bot";
+      const LEAD_ID = "clean-hit-nsk";
+      const BUSINESS_NAME = "Clean Hit";
+
+      const services = [
+        {
+          icon: "👟",
+          tag: "Яндекс / Zoon",
+          name: "Комплексная химчистка обуви (кожа, замша, нубук, текстиль)",
+          desc: "Детальная чистка подошвы, шнурков и внутренних элементов с учётом типа материала.",
+          price: "уточняется"
+        },
+        {
+          icon: "✨",
+          tag: "Яндекс / Zoon",
+          name: "Дезодорация и озонирование обуви",
+          desc: "Освежение и обработка внутренней поверхности обуви для устранения запахов.",
+          price: "уточняется"
+        },
+        {
+          icon: "🧵",
+          tag: "Яндекс / Zoon",
+          name: "Ремонт обуви и уход за изделиями из кожи",
+          desc: "Восстановление и бережный уход за обувью и аксессуарами из натуральной кожи.",
+          price: "уточняется"
+        }
+      ];
+
+      const selected = new Set([0]);
+      const servicesGrid = document.getElementById("servicesGrid");
+      const checklist = document.getElementById("checklist");
+      const headerCount = document.getElementById("headerCount");
+      const fMaterial = document.getElementById("fMaterial");
+      const fTime = document.getElementById("fTime");
+      const fName = document.getElementById("fName");
+      const fContact = document.getElementById("fContact");
+      const fComment = document.getElementById("fComment");
+      const previewText = document.getElementById("previewText");
+      const botLink = document.getElementById("botLink");
+      const shareLink = document.getElementById("shareLink");
+
+      function renderServices() {
+        servicesGrid.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const isAdded = selected.has(idx);
+          const card = document.createElement("article");
+          card.className = "service-card";
+          card.innerHTML =
+            '<div class="service-top">' +
+              '<span class="service-icon">' + it.icon + '</span>' +
+              '<span class="service-tag">' + it.tag + '</span>' +
+            '</div>' +
+            '<h3>' + it.name + '</h3>' +
+            '<p>' + it.desc + '</p>';
+
+          const foot = document.createElement("div");
+          foot.className = "service-foot";
+          const price = document.createElement("span");
+          price.className = "service-price";
+          price.textContent = it.price;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-add" + (isAdded ? " is-added" : "");
+          btn.textContent = isAdded ? "✓ В заявке" : "+ В заявку";
+          btn.addEventListener("click", function () {
+            if (selected.has(idx)) selected.delete(idx);
+            else selected.add(idx);
+            syncUI();
+          });
+
+          foot.appendChild(price);
+          foot.appendChild(btn);
+          card.appendChild(foot);
+          servicesGrid.appendChild(card);
+        });
+      }
+
+      function renderChecklist() {
+        checklist.innerHTML = "";
+        services.forEach(function (it, idx) {
+          const row = document.createElement("label");
+          row.className = "check-row";
+          const left = document.createElement("span");
+          left.className = "check-left";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = selected.has(idx);
+          cb.addEventListener("change", function () {
+            if (cb.checked) selected.add(idx);
+            else selected.delete(idx);
+            syncUI();
+          });
+          const title = document.createElement("span");
+          title.textContent = it.name;
+          left.appendChild(cb);
+          left.appendChild(title);
+          const pr = document.createElement("span");
+          pr.className = "check-price";
+          pr.textContent = it.price;
+          row.appendChild(left);
+          row.appendChild(pr);
+          checklist.appendChild(row);
+        });
+      }
+
+      function buildText() {
+        const lines = ["Заявка в сервис (демо): " + BUSINESS_NAME + " (Новосибирск)"];
+        if (selected.size > 0) {
+          lines.push("");
+          lines.push("Выбранные услуги:");
+          selected.forEach(function (idx) {
+            lines.push("• " + services[idx].name + " (" + services[idx].price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Материал: " + fMaterial.value);
+        lines.push("Желаемое время визита: " + (fTime.value.trim() || "по предварительной записи"));
+        lines.push("Имя: " + (fName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (fContact.value.trim() || "не указан"));
+        if (fComment.value.trim()) lines.push("Комментарий: " + fComment.value.trim());
+        lines.push("Код демо: " + LEAD_ID);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        previewText.textContent = t;
+        botLink.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + LEAD_ID;
+        shareLink.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      function syncUI() {
+        headerCount.textContent = String(selected.size);
+        renderServices();
+        renderChecklist();
+        updatePreview();
+      }
+
+      [fMaterial, fTime, fName, fContact, fComment].forEach(function (el) {
+        el.addEventListener("input", updatePreview);
+        el.addEventListener("change", updatePreview);
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const t = buildText();
+        function done() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyMsg.textContent = "Текст заявки скопирован. Вставьте его в чат Telegram.";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = t;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyMsg.textContent = "Скопируйте текст вручную."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

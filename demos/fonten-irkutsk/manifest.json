@@ -1,0 +1,16 @@
+{
+  "lead_id": "fonten-irkutsk",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/fonten-irkutsk/",
+  "repo_path": "demos/fonten-irkutsk/",
+  "mockup_desktop": "mockups/fonten-irkutsk/desktop.jpg",
+  "mockup_mobile": "mockups/fonten-irkutsk/mobile.jpg",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "График работы не указан в открытых источниках (помечено «уточняется»)",
+    "Цены на 6 сложных услуг отсутствуют на Taplink (помечено «уточняется»)",
+    "Внешние фото Taplink недоступны при сборке — использована декоративная SVG-графика"
+  ],
+  "built_at": "2026-12-29T16:30:00Z"
+}

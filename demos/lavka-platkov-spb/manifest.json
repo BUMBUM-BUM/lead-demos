@@ -1,0 +1,15 @@
+{
+  "lead_id": "lavka-platkov-spb",
+  "template": "apparel",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/",
+  "repo_path": "demos/lavka-platkov-spb/",
+  "mockup_desktop": "mockups/lavka-platkov-spb/desktop.jpg",
+  "mockup_mobile": "mockups/lavka-platkov-spb/mobile.jpg",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "Цены на товары и услуги не опубликованы в открытых источниках (помечено «уточняется»)",
+    "Внешние фото Taplink недоступны при сборке — использована декоративная SVG-графика"
+  ],
+  "built_at": "2026-12-29T16:30:00Z"
+}

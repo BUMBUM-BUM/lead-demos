@@ -1,0 +1,364 @@
+[
+  {
+    "lead_id": "fonten-irkutsk",
+    "business_name": "Ателье «Фонтэн»",
+    "legal_name": "НПД Дмитриева Ольга Александровна (ИНН 032355162156)",
+    "niche": "Ателье / ремонт и индивидуальный пошив одежды",
+    "city": "Иркутск",
+    "address": "г. Иркутск, ул. Депутатская, 63/1, цоколь",
+    "phone": "+7 (914) 898-00-68",
+    "email": "astro.women@yandex.ru",
+    "channels": {
+      "telegram": "https://t.me/fonten_sews",
+      "whatsapp": null,
+      "email": "astro.women@yandex.ru",
+      "instagram": null,
+      "vk": null
+    },
+    "website": "https://taplink.cc/fonten38",
+    "socials": {
+      "telegram": "https://t.me/fonten_sews",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Ольга ✂️ Ателье ФОНТЭН👗",
+      "telegram_channel": "https://t.me/fonten_sews_channel",
+      "telegram_channel_subscribers": 88,
+      "vk": null,
+      "instagram": null,
+      "max": "https://max.ru/u/f9LHodD0cOLLVjidtqQIE-sQo02SO4uUXJJXeQ_8bCFC1a6ZLRel2H-_lI0"
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Укорот брюк классических",
+        "price": "от 800 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Укорот джинс с удалением «вареного края»",
+        "price": "от 800 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Укорот джинс с сохранением «вареного края»",
+        "price": "от 1 000 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Укорот вязаных трикотажных брюк (ручная работа)",
+        "price": "от 2 000 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Замена молнии в брюках/джинсах",
+        "price": "от 800 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Замена молнии в демисезонной куртке/толстовке/ветровке",
+        "price": "от 1 200 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Замена молнии в зимней куртке",
+        "price": "от 1 800 ₽",
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Ремонт одежды любой сложности (в т.ч. брендовых вещей)",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Подгонка по фигуре",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Ручной ремонт вязанных трикотажных вещей",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Ремонт изделий из кожи",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Реставрация и перекрой меховых изделий",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      },
+      {
+        "name": "Индивидуальный пошив",
+        "price": null,
+        "source": "https://taplink.cc/fonten38"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/1/8/1/5/71009215.jpg",
+      "https://p.taplink.st/a/c/a/1/b/62452686.jpg",
+      "https://p.taplink.st/a/4/7/c/e/71010126.jpg",
+      "https://p.taplink.st/a/1/a/d/b/69201491.jpg",
+      "https://p.taplink.st/a/e/6/0/f/69201610.jpg",
+      "https://p.taplink.st/a/9/f/3/0/69201655.jpg",
+      "https://p.taplink.st/a/d/4/7/2/69201675.jpg",
+      "https://p.taplink.st/a/f/1/8/8/69201690.jpg"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#6ca997", "#e1ab93", "#c3fae8", "#335f52"],
+    "description": "Ателье «Фонтэн» в Иркутске (ул. Депутатская, 63/1, цоколь). Ремонт одежды любой сложности, ручная реставрация трикотажа, работа с кожей и мехом, подгонка по фигуре и индивидуальный пошив. В 2ГИС рейтинг 5.0 из 5 (более 120 оценок и отзывов, подтверждённая карточка), на Яндекс.Картах — около 4.1.",
+    "hooks": [
+      "Сломанная кнопка email прямо на Taplink (block_id 77140204): {\"title\":\"Написать на почту\",\"subtitle\":\"astro.women@yandex.ru\",\"type\":\"email\",\"value\":\":\"} — вместо mailto стоит двоеточие, клиенты не могут отправить письмо в 1 клик.",
+      "Нет собственного сайта: используется только Taplink без своего домена (https://taplink.cc/fonten38).",
+      "Ручная оценка стоимости в переписке: все 7 цен в прайсе указаны с «от», а 6 сложных услуг (ремонт кожи, меха, трикотажа, индивидуальный пошив) — вообще без цены. Цитата с Taplink: «Не нашли нужную позицию в прайсе? Узнайте стоимость ее ремонта прямо сейчас!»",
+      "Сильный разрыв между репутацией и онлайном: в 2ГИС рейтинг 5.0/5 (120+ оценок и отзывов), а точка входа — одностраничный Taplink без формы заявки и расчёта стоимости, плюс уязвимая карточка в Яндекс.Картах (4.1)."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink без своего домена (https://taplink.cc/fonten38); сломанная кнопка email (value: ':'), нет формы расчёта/заявки и графика работы",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/fonten38",
+      "https://t.me/fonten_sews",
+      "https://t.me/fonten_sews_channel",
+      "2ГИС (поиск: «Ателье Фонтэн» Иркутск, ул. Депутатская, 63/1 — рейтинг 5.0 / 120+ оценок)",
+      "Яндекс.Карты (поиск: «Ателье Фонтэн» Иркутск, ул. Депутатская, 63/1 — рейтинг ~4.1)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "legal_name": 1.0,
+      "phone": 1.0,
+      "email": 0.98,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 1.0,
+      "services": 1.0,
+      "ratings_reviews": 0.92,
+      "pain_signals": 1.0,
+      "has_site": 1.0,
+      "hours": 0.0
+    },
+    "needs_review": true,
+    "icp_score": 96,
+    "icp_reason": "Эталонный лид 1-го класса: оба открытых контакта прямо на Taplink (astro.women@yandex.ru + личный TG @fonten_sews с кнопкой Send Message), живой TG-канал (88 подписчиков), выдающаяся репутация в 2ГИС (5.0 / 120+ оценок и отзывов), нет собственного сайта, объективный технический баг на Taplink (сломанная кнопка email value=':') и точный прайс из 7 позиций с призывом уточнять остальные цены вручную. needs_review=true только из-за неуказанных часов работы на Taplink и уточнения точного числа отзывов в Яндекс.Картах.",
+    "captured_at": "2026-12-29T19:25:30+03:00"
+  },
+  {
+    "lead_id": "1dc-krasnodar",
+    "business_name": "Первый Детейлинг Центр (1DC)",
+    "legal_name": null,
+    "niche": "Детейлинг-центр / оклейка плёнками и уход за авто",
+    "city": "Краснодар",
+    "address": "г. Краснодар, микрорайон Юбилейный, ул. 70-летия Октября, 30/3 (в ряде баз — 30/2)",
+    "phone": "+7 (918) 312-24-14",
+    "email": "bera@yandex.ru",
+    "channels": {
+      "telegram": "https://t.me/RomaByt",
+      "whatsapp": null,
+      "email": "bera@yandex.ru",
+      "instagram": null,
+      "vk": "https://vk.com/1detailingcentr"
+    },
+    "website": "https://taplink.cc/1dc",
+    "socials": {
+      "telegram": "https://t.me/RomaByt",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Роман",
+      "telegram_channel": "https://t.me/firstdetailingcenter",
+      "telegram_channel_subscribers": 89,
+      "telegram_invite": "https://t.me/+2ZYGwbbTr4UzZDhi",
+      "vk": "https://vk.com/1detailingcentr",
+      "instagram": null,
+      "max": "https://max.ru/u/+79183122414",
+      "additional_phone": "+7 (928) 413-32-33"
+    },
+    "hours": "Ежедневно с 09:00 до 19:00",
+    "services": [
+      {
+        "name": "Оклейка бронеплёнкой (антигравийная, полиуретановая)",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Оклейка винилом",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Оклейка фар плёнкой",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Тонировка стёкол",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Полировка кузова и фар",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Нанесение керамики и антидождь",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Химчистка и ремонт салона",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Антихром",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      },
+      {
+        "name": "Обучение бронированию и оклейке плёнкой",
+        "price": null,
+        "source": "https://taplink.cc/1dc"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/3/6/2/a/64897395.jpg",
+      "https://p.taplink.st/a/b/4/b/0/64897457.jpg",
+      "https://p.taplink.st/a/e/a/3/e/64897380.jpg",
+      "https://p.taplink.st/a/c/c/a/4/64897385.jpg",
+      "https://p.taplink.st/a/e/c/7/3/64897399.jpg",
+      "https://p.taplink.st/a/9/b/b/1/64897410.jpg",
+      "https://p.taplink.st/a/7/1/c/a/64897424.jpg",
+      "https://p.taplink.st/a/b/2/9/8/64897428.jpg"
+    ],
+    "logo_url": "https://p.taplink.st/a/b/7/8/1/64896676.png",
+    "brand_colors": ["#0e1c44", "#fcc419", "#8d0b0b", "#090b30"],
+    "description": "«Первый Детейлинг Центр» (1DC) в Краснодаре (ЮМР, ул. 70-летия Октября, 30/3). Оклейка антигравийной и виниловой плёнкой, тонировка, полировка, керамика, химчистка, ремонт салона, антихром и обучение мастеров. На Яндекс.Картах рейтинг 5.0 из 5 (более 110 оценок и отзывов, награда «Хорошее место»).",
+    "hooks": [
+      "Нет собственного сайта: только Taplink без своего домена (https://taplink.cc/1dc) + VK и TG-канал.",
+      "На Taplink НЕТ НИ ОДНОЙ ЦЕНЫ: все 12 услуг перечислены просто текстом капсом («ОКЛЕЙКА БРОНЕПЛЕНКОЙ / ОКЛЕЙКА ВИНИЛОМ / ОКЛЕЙКА ФАР ПЛЕНКОЙ...»), для расчёта стоимости клиента отправляют звонить («хотите записаться или остались вопросы? Позвонить нам»).",
+      "Ошибки и сломанный UX кнопок на Taplink: кнопка «ЗАПИСАТСЯ» (орфографическая ошибка, ведёт просто на tel:+79183122414), а две отдельные кнопки «записаться» и «Посмотреть работы» в zero-блоке не имеют своих ссылок — весь блок перекидывает в закрытую ссылку-приглашение https://t.me/+2ZYGwbbTr4UzZDhi.",
+      "Высочайшая репутация (Яндекс.Карты 5.0/5, 110+ отзывов, знак «Хорошее место») — огромный потенциал для конверсии через нормальный сайт с квизом расчёта оклейки/детейлинга и формой заявки в Telegram."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink без своего домена (https://taplink.cc/1dc); 0 цен, нет формы расчёта, орфографическая ошибка «ЗАПИСАТСЯ», сломанное разделение кнопок в zero-блоке, отсутствует email на самой странице",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/1dc",
+      "https://t.me/RomaByt",
+      "https://t.me/firstdetailingcenter",
+      "https://vk.com/1detailingcentr",
+      "https://car.ms/autoservices/company/pervyy-deteyling-centr-krasnodar-2860db2/",
+      "Яндекс.Карты (поиск: «Первый Детейлинг Центр» Краснодар, ул. 70-летия Октября, 30/3 — рейтинг 5.0 / 110+ отзывов, «Хорошее место»)",
+      "2ГИС (поиск: «Первый Детейлинг Центр» Краснодар, ул. 70-летия Октября, 30/3)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "phone": 1.0,
+      "email": 0.9,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 0.95,
+      "hours": 0.95,
+      "services": 0.98,
+      "ratings_reviews": 0.95,
+      "pain_signals": 1.0,
+      "has_site": 1.0
+    },
+    "needs_review": true,
+    "icp_score": 94,
+    "icp_reason": "Топовый лид 1-го класса в авто-нише с высоким чеком: рейтинг 5.0/5 (110+ отзывов + «Хорошее место» на Яндекс.Картах), нет своего сайта (только Taplink с ошибкой «ЗАПИСАТСЯ», 0 цен и сломанными кнопками в zero-блоке), оба открытых контакта (bera@yandex.ru + прямой TG ЛС @RomaByt с кнопкой Send Message), живой TG-канал (89 подписчиков) и группа VK. needs_review=true только для ручной перепроверки актуальности email bera@yandex.ru (страница car.ms защищена антибот-экраном Anubis при прямом HTTP-запросе).",
+    "captured_at": "2026-12-29T19:25:30+03:00"
+  },
+  {
+    "lead_id": "lavka-platkov-spb",
+    "business_name": "Лавка Платков",
+    "legal_name": "ИП Гончарова Наталья Андреевна (ИНН 781712084179, ОГРН 320784700219902)",
+    "niche": "Локальный шоурум аксессуаров (платки, палантины, горжетки)",
+    "city": "Санкт-Петербург",
+    "address": "197198, г. Санкт-Петербург, ул. Большая Пушкарская, д. 10Г, оф. 205 (в старых карточках — д. 20)",
+    "phone": "+7 (911) 708-44-18",
+    "email": "managerlavkaplatkov@gmail.com",
+    "channels": {
+      "telegram": "https://t.me/lavkaplatkov",
+      "whatsapp": "https://api.whatsapp.com/send?phone=79117084418",
+      "email": "managerlavkaplatkov@gmail.com",
+      "instagram": null,
+      "vk": "https://vk.com/lavka_platkov"
+    },
+    "website": "https://taplink.cc/lavka_platkov",
+    "socials": {
+      "telegram": "https://t.me/lavkaplatkov",
+      "telegram_verified_dm": true,
+      "telegram_dm_button": "Send Message",
+      "telegram_display_name": "Lavka Platkov Платок, палантин, горжетка",
+      "vk": "https://vk.com/lavka_platkov",
+      "vk_dm": "https://vk.me/club211041052",
+      "whatsapp": "https://api.whatsapp.com/send?phone=79117084418",
+      "instagram": "https://urlgeni.us/instagram/zjko"
+    },
+    "hours": "Ежедневно с 11:00 до 19:00",
+    "services": [
+      {
+        "name": "Шёлковые и шерстяные платки, палантины, горжетки, пончо",
+        "price": null,
+        "source": "https://taplink.cc/lavka_platkov"
+      },
+      {
+        "name": "Подбор аксессуаров стилистом в шоуруме и онлайн",
+        "price": null,
+        "source": "https://taplink.cc/lavka_platkov"
+      },
+      {
+        "name": "Видеоуроки и мастер-классы по завязыванию платков",
+        "price": null,
+        "source": "https://taplink.cc/lavka_platkov"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://p.taplink.st/a/0/8/6/3/63210185.jpg",
+      "https://p.taplink.st/a/c/9/7/a/63210209.jpg",
+      "https://p.taplink.st/a/9/2/b/e/63210190.jpg",
+      "https://p.taplink.st/a/2/f/5/0/63210210.jpg"
+    ],
+    "logo_url": null,
+    "brand_colors": ["#c92a2a", "#e03131", "#ffffff", "#1f1f1f"],
+    "description": "Шоурум и бренд женских аксессуаров «Лавка Платков» (стилист Натали Гончарова, ИП Гончарова Наталья Андреевна) в Санкт-Петербурге (Петроградский район, ул. Большая Пушкарская, 10Г). Шёлковые и шерстяные платки, палантины, горжетки, пончо, индивидуальный подбор и видеоуроки по стилизации. Крупное сообщество ВКонтакте (vk.com/lavka_platkov) и ~10 отзывов на Яндекс.Картах.",
+    "hooks": [
+      "Нет собственного полноценного сайта: используется Taplink (https://taplink.cc/lavka_platkov) и группа VK; заказы переводятся в ручную переписку — предзаполненная кнопка WhatsApp содержит текст «Здравствуйте! Как можно сделать заказ?».",
+      "Потеря трафика на Taplink из-за заблокированных/замедленных в РФ площадок: на странице встроены 3 YouTube-плеера (в 2 из них битый суффикс URL `?showinfo=0&rel=0&playsinline=0&?showinfo=0...`) и ссылка на Instagram через `urlgeni.us/instagram/zjko`.",
+      "На самом Taplink отсутствует публичный email (`managerlavkaplatkov@gmail.com` найден только в группе VK), а наличие товаров и визит в офис рекомендуют уточнять вручную у менеджера.",
+      "Путаница в адресах на Яндекс.Картах: две карточки (`Большая Пушкарская, 20` с ~10 отзывами и `Большая Пушкарская, 10Г, оф. 205`) — единый брендовый сайт-каталог с актуальным адресом, видео-луками и быстрой заявкой в Telegram снимет лишние вопросы в ЛС."
+    ],
+    "has_site": false,
+    "site_quality": "Только Taplink без своего домена (https://taplink.cc/lavka_platkov); ручной заказ через мессенджеры, встроенные YouTube-видео с битыми параметрами URL, ссылка на Instagram и отсутствие email на странице",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://taplink.cc/lavka_platkov",
+      "https://t.me/lavkaplatkov",
+      "https://vk.com/lavka_platkov",
+      "Яндекс.Карты (поиск: «Лавка Платков» Санкт-Петербург, Большая Пушкарская, 10Г / 20 — ~10 отзывов)"
+    ],
+    "field_confidence": {
+      "business_name": 1.0,
+      "legal_name": 1.0,
+      "phone": 1.0,
+      "email": 0.92,
+      "telegram": 1.0,
+      "telegram_verified_dm": 1.0,
+      "address": 0.95,
+      "hours": 1.0,
+      "services": 0.9,
+      "ratings_reviews": 0.85,
+      "pain_signals": 0.98,
+      "has_site": 1.0
+    },
+    "needs_review": true,
+    "icp_score": 91,
+    "icp_reason": "Сильный лид 1-го класса в e-commerce/шоурум нише с живой аудиторией ВКонтакте: оба открытых контакта (managerlavkaplatkov@gmail.com + прямой TG ЛС @lavkaplatkov с кнопкой Send Message), нет собственного сайта, ручные заказы в мессенджерах («Как можно сделать заказ?»), технические проблемы на Taplink (YouTube с битыми параметрами, редирект на Instagram, нет email на странице) и путаница с двумя карточками адреса на Яндекс.Картах (~10 отзывов). needs_review=true из-за отсутствия спарсенных цен на конкретные платки (скрыты в VK/Taplink-маркете за JS) и ручной сверки точного числа подписчиков VK.",
+    "captured_at": "2026-12-29T19:25:30+03:00"
+  }
+]

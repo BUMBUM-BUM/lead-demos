@@ -1,0 +1,15 @@
+{
+  "lead_id": "1dc-krasnodar",
+  "template": "services",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/1dc-krasnodar/",
+  "repo_path": "demos/1dc-krasnodar/",
+  "mockup_desktop": "mockups/1dc-krasnodar/desktop.jpg",
+  "mockup_mobile": "mockups/1dc-krasnodar/mobile.jpg",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "Цены на услуги не опубликованы на Taplink (помечено «уточняется»)",
+    "Внешние фото Taplink недоступны при сборке — использована декоративная SVG-графика"
+  ],
+  "built_at": "2026-12-29T16:30:00Z"
+}

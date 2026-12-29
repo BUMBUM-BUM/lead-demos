@@ -1,16 +1,146 @@
 {
     "stats":  {
-                  "leads_found":  6,
-                  "qualified":  6,
-                  "demos_built":  6,
-                  "qa_passed":  6,
-                  "outreach_ready":  0,
+                  "leads_found":  9,
+                  "qualified":  9,
+                  "demos_built":  9,
+                  "qa_passed":  9,
+                  "outreach_ready":  3,
                   "sent":  6,
                   "replies":  0,
                   "dialogs":  0,
                   "paid":  0
               },
     "leads":  [
+                  {
+                      "lead_id":  "fonten-irkutsk",
+                      "business_name":  "Ателье «Фонтэн»",
+                      "niche":  "Ателье / ремонт и индивидуальный пошив одежды",
+                      "city":  "Иркутск",
+                      "address":  "г. Иркутск, ул. Депутатская, 63/1, цоколь",
+                      "email":  "astro.women@yandex.ru",
+                      "hours":  null,
+                      "channels":  {
+                                       "telegram":  "https://t.me/fonten_sews",
+                                       "whatsapp":  null,
+                                       "email":  "astro.women@yandex.ru",
+                                       "instagram":  null,
+                                       "vk":  null
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/fonten38",
+                                          "https://t.me/fonten_sews",
+                                          "https://t.me/fonten_sews_channel",
+                                          "2ГИС (поиск: «Ателье Фонтэн» Иркутск, ул. Депутатская, 63/1 — рейтинг 5.0 / 120+ оценок)",
+                                          "Яндекс.Карты (поиск: «Ателье Фонтэн» Иркутск, ул. Депутатская, 63/1 — рейтинг ~4.1)"
+                                      ],
+                      "icp_score":  96,
+                      "status":  "outreach_ready",
+                      "template":  "services",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС): 2ГИС 5.0 (120+ отзывов), сломанная кнопка email на Taplink (value: \u0027:\u0027) + 6 сложных услуг без цен в ЛС.",
+                      "demo_path":  "./demos/fonten-irkutsk/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/fonten-irkutsk/",
+                      "mockup_desktop":  "./mockups/fonten-irkutsk/desktop.jpg",
+                      "mockup_mobile":  "./mockups/fonten-irkutsk/mobile.jpg",
+                      "email_html":  "./outreach/fonten-irkutsk/email.html",
+                      "social_txt":  "./outreach/fonten-irkutsk/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил сломанную кнопку email (`value: \":\"` вместо почты) и ручной расчёт сложных услуг в ЛС — при отличном рейтинге 5.0 в 2ГИС (120+ отзывов)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Фонтэн»](https://bumbum-bum.github.io/lead-demos/demos/fonten-irkutsk/).\n\nВ демо рабочие контакты и удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий), а сайт можно запустить в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nБуду рад услышать ваше мнение и обсудить детали. Для связи: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил сломанную кнопку email (вместо почты стоит двоеточие) и ручной расчёт сложных услуг в ЛС — при рейтинге 5.0 в 2ГИС (120+ отзывов)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/fonten-irkutsk/\n\nВ демо — рабочие контакты, структура услуг и удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий), плюс возможность запуска сайта в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nНапишите, пожалуйста, как вам формат. Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил сломанную кнопку email и ручной расчёт сложных услуг в ЛС — при сильном рейтинге 5.0 в 2ГИС (120+ отзывов)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/fonten-irkutsk/\n\nНа сайте — удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий) и возможность запуска в поиск Google и Яндекс. Включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости. Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Посмотрел ваш Taplink и заметил сломанную кнопку email и ручной расчёт сложных услуг в ЛС (при рейтинге 5.0 в 2ГИС!). Уже собрал готовое демо «Фонтэн» с заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Прислать ссылку? Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators"
+                                   }
+                  },
+                  {
+                      "lead_id":  "1dc-krasnodar",
+                      "business_name":  "Первый Детейлинг Центр (1DC)",
+                      "niche":  "Детейлинг-центр / оклейка плёнками и уход за авто",
+                      "city":  "Краснодар",
+                      "address":  "г. Краснодар, микрорайон Юбилейный, ул. 70-летия Октября, 30/3 (в ряде баз — 30/2)",
+                      "email":  "bera@yandex.ru",
+                      "hours":  "Ежедневно с 09:00 до 19:00",
+                      "channels":  {
+                                       "telegram":  "https://t.me/RomaByt",
+                                       "whatsapp":  null,
+                                       "email":  "bera@yandex.ru",
+                                       "instagram":  null,
+                                       "vk":  "https://vk.com/1detailingcentr"
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/1dc",
+                                          "https://t.me/RomaByt",
+                                          "https://t.me/firstdetailingcenter",
+                                          "https://vk.com/1detailingcentr",
+                                          "https://car.ms/autoservices/company/pervyy-deteyling-centr-krasnodar-2860db2/",
+                                          "Яндекс.Карты (поиск: «Первый Детейлинг Центр» Краснодар, ул. 70-летия Октября, 30/3 — рейтинг 5.0 / 110+ отзывов, «Хорошее место»)",
+                                          "2ГИС (поиск: «Первый Детейлинг Центр» Краснодар, ул. 70-летия Октября, 30/3)"
+                                      ],
+                      "icp_score":  94,
+                      "status":  "outreach_ready",
+                      "template":  "services",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС): Яндекс 5.0 (110+ отзывов, Хорошее место), 0 цен на Taplink, опечатка \u0027ЗАПИСАТСЯ\u0027 и битая кнопка работ.",
+                      "demo_path":  "./demos/1dc-krasnodar/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/1dc-krasnodar/",
+                      "mockup_desktop":  "./mockups/1dc-krasnodar/desktop.jpg",
+                      "mockup_mobile":  "./mockups/1dc-krasnodar/mobile.jpg",
+                      "email_html":  "./outreach/1dc-krasnodar/email.html",
+                      "social_txt":  "./outreach/1dc-krasnodar/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что нет цен, есть опечатка «ЗАПИСАТСЯ» и битая кнопка «Посмотреть работы» — при отличном рейтинге Яндекс 5.0 (110+ отзывов, «Хорошее место»)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Первый Детейлинг Центр»](https://bumbum-bum.github.io/lead-demos/demos/1dc-krasnodar/).\n\nВ демо удобная структура услуг и текстовая заявка в Telegram (без онлайн-оплаты и комиссий), плюс сайт можно запустить в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nБуду рад показать детали и добавить ваши ориентиры по ценам. Для связи: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что нет цен, есть опечатка «ЗАПИСАТСЯ» и битая кнопка «Посмотреть работы» — при рейтинге Яндекс 5.0 (110+ отзывов, «Хорошее место»)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/1dc-krasnodar/\n\nВ демо — понятные услуги, контакты и удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий), а также возможность запуска в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nНапишите, как вам формат. Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил, что нет цен, есть опечатка «ЗАПИСАТСЯ» и битая кнопка «Посмотреть работы» — при рейтинге Яндекс 5.0 (110+ отзывов, «Хорошее место»)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/1dc-krasnodar/\n\nНа сайте — удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий) и возможность запуска в поиск Google и Яндекс. Включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости. Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Заметил на вашем Taplink, что нет цен, есть опечатка «ЗАПИСАТСЯ» и битая кнопка «Посмотреть работы» (при рейтинге Яндекс 5.0 и «Хорошем месте»!). Уже собрал демо «Первый Детейлинг Центр» с заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Прислать ссылку? Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators"
+                                   }
+                  },
+                  {
+                      "lead_id":  "lavka-platkov-spb",
+                      "business_name":  "Лавка Платков",
+                      "niche":  "Локальный шоурум аксессуаров (платки, палантины, горжетки)",
+                      "city":  "Санкт-Петербург",
+                      "address":  "197198, г. Санкт-Петербург, ул. Большая Пушкарская, д. 10Г, оф. 205 (в старых карточках — д. 20)",
+                      "email":  "managerlavkaplatkov@gmail.com",
+                      "hours":  "Ежедневно с 11:00 до 19:00",
+                      "channels":  {
+                                       "telegram":  "https://t.me/lavkaplatkov",
+                                       "whatsapp":  "https://api.whatsapp.com/send?phone=79117084418",
+                                       "email":  "managerlavkaplatkov@gmail.com",
+                                       "instagram":  null,
+                                       "vk":  "https://vk.com/lavka_platkov"
+                                   },
+                      "source_urls":  [
+                                          "https://taplink.cc/lavka_platkov",
+                                          "https://t.me/lavkaplatkov",
+                                          "https://vk.com/lavka_platkov",
+                                          "Яндекс.Карты (поиск: «Лавка Платков» Санкт-Петербург, Большая Пушкарская, 10Г / 20 — ~10 отзывов)"
+                                      ],
+                      "icp_score":  91,
+                      "status":  "outreach_ready",
+                      "template":  "apparel",
+                      "preferred_channel":  "telegram",
+                      "needs_review":  true,
+                      "interest_risk":  "low",
+                      "aggregator_dependency":  "none",
+                      "signal_verdict":  "Класс 1 (Email + TG ЛС): крупная группа VK, ~10 отзывов, ручной заказ в ЛС и битые YouTube-плееры на Taplink.",
+                      "demo_path":  "./demos/lavka-platkov-spb/",
+                      "demo_url":  "https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/",
+                      "mockup_desktop":  "./mockups/lavka-platkov-spb/desktop.jpg",
+                      "mockup_mobile":  "./mockups/lavka-platkov-spb/mobile.jpg",
+                      "email_html":  "./outreach/lavka-platkov-spb/email.html",
+                      "social_txt":  "./outreach/lavka-platkov-spb/social.txt",
+                      "messages":  {
+                                       "telegram_main":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил ручные заказы в мессенджерах («Как можно сделать заказ?»), битые YouTube-плееры и путаницу с адресами на Яндекс.Картах (д. 20 и д. 10Г, оф. 205)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: [Демо-сайт «Лавка Платков»](https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/).\n\nВ демо понятный каталог, единый адрес и удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий), плюс сайт можно запустить в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nБуду рад показать детали и добавить коллекции с ценами. Для связи: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "whatsapp":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил ручные заказы в мессенджерах («Как можно сделать заказ?»), битые YouTube-плееры и путаницу с адресами на Яндекс.Картах (д. 20 и д. 10Г, оф. 205)! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/\n\nВ демо — единый адрес шоурума, описание ассортимента и удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий), плюс возможность запуска в поиск Google и Яндекс. Передача включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости.\n\nНапишите, пожалуйста, как вам формат. Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "vk":  "Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес. Я посмотрел ваш Taplink и заметил ручные заказы в мессенджерах («Как можно сделать заказ?»), битые YouTube-плееры и путаницу с адресами на Яндекс.Картах! Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта: https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/\n\nНа сайте — удобная текстовая заявка в Telegram (без онлайн-оплаты и комиссий) и возможность запуска в поиск Google и Яндекс. Включает сайт, хостинг, домен и ограниченный период правок; далее по договорённости. Telegram: @Gagegagega\n\nС уважением, Insight_Creators",
+                                       "instagram":  "Здравствуйте! Меня зовут Семён, занимаюсь сайтами для малого бизнеса. Заметил на вашем Taplink ручные заказы в мессенджерах, битые YouTube-плееры и путаницу с адресами на Яндекс.Картах. Уже собрал готовое демо «Лавка Платков» с заявкой в Telegram (без комиссий) и возможностью запуска в Google и Яндекс. Прислать ссылку? Мой Telegram: @Gagegagega\n\nС уважением, Insight_Creators"
+                                   }
+                  },
                   {
                       "lead_id":  "mamascake-ekb",
                       "business_name":  "Мамин торт",

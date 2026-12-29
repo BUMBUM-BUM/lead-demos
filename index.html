@@ -176,6 +176,25 @@
 
   <script>
     let DATA = { stats: {}, leads: [] };
+    const STATUS_KEY = "archagent_shared_status_v1";
+    const NEXT_STEP = {
+      outreach_ready: { next: "sent_manually", label: "Отправлено" },
+      sent_manually: { next: "replied", label: "Ответил" },
+      replied: { next: "dialog", label: "Диалог" },
+      dialog: { next: "paid", label: "Сделка" },
+      paid: { next: null, label: "Сделка закрыта ✓" }
+    };
+    function getOverrides() { try { return JSON.parse(localStorage.getItem(STATUS_KEY) || "{}"); } catch { return {}; } }
+    function setOverride(id, st) { const o = getOverrides(); o[id] = st; localStorage.setItem(STATUS_KEY, JSON.stringify(o)); }
+    function recomputeStats() {
+      const c = s => (DATA.leads || []).filter(l => l.status === s).length;
+      DATA.stats.outreach_ready = c("outreach_ready");
+      DATA.stats.sent = c("sent_manually");
+      DATA.stats.replies = c("replied");
+      DATA.stats.dialogs = c("dialog");
+      DATA.stats.paid = c("paid");
+      renderStats(DATA.stats);
+    }
     const toast = document.getElementById("toast");
 
     function showToast(msg) {
@@ -289,10 +308,13 @@
             </div>
             <div class="signal-box"><strong>Аудит сигналов:</strong> ${esc(l.signal_verdict || "—")}</div>
             <div class="row-btns" style="align-items:center">
-              <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Статус:</span>
-              <a class="btn btn-sm ${l.status==="sent_manually"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_sent" target="_blank" rel="noopener">Отправлено</a>
-              <a class="btn btn-sm ${l.status==="dialog"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_dialog" target="_blank" rel="noopener">Диалог</a>
-              <a class="btn btn-sm ${l.status==="paid"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_paid" target="_blank" rel="noopener">Сделка</a>
+              ${(() => {
+                const step = NEXT_STEP[l.status] || { next: "sent_manually", label: "Отправлено" };
+                return step.next
+                  ? `<button class="btn btn-primary btn-sm" data-next-status="${esc(step.next)}" data-lead-id="${esc(l.lead_id)}">${esc(step.label)} →</button>`
+                  : `<span class="pill pill-ok">${esc(step.label)}</span>`;
+              })()}
+              <button class="btn btn-sm" data-copy-status="${esc(l.lead_id)}" style="opacity:.8">Текущий: ${esc(l.status)}</button>
             </div>
             <p class="section-title">Каналы связи (без звонков)</p>
             <div class="row-btns">
@@ -383,13 +405,29 @@
       box.querySelectorAll("[data-copy-msg]").forEach(btn => {
         btn.onclick = () => copyText(box.querySelector(`[data-msg-for="${btn.dataset.copyMsg}"]`).value, "Текст сообщения скопирован");
       });
+      box.querySelectorAll("[data-next-status]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const lid = btn.dataset.leadId;
+          const next = btn.dataset.nextStatus;
+          const lead = DATA.leads.find(x => x.lead_id === lid);
+          if (!lead) return;
+          lead.status = next;
+          setOverride(lid, next);
+          recomputeStats();
+          renderLeads();
+          showToast(`${lead.business_name} → ${next}`);
+        };
+      });
     }
 
     fetch("./data/panel_data.json")
       .then(r => r.json())
       .then(d => {
+        const ov = getOverrides();
+        d.leads = (d.leads || []).map(l => ov[l.lead_id] ? { ...l, status: ov[l.lead_id] } : l);
         DATA = d;
-        renderStats(DATA.stats);
+        recomputeStats();
         renderLeads();
       })
       .catch(() => {

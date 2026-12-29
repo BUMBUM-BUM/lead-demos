@@ -1,0 +1,14 @@
+{
+  "lead_id": "vip-store-kazan",
+  "template": "apparel",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/vip-store-kazan/",
+  "repo_path": "demos/vip-store-kazan/",
+  "mockup_desktop": "mockups/vip-store-kazan/desktop.png",
+  "mockup_mobile": "mockups/vip-store-kazan/mobile.png",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "needs_review=true в LeadProfile (юрлицо, незамаскированный email, фото и логотип не подтверждены — в демо не выдумывались)"
+  ],
+  "built_at": "2026-12-29T13:58:00Z"
+}

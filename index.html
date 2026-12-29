@@ -349,19 +349,24 @@
         "niche": "services",
         "city": "Калининград",
         "address": "ул. Киевская, 71В (Московский район, ориентир — Киевский сквер / ост. «КДЦ»)",
-        "phone": "+7 (911) 481-90-35",
-        "phone_extra": "+7 (963) 351-82-39",
         "email": null,
         "hours": "ежедневно с 10:00 до 20:00",
+        "channels": {
+          "telegram": "https://telegram.me/+79633518239",
+          "whatsapp": "https://wa.me/79633518239",
+          "email": null,
+          "instagram": null,
+          "vk": null
+        },
         "source_urls": [
           "https://technolavka.clients.site",
-          "https://yandex.ru/maps/21/kaliningrad/",
+          "https://yandex.ru/maps/org/58617822810",
           "https://2gis.ru/kaliningrad/"
         ],
         "icp_score": 92,
         "status": "outreach_ready",
         "template": "services",
-        "preferred_channel": "phone",
+        "preferred_channel": "telegram",
         "needs_review": true,
         "demo_path": "./demos/tehno-lavka-kaliningrad/",
         "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/",
@@ -458,19 +463,23 @@
                 <span class="pill pill-blue">ICP ${escapeHtml(l.icp_score)}/100</span>
               </div>
             </div>
-            <p class="section-title">Контакты лида</p>
+            <p class="section-title">Каналы связи и соцсети (без звонков)</p>
+            <div class="row-btns">
+              ${(l.channels && l.channels.telegram) ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(l.channels.telegram)}" target="_blank" rel="noopener">Telegram →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Telegram: нет</span>`}
+              ${(l.channels && l.channels.whatsapp) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.whatsapp)}" target="_blank" rel="noopener">WhatsApp →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">WhatsApp: нет</span>`}
+              ${(l.channels && l.channels.email) ? `<a class="btn btn-sm" href="mailto:${escapeHtml(l.channels.email)}">Email →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Email: нет</span>`}
+              ${(l.channels && l.channels.instagram) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.instagram)}" target="_blank" rel="noopener">Instagram →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">Instagram: нет</span>`}
+              ${(l.channels && l.channels.vk) ? `<a class="btn btn-sm" href="${escapeHtml(l.channels.vk)}" target="_blank" rel="noopener">VK →</a>` : `<span class="btn btn-sm" style="opacity:.45;cursor:default">VK: нет</span>`}
+            </div>
             <div class="kv">
-              <div class="k">Телефон</div>
-              <div class="v">${l.phone ? `<a class="clean-link" href="tel:${escapeHtml(l.phone.replace(/[^\d+]/g, ""))}">${escapeHtml(l.phone)}</a><button class="copy-inline" data-copy="${escapeHtml(l.phone)}">коп.</button>` : "уточняется"}</div>
-              ${l.phone_extra ? `<div class="k">Доп. тел.</div><div class="v">${escapeHtml(l.phone_extra)}<button class="copy-inline" data-copy="${escapeHtml(l.phone_extra)}">коп.</button></div>` : ""}
-              <div class="k">Email</div>
-              <div class="v">${hasEmail ? `<a class="clean-link" href="mailto:${escapeHtml(l.email)}">${escapeHtml(l.email)}</a><button class="copy-inline" data-copy="${escapeHtml(l.email)}">коп.</button>` : "не найден (уточняется)"}</div>
+              <div class="k">Приоритет</div>
+              <div class="v"><strong style="color:#86efac">${escapeHtml(l.preferred_channel || "—")}</strong></div>
               <div class="k">График</div>
               <div class="v">${escapeHtml(l.hours || "уточняется")}</div>
               <div class="k">Адрес</div>
               <div class="v">${escapeHtml(l.address || "уточняется")}</div>
-              <div class="k">Источник</div>
-              <div class="v">${(l.source_urls || []).map((u, i) => `<a class="clean-link" href="${escapeHtml(u)}" target="_blank" rel="noopener">Источник ${i + 1}</a>`).join(" · ")}</div>
+              <div class="k">Источники</div>
+              <div class="v">${(l.source_urls || []).map((u, i) => `<a class="clean-link" href="${escapeHtml(u)}" target="_blank" rel="noopener">Карточка ${i + 1}</a>`).join(" · ")}</div>
             </div>
             ${l.needs_review ? `<div class="note"><strong>needs_review:</strong> перед отправкой проверьте канал связи${hasEmail ? "" : " (email отсутствует)"} и прикрепите мокапы вручную.</div>` : ""}
           </div>
@@ -521,7 +530,7 @@
           <td><strong>${escapeHtml(l.business_name)}</strong><br><span style="color:var(--muted);font-size:12px">${escapeHtml(l.city)}</span></td>
           <td><span class="pill pill-ok">${escapeHtml(l.status)}</span></td>
           <td>${escapeHtml(l.icp_score)}/100</td>
-          <td>${escapeHtml(l.phone || "—")}<br><span style="color:var(--muted);font-size:12px">${escapeHtml(l.email || "email не найден")}</span></td>
+          <td>${(l.channels && l.channels.telegram) ? `<a class="clean-link" href="${escapeHtml(l.channels.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "TG: —"} · ${(l.channels && l.channels.whatsapp) ? `<a class="clean-link" href="${escapeHtml(l.channels.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "WA: —"}<br><span style="color:var(--muted);font-size:12px">Email: ${escapeHtml((l.channels && l.channels.email) || "—")} · IG: ${escapeHtml((l.channels && l.channels.instagram) ? "есть" : "—")} · VK: ${escapeHtml((l.channels && l.channels.vk) ? "есть" : "—")}</span></td>
           <td><a class="clean-link" href="${escapeHtml(l.demo_path)}" target="_blank" rel="noopener">Демо-сайт</a> · <a class="clean-link" href="${escapeHtml(l.mockup_desktop)}" target="_blank" rel="noopener">Desktop</a> · <a class="clean-link" href="${escapeHtml(l.mockup_mobile)}" target="_blank" rel="noopener">Mobile</a></td>
           <td><a class="clean-link" href="${escapeHtml(l.email_html)}" target="_blank" rel="noopener">Открыть email.html</a></td>
           <td>${escapeHtml(l.template)}</td>

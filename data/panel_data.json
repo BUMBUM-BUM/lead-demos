@@ -4,8 +4,8 @@
                   "qualified":  19,
                   "demos_built":  19,
                   "qa_passed":  19,
-                  "outreach_ready":  13,
-                  "sent":  6,
+                  "outreach_ready":  12,
+                  "sent":  7,
                   "replies":  0,
                   "dialogs":  0,
                   "paid":  0
@@ -457,7 +457,7 @@
                                           "Яндекс.Карты (поиск: «Ателье Фонтэн» Иркутск, ул. Депутатская, 63/1 — рейтинг ~4.1)"
                                       ],
                       "icp_score":  96,
-                      "status":  "outreach_ready",
+                      "status":  "sent_manually",
                       "template":  "services",
                       "preferred_channel":  "telegram",
                       "needs_review":  true,

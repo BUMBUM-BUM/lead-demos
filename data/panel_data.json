@@ -17,14 +17,14 @@
                       "niche":  "Авторская кондитерская / торты на заказ",
                       "city":  "Екатеринбург",
                       "address":  "Свердловская область, г. Екатеринбург, с. Горный Щит, ул. Будённого, 1М (также выдача: мкр. Солнечный, ул. Лучистая, 2 по договорённости)",
-                      "email":  null,
+                      "email":  "mamascake@mail.ru",
                       "hours":  "Доставка с 09:00 до 21:00 (самовывоз по предварительной договорённости)",
                       "channels":  {
-                                       "telegram":  null,
+                                       "telegram":  "https://t.me/mamascakewithlove",
                                        "whatsapp":  null,
-                                       "email":  null,
-                                       "instagram":  null,
-                                       "vk":  null
+                                       "email":  "mamascake@mail.ru",
+                                       "instagram":  "https://www.instagram.com/mamascakewithlove",
+                                       "vk":  "https://vk.com/mamascakeekb"
                                    },
                       "source_urls":  [
                                           "https://taplink.cc/mamascakewithlove",
@@ -61,14 +61,14 @@
                       "niche":  "Клининг и выездная химчистка",
                       "city":  "Томск",
                       "address":  "г. Томск и г. Северск (ранее указывался пр. Мира, 21 — уточнить актуальный офис)",
-                      "email":  null,
+                      "email":  "info.starcleaning@mail.ru",
                       "hours":  null,
                       "channels":  {
-                                       "telegram":  null,
+                                       "telegram":  "https://t.me/star_cleaning_tom",
                                        "whatsapp":  null,
-                                       "email":  null,
+                                       "email":  "info.starcleaning@mail.ru",
                                        "instagram":  null,
-                                       "vk":  null
+                                       "vk":  "https://vk.com/starcleaning"
                                    },
                       "source_urls":  [
                                           "https://taplink.cc/star_cleaning",
@@ -104,14 +104,14 @@
                       "niche":  "Химчистка и ремонт обуви и кожи",
                       "city":  "Новосибирск",
                       "address":  "г. Новосибирск, ул. Гоголя, 42, этаж 1, офис 14 (вход со двора, м. Маршала Покрышкина)",
-                      "email":  null,
+                      "email":  "cleanhit1023@mail.ru",
                       "hours":  "пн–пт 12:00–20:00, сб–вс 12:00–18:00 (по предварительной записи, источник: Zoon)",
                       "channels":  {
-                                       "telegram":  null,
+                                       "telegram":  "https://t.me/gusyatnikov_alexander",
                                        "whatsapp":  null,
-                                       "email":  null,
+                                       "email":  "cleanhit1023@mail.ru",
                                        "instagram":  null,
-                                       "vk":  null
+                                       "vk":  "https://vk.com/cleanhit"
                                    },
                       "source_urls":  [
                                           "https://taplink.cc/cleanhit__",

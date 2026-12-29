@@ -1,0 +1,206 @@
+[
+  {
+    "lead_id": "vip-store-kazan",
+    "business_name": "VIP Store",
+    "legal_name": null,
+    "niche": "showroom",
+    "city": "Казань",
+    "address": "пр. Ямашева, 17 (также встречается ориентир пр. Ямашева, 97)",
+    "phone": "+7 (987) 239-39-39",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://vk.com/vip_store_kzn",
+      "https://vk.com/vipstoregirls",
+      "https://t.me/VipStoregirls",
+      "https://t.me/vipstore_kzn1",
+      "https://t.me/vipstorekzn",
+      "https://instagram.com/vipstoregirl",
+      "https://wa.me/79872393939"
+    ],
+    "channels": {
+      "telegram": "https://t.me/VipStoregirls",
+      "email": null,
+      "instagram": "https://instagram.com/vipstoregirl",
+      "vk": "https://vk.com/vip_store_kzn",
+      "whatsapp": "https://wa.me/79872393939"
+    },
+    "hours": "ежедневно с 11:00 до 21:00",
+    "services": [],
+    "products": [
+      {
+        "name": "Куртки и пуховики (верхняя одежда)",
+        "price": "8 500 – 12 000 ₽",
+        "source_url": "https://orgs.biz"
+      },
+      {
+        "name": "Костюмы (повседневные, спортивные, утеплённые)",
+        "price": "от 7 500 – 12 500 ₽",
+        "source_url": "https://vk.com/vipstoregirls"
+      },
+      {
+        "name": "Толстовки, лонгсливы, брюки и джинсы",
+        "price": "2 000 – 4 500 ₽",
+        "source_url": "https://orgs.biz"
+      },
+      {
+        "name": "Обувь (натуральная кожа, замша, мех)",
+        "price": "4 300 – 8 600 ₽",
+        "source_url": "https://orgs.biz"
+      }
+    ],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Популярный шоурум мужской и женской одежды, обуви и аксессуаров в Казани (направления VIP Store и VIP Store Girls). Коллекции на каждый день и для особых случаев, регулярные акции и скидки до 50% на последние размеры. Продажи и консультации по ценам/наличию размеров ведутся через ВКонтакте, Telegram и Instagram.",
+    "hooks": [
+      "~23 900 подписчиков в основном VK-сообществе (vk.com/vip_store_kzn) + отдельные женские каналы в VK, Telegram и Instagram",
+      "Рейтинг 5.0 на Яндекс.Картах и 2ГИС на основе сотен оценок покупателей",
+      "Нет собственного сайта — используется только авто-страница clients.site и разрозненные соцсети (мужской/женский отделы)",
+      "Единый удобный каталог с размерами, ценами и быстрой заявкой в Telegram снимет поток однотипных вопросов «какая цена / есть ли размер»",
+      "Удобный ежедневный график работы с 11:00 до 21:00 в крупном районе Казани (пр. Ямашева, 17)"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://vk.com/vip_store_kzn",
+      "https://vk.com/vipstoregirls",
+      "https://t.me/VipStoregirls",
+      "https://yandex.ru/maps/",
+      "https://2gis.ru/",
+      "https://orgs.biz"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.92,
+      "phone": 0.93,
+      "email": 0.0,
+      "website": 0.95,
+      "socials": 0.92,
+      "channels": 0.9,
+      "hours": 0.95,
+      "products": 0.85,
+      "description": 0.92,
+      "hooks": 0.95,
+      "has_site": 0.95,
+      "preferred_channel": 0.92
+    },
+    "needs_review": true,
+    "icp_score": 96,
+    "icp_reason": "Приоритет №1 (ICP 96/100): крупная живая аудитория (~23,9 тыс. подписчиков в VK + активные Telegram и Instagram), высокий оффлайн-рейтинг 5.0 на Яндекс.Картах и 2ГИС (сотни оценок), подтверждённые категории и ориентиры цен, широкий выбор цифровых каналов (Telegram, VK, Instagram, WhatsApp), но полностью отсутствует собственный сайт (только авто-страница clients.site). needs_review=true: юрлицо, незамаскированный email (в каталогах скрыт как st***@yandex.ru), фото и логотип не подтверждены.",
+    "captured_at": "2026-12-29T13:54:00Z"
+  },
+  {
+    "lead_id": "prostranstvo-most-spb",
+    "business_name": "Пространство «МОСТ»",
+    "legal_name": null,
+    "niche": "accessories",
+    "city": "Санкт-Петербург",
+    "address": "Лиговский пр., 74, Лофт Проект «ЭТАЖИ», этаж 1.2, секция А103 (Главная лестница, вход с улицы)",
+    "phone": "+7 (911) 987-26-08",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://vk.com/most_piter",
+      "https://instagram.com/most_piter",
+      "https://prostranstvo-masterov-most.clients.site"
+    ],
+    "channels": {
+      "telegram": null,
+      "email": null,
+      "instagram": "https://instagram.com/most_piter",
+      "vk": "https://vk.com/most_piter",
+      "whatsapp": null
+    },
+    "hours": "ежедневно с 13:00 до 21:00",
+    "services": [
+      {
+        "name": "Индивидуальная лазерная гравировка (инициалы, даты, рисунки)",
+        "price": null,
+        "source_url": "https://vk.com/most_piter"
+      }
+    ],
+    "products": [
+      {
+        "name": "Брелоки и карабины из натуральной кожи",
+        "price": "от 900 ₽",
+        "source_url": "https://2gis.ru/"
+      },
+      {
+        "name": "Кожаные браслеты ручной работы",
+        "price": "от 1 500 ₽",
+        "source_url": "https://2gis.ru/"
+      },
+      {
+        "name": "Картхолдеры, визитницы и обложки на документы",
+        "price": "от 2 500 – 3 300 ₽",
+        "source_url": "https://2gis.ru/"
+      },
+      {
+        "name": "Броши и украшения из кожи ручной работы",
+        "price": "~3 500 ₽",
+        "source_url": "https://yandex.ru/maps/"
+      },
+      {
+        "name": "Блокноты в кожаной обложке",
+        "price": "~3 800 ₽",
+        "source_url": "https://2gis.ru/"
+      },
+      {
+        "name": "Портмоне, кошельки и клатчи",
+        "price": "от 6 000 ₽",
+        "source_url": "https://2gis.ru/"
+      },
+      {
+        "name": "Сумки и рюкзаки из натуральной кожи",
+        "price": "от 10 800 – 15 900 ₽",
+        "source_url": "https://2gis.ru/"
+      }
+    ],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Пространство мастеров-кожевников и шоурум изделий из натуральной итальянской кожи ручной работы в центре Санкт-Петербурга (Лофт Проект «ЭТАЖИ» на Лиговском проспекте). В ассортименте картхолдеры, обложки, кошельки, ремни, сумки (шоперы, рюкзаки, кросс-боди, бананки), браслеты и украшения напрямую от мастеров без лишних наценок, а также лазерная гравировка.",
+    "hooks": [
+      "8 500+ подписчиков в VK-сообществе (vk.com/most_piter) + Instagram (@most_piter)",
+      "Рейтинг 5.0 на Яндекс.Картах на основе более 300 отзывов + высокий подтверждённый рейтинг в 2ГИС",
+      "Нет собственного сайта — используется только авто-визитка Яндекс.Бизнеса (prostranstvo-masterov-most.clients.site)",
+      "Понятная товарная линейка с ценами от 900 ₽ (брелоки) до 15 900 ₽ (сумки и рюкзаки) и услуга лазерной гравировки",
+      "Локация в культовом пространстве «ЭТАЖИ» на Лиговском пр., 74 — удобный сайт позволит собирать заявки онлайн с доставкой по РФ и из поиска Google/Яндекс"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "vk",
+    "source_urls": [
+      "https://vk.com/most_piter",
+      "https://prostranstvo-masterov-most.clients.site",
+      "https://yandex.ru/maps/",
+      "https://2gis.ru/"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.97,
+      "phone": 0.95,
+      "email": 0.0,
+      "website": 0.95,
+      "socials": 0.92,
+      "channels": 0.85,
+      "hours": 0.96,
+      "services": 0.9,
+      "products": 0.9,
+      "description": 0.95,
+      "hooks": 0.95,
+      "has_site": 0.95,
+      "preferred_channel": 0.9
+    },
+    "needs_review": true,
+    "icp_score": 95,
+    "icp_reason": "Приоритет №1 (ICP 95/100): мощное сообщество VK (8 500+ подписчиков) в культовом петербургском пространстве «ЭТАЖИ», исключительный оффлайн-рейтинг 5.0 на Яндекс.Картах (300+ отзывов), прозрачные категории товаров и цены от 900 ₽ до 15 900 ₽, услуга лазерной гравировки, но полностью отсутствует собственный сайт (только авто-страница prostranstvo-masterov-most.clients.site). needs_review=true: прямые ссылки на Telegram, WhatsApp, email, юрлицо, цена гравировки, фото и логотип требуют ручной проверки.",
+    "captured_at": "2026-12-29T13:54:00Z"
+  }
+]

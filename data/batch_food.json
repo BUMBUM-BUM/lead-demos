@@ -1,0 +1,234 @@
+[
+  {
+    "lead_id": "desserts-kazan",
+    "business_name": "Студия десертов Desserts",
+    "legal_name": null,
+    "niche": "food",
+    "city": "Казань",
+    "address": "ул. Братьев Батталовых, 20 к1 (ЖК «Палитра», Приволжский район, ориентир — м. Дубравная)",
+    "phone": "+7 (960) 067-97-69",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://vk.com/desserts_kazan",
+      "https://vk.me/desserts_kazan",
+      "https://www.instagram.com/desserts_kazan",
+      "https://wa.me/79600679769",
+      "https://flowwow.com"
+    ],
+    "channels": {
+      "telegram": null,
+      "email": null,
+      "instagram": "https://www.instagram.com/desserts_kazan",
+      "vk": "https://vk.com/desserts_kazan",
+      "whatsapp": "https://wa.me/79600679769"
+    },
+    "hours": "Пн–Сб с 10:00 до 17:00 (вс — выходной / по предварительному согласованию)",
+    "services": [
+      {
+        "name": "Торты на заказ день-в-день (без доплаты за срочность)",
+        "price": "от 2 000 ₽",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Свадебные и праздничные торты с доставкой силами студии",
+        "price": "от 2 000 ₽",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Доставка через Яндекс.Доставку и самовывоз из студии",
+        "price": null,
+        "source_url": "https://vk.ru/desserts_kazan"
+      }
+    ],
+    "products": [
+      {
+        "name": "Моти",
+        "price": "от 200 ₽ / шт.",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Капкейки",
+        "price": "300 ₽ / шт.",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Трайфлы (торт в стаканчике)",
+        "price": "350 ₽ / шт.",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Бенто-торт S",
+        "price": "от 1 500 ₽",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Бенто L (на 1 кг)",
+        "price": "от 2 100 ₽",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Торты на заказ / детские / свадебные",
+        "price": "от 2 000 ₽",
+        "source_url": "https://vk.ru/desserts_kazan"
+      },
+      {
+        "name": "Корпусные десерты из бельгийского шоколада, меренговые рулеты, фототорты, ПП-десерты",
+        "price": null,
+        "source_url": "https://yandex.ru/maps"
+      }
+    ],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Студия десертов и тортов на заказ в Казани (ЖК «Палитра», Приволжский район). Изготавливают бенто-торты, моти, капкейки, трайфлы, меренговые рулеты, корпусные десерты из бельгийского шоколада, фототорты, ПП-десерты, детские и свадебные торты. Принимают срочные заказы день-в-день без доплаты за срочность. Доставка через Яндекс.Доставку, крупные и свадебные заказы доставляются силами студии.",
+    "hooks": [
+      "Высочайший оффлайн-рейтинг: 5.0 на Яндекс.Картах (>160 оценок, ~110 отзывов) + награда «Хорошее место», 5.0 в 2ГИС",
+      "Активное сообщество во ВКонтакте (~1 400 подписчиков) и Instagram (@desserts_kazan), но собственного сайта нет",
+      "Заказы принимаются вручную через WhatsApp, директ ВК и Flowwow (где маркетплейс забирает комиссию) — сайт снизит нагрузку от однотипных вопросов о ценах, начинках и срочности",
+      "УТП: срочные заказы день-в-день без доплаты за срочность — идеально выносить на главный экран демо-сайта",
+      "Чёткие базовые цены в открытом доступе (от 200 ₽ за моти до 2 100 ₽ за Бенто L)"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "whatsapp",
+    "source_urls": [
+      "https://vk.com/desserts_kazan",
+      "https://vk.ru/desserts_kazan",
+      "https://www.instagram.com/desserts_kazan",
+      "https://wa.me/79600679769",
+      "https://yandex.ru/maps",
+      "https://2gis.ru"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.97,
+      "phone": 0.98,
+      "email": 0.0,
+      "website": 0.95,
+      "socials": 0.95,
+      "channels": 0.95,
+      "hours": 0.95,
+      "services": 0.9,
+      "products": 0.92,
+      "description": 0.94,
+      "hooks": 0.92,
+      "has_site": 0.95,
+      "preferred_channel": 0.95
+    },
+    "needs_review": true,
+    "icp_score": 94,
+    "icp_reason": "Приоритет №1 (A): живая аудитория в VK (~1 400 подписчиков) и Instagram, исключительный рейтинг 5.0 на Яндекс.Картах (>160 оценок, «Хорошее место») и 5.0 в 2ГИС, понятный прайс и сильное УТП (заказы день-в-день без доплаты), но полностью отсутствует собственный сайт (используются соцсети, WhatsApp и Flowwow). needs_review=true, так как email, Telegram, юрлицо, цены на часть ассортимента (меренговые рулеты, ПП-десерты) и прямые URL фото/логотипа не подтверждены.",
+    "captured_at": "2026-12-29T13:54:00Z"
+  },
+  {
+    "lead_id": "kukis-ekb",
+    "business_name": "Сладкая студия «КУКИС»",
+    "legal_name": "ИП Талалаева Елена Сергеевна (ИНН 667350894778 / ОГРНИП 323665800170592)",
+    "niche": "food",
+    "city": "Екатеринбург",
+    "address": "ул. Черкасская, 9",
+    "phone": "+7 (963) 049-89-18",
+    "email": "kabaeva.elena@mail.ru",
+    "website": null,
+    "socials": [
+      "https://vk.com/kukis_ekb",
+      "https://taplink.cc/kukisekb"
+    ],
+    "channels": {
+      "telegram": "https://t.me/+79630498918",
+      "email": "kabaeva.elena@mail.ru",
+      "instagram": null,
+      "vk": "https://vk.com/kukis_ekb",
+      "whatsapp": "https://wa.me/79630498918"
+    },
+    "hours": null,
+    "services": [
+      {
+        "name": "Разработка макета для брендированных пряников (при тираже от 100 шт.)",
+        "price": "0 ₽ (бесплатно)",
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Корпоративные заказы и оптовые поставки (магазины, кафе, пекарни, школы, садики), оплата по безналу",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Сладкий кейтеринг и кенди-бары для мероприятий",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      }
+    ],
+    "products": [
+      {
+        "name": "Имбирные пряники (в том числе брендированные с логотипом)",
+        "price": "от 250 ₽ / шт.",
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Бенто-торты",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Макаронс (макарон)",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Капкейки",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      },
+      {
+        "name": "Подарочные наборы конфет и боксы",
+        "price": null,
+        "source_url": "https://taplink.cc/kukisekb"
+      }
+    ],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Сладкая студия и мастерская пряников и десертов в Екатеринбурге. Работают как с частными заказами (бенто-торты, макаронс, капкейки, наборы конфет), так и с B2B/корпоративными клиентами (брендированные имбирные пряники с логотипом и прямой печатью, кенди-бары, опт для кафе и магазинов, безналичный расчёт для юрлиц).",
+    "hooks": [
+      "Крупное живое сообщество во ВКонтакте — 2 122 подписчика (@kukis_ekb)",
+      "Вместо собственного сайта используется только Taplink (taplink.cc/kukisekb) — потеря SEO-трафика по B2B-запросам («корпоративные пряники с логотипом Екатеринбург», «бенто-торты Екатеринбург»)",
+      "Есть публичный Email (kabaeva.elena@mail.ru) и ИП с безналом — удобно продавать как полноценный B2B/B2C-сайт с формой расчёта тиража",
+      "Рейтинг 4.4 на Яндекс.Картах, есть действующий производственный адрес (ул. Черкасская, 9)",
+      "Сильное B2B-предложение: бесплатная разработка макета при тираже от 100 шт."
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "email",
+    "source_urls": [
+      "https://vk.com/kukis_ekb",
+      "https://taplink.cc/kukisekb",
+      "https://yandex.ru/maps"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.96,
+      "city": 0.99,
+      "address": 0.96,
+      "phone": 0.96,
+      "email": 0.96,
+      "website": 0.94,
+      "socials": 0.96,
+      "channels": 0.85,
+      "hours": 0.0,
+      "services": 0.9,
+      "products": 0.85,
+      "description": 0.94,
+      "hooks": 0.9,
+      "has_site": 0.94,
+      "preferred_channel": 0.9
+    },
+    "needs_review": true,
+    "icp_score": 89,
+    "icp_reason": "Приоритет №1 (A): 2 122 подписчика во ВКонтакте, сильная B2B+B2C модель (брендированные пряники с логотипом + бенто-торты/макаронс/капкейки), опубликован Email и данные ИП, но нет собственного сайта (только Taplink и VK). needs_review=true, так как график работы, точные цены на макаронс/бенто/капкейки, наличие Instagram, а также доступность Telegram/WhatsApp напрямую по номеру +79630498918 требуют проверки перед рассылкой.",
+    "captured_at": "2026-12-29T13:54:00Z"
+  }
+]

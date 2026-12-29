@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сладкая студия «КУКИС» — Пряники и десерты в Екатеринбурге (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E2D24;
+      --secondary: #C87D32;
+      --accent: #E9B06B;
+      --accent-dark: #A5611E;
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --text: #1E2D24;
+      --muted: #526158;
+      --border: #E2DBD0;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--surface); color: var(--text);
+      line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Topbar */
+    .topbar {
+      background: #141E18; color: #E4ECE6; font-size: 12px;
+      border-bottom: 1px solid rgba(233, 176, 107, 0.16);
+    }
+    .topbar-inner {
+      min-height: 36px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 6px 0;
+    }
+    .topbar-left { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.24); flex-shrink: 0;
+    }
+    .topbar-right { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--primary);
+    }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--primary); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+    .nav a:hover { color: var(--secondary); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-phone { font-size: 14.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .header-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 10px;
+      background: var(--secondary); color: #FFFFFF; font-size: 14px; font-weight: 700; white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--accent-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      cursor: pointer; border: 0; transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-bright { background: var(--secondary); color: #FFFFFF; box-shadow: 0 10px 26px rgba(200, 125, 50, 0.34); }
+    .btn-bright:hover { background: var(--accent-dark); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.10); color: #FFFFFF;
+      border: 1px solid rgba(233, 176, 107, 0.42); backdrop-filter: blur(8px);
+    }
+    .btn-dark { background: var(--primary); color: #FFFFFF; }
+    .btn-dark:hover { background: #2B3F33; }
+    .btn-outline { background: transparent; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(880px 460px at 84% 24%, rgba(200, 125, 50, 0.30), transparent 62%),
+        radial-gradient(640px 420px at 14% 84%, rgba(233, 176, 107, 0.15), transparent 60%),
+        linear-gradient(135deg, #16211A 0%, #1E2D24 52%, #2B3E31 100%);
+      color: #FFFFFF; overflow: hidden;
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px; align-items: center; padding: 58px 0 92px;
+    }
+    .rating-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(200, 125, 50, 0.20);
+      border: 1px solid rgba(233, 176, 107, 0.44);
+      font-size: 13.5px; font-weight: 600; color: #F9E7D2; margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 18px; font-size: 46px; line-height: 1.09; letter-spacing: -0.03em; font-weight: 800; }
+    .hero h1 span { color: var(--accent); }
+    .hero-lead { margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #DCE4DE; max-width: 580px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .fact-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(233, 176, 107, 0.24);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .fact-card strong { display: block; font-size: 15.5px; color: #FFFFFF; margin-bottom: 2px; }
+    .fact-card span { font-size: 12.5px; color: #CBD6CE; }
+
+    /* Hero craft card (SVG artwork) */
+    .hero-art {
+      border-radius: 26px; padding: 28px;
+      background: linear-gradient(155deg, #FAF7F2 0%, #EFE6D8 100%);
+      color: var(--primary); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .art-badge {
+      padding: 5px 12px; border-radius: 999px;
+      background: #E8DEC9; color: var(--accent-dark);
+      font-size: 12px; font-weight: 800; margin-bottom: 14px;
+    }
+    .art-caption { margin-top: 12px; font-size: 20px; font-weight: 800; color: var(--primary); }
+    .art-sub { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+    .art-note { margin-top: 10px; font-size: 11.5px; color: #758279; }
+
+    /* Highlights */
+    .highlights-wrap { position: relative; z-index: 5; margin-top: -48px; padding-bottom: 24px; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .hl-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; box-shadow: 0 14px 34px rgba(30, 45, 36, 0.08);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .hl-card:hover { transform: translateY(-3px); border-color: var(--secondary); }
+    .hl-tag {
+      align-self: flex-start; padding: 3px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .hl-tag.amber { background: #F8E8D3; color: #8A4D12; }
+    .hl-tag.forest { background: #E0ECE4; color: #1E2D24; }
+    .hl-tag.sand { background: #EFE9DF; color: #5C4E3C; }
+    .hl-tag.green { background: #DCFCE7; color: #166534; }
+    .hl-card h3 { margin: 0; font-size: 16px; color: var(--primary); }
+    .hl-bottom {
+      margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+      font-size: 15px; font-weight: 800; color: var(--accent-dark);
+    }
+
+    /* Section Head */
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 30px;
+    }
+    .section-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary); margin-bottom: 6px;
+    }
+    .section-head h2 { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: var(--primary); }
+    .section-head p { margin: 0; max-width: 470px; font-size: 15px; color: var(--muted); }
+
+    /* Catalog */
+    .services-section { background: var(--bg); padding: 58px 0 68px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .service-card:hover { transform: translateY(-2px); border-color: var(--secondary); box-shadow: 0 12px 28px rgba(30, 45, 36, 0.07); }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .service-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #F6ECDF; border: 1px solid #E9D2B3;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .service-tag { padding: 4px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 700; }
+    .service-card h3 { margin: 0; font-size: 17.5px; color: var(--primary); line-height: 1.3; }
+    .service-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .service-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .service-price { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+    .service-price.is-muted { color: var(--muted); font-weight: 600; font-size: 14px; }
+    .btn-add {
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--secondary); background: #FFFFFF; color: var(--accent-dark);
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-add:hover { background: #FAF0E4; }
+    .btn-add.is-added { background: var(--secondary); color: #FFFFFF; }
+
+    /* B2B Strip */
+    .b2b-section { padding: 56px 0; background: var(--surface); }
+    .b2b-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .b2b-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .b2b-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 12px; border-radius: 10px;
+      background: var(--primary); color: var(--accent);
+      font-weight: 800; font-size: 13px; margin-bottom: 14px;
+    }
+    .b2b-card h3 { margin: 0 0 8px; font-size: 18px; color: var(--primary); }
+    .b2b-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Request Builder */
+    .request-section { background: var(--bg); padding: 20px 0 72px; }
+    .request-shell {
+      background: linear-gradient(145deg, #1E2D24 0%, #2B3E32 100%);
+      color: #FFFFFF; border-radius: 26px; padding: 40px;
+      border: 1px solid rgba(233, 176, 107, 0.25);
+      box-shadow: 0 24px 60px rgba(30, 45, 36, 0.22);
+    }
+    .request-head { margin-bottom: 24px; }
+    .request-head .section-eyebrow { color: var(--accent); }
+    .request-head h2 { margin: 0 0 8px; font-size: 30px; color: #FFFFFF; }
+    .request-head p { margin: 0; font-size: 15px; color: #DCE4DE; max-width: 660px; }
+    .builder-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px; align-items: start; }
+    .client-tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); gap: 4px; margin-bottom: 16px; }
+    .client-tab {
+      padding: 9px 16px; border-radius: 9px; border: 0; background: transparent;
+      color: #DCE4DE; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .client-tab.is-active { background: var(--secondary); color: #FFFFFF; }
+    .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 13.5px; cursor: pointer;
+    }
+    .check-left { display: inline-flex; align-items: center; gap: 10px; }
+    .check-left input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .check-price { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 12.5px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #DCE4DE; margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%; padding: 11px 14px; border-radius: 11px;
+      border: 1px solid rgba(233, 176, 107, 0.28);
+      background: rgba(16, 24, 19, 0.55); color: #FFFFFF; font-family: inherit; font-size: 14px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #8A9A90; }
+    .preview-card {
+      background: rgba(16, 24, 19, 0.65); border: 1px solid rgba(233, 176, 107, 0.30);
+      border-radius: 18px; padding: 22px;
+    }
+    .preview-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+    .preview-text {
+      margin: 0 0 18px; white-space: pre-wrap; font-family: "Inter", ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px; line-height: 1.55; color: #EFF4F0;
+      background: rgba(255, 255, 255, 0.04); padding: 14px; border-radius: 12px; min-height: 160px;
+    }
+    .preview-actions { display: flex; flex-direction: column; gap: 10px; }
+    .preview-actions .btn { width: 100%; }
+    .copy-msg { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: #86EFAC; text-align: center; }
+
+    /* FAQ */
+    .faq-section { padding: 64px 0; background: var(--surface); }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    details.faq-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; }
+    details.faq-card summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; font-weight: 700; color: var(--primary); font-size: 15.5px;
+    }
+    details.faq-card summary::-webkit-details-marker { display: none; }
+    details.faq-card summary::after { content: "+"; color: var(--secondary); font-size: 20px; font-weight: 700; }
+    details.faq-card[open] summary::after { content: "−"; }
+    details.faq-card p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* Contacts */
+    .contacts-section { background: var(--bg); padding: 64px 0; }
+    .contacts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+    .contact-card h3 { margin: 0 0 12px; font-size: 20px; color: var(--primary); }
+    .contact-card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+    .contact-card strong { color: var(--primary); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .chip-link {
+      display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 10px;
+      background: #F4EAE0; color: var(--accent-dark); font-size: 13.5px; font-weight: 700;
+    }
+
+    /* Footer */
+    .footer { background: #141E18; color: #E4ECE6; padding: 40px 0 92px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-disclaimer {
+      margin-top: 20px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07); border-left: 4px solid var(--accent);
+      font-size: 13px; color: #F2F6F3; line-height: 1.5;
+    }
+
+    .mobile-cta-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.98); border-top: 1px solid var(--border);
+      padding: 10px 14px; gap: 10px; box-shadow: 0 -6px 20px rgba(30, 45, 36, 0.12);
+    }
+    .mobile-cta-bar .btn { flex: 1; padding: 11px 10px; font-size: 14px; }
+
+    @media (min-width: 1025px) { .footer { padding-bottom: 36px; } }
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 44px 0 78px; }
+      .highlights-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .b2b-grid, .builder-grid, .faq-grid, .contacts-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-right, .header-phone { display: none; }
+      .hero h1 { font-size: 32px; }
+      .hero-facts, .highlights-grid, .services-grid, .form-row { grid-template-columns: minmax(0, 1fr); }
+      .hero-buttons .btn { width: 100%; }
+      .request-shell { padding: 24px 16px; border-radius: 18px; }
+      .mobile-cta-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Екатеринбург, ул. Черкасская, 9 · B2C и B2B (безнал для юрлиц)</span>
+      </div>
+      <div class="topbar-right">Демо-версия • Не официальный сайт</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">К</span>
+        <span>КУКИС</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#catalog">Ассортимент</a>
+        <a href="#b2b">Для компаний</a>
+        <a href="#request">Заявка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79630498918">+7 (963) 049-89-18</a>
+        <a class="header-cta" href="#request">Заявка (<span id="headerCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="rating-badge">
+              <span>2 122 подписчика в VK · Работа с юрлицами (безнал)</span>
+            </div>
+            <h1>Имбирные пряники и десерты <span>в Екатеринбурге</span></h1>
+            <p class="hero-lead">Сладкая студия «КУКИС»: частные заказы (бенто-торты, макаронс, капкейки, наборы конфет) и корпоративные поставки — брендированные пряники с логотипом, сладкий кейтеринг и безналичный расчёт.</p>
+            <div class="hero-buttons">
+              <a href="#catalog" class="btn btn-bright">Смотреть каталог</a>
+              <a href="#request" class="btn btn-glass">Рассчитать заявку в TG</a>
+            </div>
+            <div class="hero-facts">
+              <div class="fact-card">
+                <strong>от 250 ₽ / шт.</strong>
+                <span>Имбирные пряники</span>
+              </div>
+              <div class="fact-card">
+                <strong>Макет — 0 ₽</strong>
+                <span>При тираже от 100 шт.</span>
+              </div>
+              <div class="fact-card">
+                <strong>B2B / Безнал</strong>
+                <span>ИП Талалаева Е. С.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <span class="art-badge">Иллюстративный арт • Без стоков</span>
+            <svg width="240" height="186" viewBox="0 0 240 186" fill="none" aria-hidden="true">
+              <ellipse cx="120" cy="162" rx="84" ry="11" fill="#DED3C2"/>
+              <path d="M120 26L142 74L194 80L154 114L165 162L120 136L75 162L86 114L46 80L98 74L120 26Z" fill="#C87D32" stroke="#9B5B1E" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M120 42L136 78L174 82L146 106L154 142L120 123L86 142L94 106L66 82L104 78L120 42Z" stroke="#FAF7F2" stroke-width="3.5" stroke-dasharray="6 6" stroke-linejoin="round" fill="none"/>
+              <circle cx="120" cy="96" r="14" fill="#FAF7F2"/>
+              <circle cx="120" cy="96" r="7" fill="#1E2D24"/>
+            </svg>
+            <div class="art-caption">Сладкая студия «КУКИС»</div>
+            <div class="art-sub">Пряники с логотипом · Десерты · Кенди-бары</div>
+            <div class="art-note">Реальные фото студии будут добавлены после согласования</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights-wrap" aria-label="Ключевые направления">
+      <div class="container">
+        <div class="highlights-grid">
+          <a href="#catalog" class="hl-card">
+            <span class="hl-tag amber">B2B / B2C</span>
+            <h3>Имбирные пряники</h3>
+            <div class="hl-bottom"><span>от 250 ₽ / шт.</span><span>→</span></div>
+          </a>
+          <a href="#catalog" class="hl-card">
+            <span class="hl-tag green">Бонус B2B</span>
+            <h3>Макет от 100 шт.</h3>
+            <div class="hl-bottom"><span>0 ₽ (бесплатно)</span><span>→</span></div>
+          </a>
+          <a href="#catalog" class="hl-card">
+            <span class="hl-tag forest">Десерты</span>
+            <h3>Бенто, макаронс, капкейки</h3>
+            <div class="hl-bottom"><span>уточняется</span><span>→</span></div>
+          </a>
+          <a href="#catalog" class="hl-card">
+            <span class="hl-tag sand">События</span>
+            <h3>Сладкий кейтеринг</h3>
+            <div class="hl-bottom"><span>уточняется</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Каталог и услуги</span>
+            <h2>Ассортимент студии</h2>
+          </div>
+          <p>Отметьте нужные позиции кнопкой «+ В заявку». Цены, не опубликованные в открытом Taplink, честно отмечены как «уточняется».</p>
+        </div>
+        <div class="services-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="b2b">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Для компаний и опта</span>
+            <h2>Корпоративные заказы</h2>
+          </div>
+          <p>Сотрудничество с магазинами, кафе, пекарнями, школами, детскими садами и компаниями.</p>
+        </div>
+        <div class="b2b-grid">
+          <article class="b2b-card">
+            <div class="b2b-num">0 ₽ макет</div>
+            <h3>Бесплатная разработка макета</h3>
+            <p>При тираже брендированных пряников от 100 штук макет разрабатывается бесплатно.</p>
+          </article>
+          <article class="b2b-card">
+            <div class="b2b-num">Безнал</div>
+            <h3>Оплата по счёту для юрлиц</h3>
+            <p>Официальное оформление через ИП Талалаева Елена Сергеевна (ИНН 667350894778).</p>
+          </article>
+          <article class="b2b-card">
+            <div class="b2b-num">Опт / Кейтеринг</div>
+            <h3>Поставки и кенди-бары</h3>
+            <p>Прямая печать логотипа, подарочные боксы и сладкий кейтеринг под мероприятия.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="container">
+        <div class="request-shell">
+          <div class="request-head">
+            <span class="section-eyebrow">Локальный конструктор</span>
+            <h2>Сформировать заявку</h2>
+            <p>Без онлайн-оплаты: выберите формат (частный или корпоративный заказ), позиции и отправьте текст заявки в Telegram.</p>
+          </div>
+
+          <div class="builder-grid">
+            <div>
+              <div class="client-tabs" role="group" aria-label="Тип клиента">
+                <button type="button" class="client-tab is-active" data-client="Частный заказ (B2C)">Частный заказ (B2C)</button>
+                <button type="button" class="client-tab" data-client="Корпоративный / опт (B2B, безнал)">Корпоративный (B2B)</button>
+              </div>
+
+              <div class="checklist" id="checklist"></div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fName">Ваше имя / компания</label>
+                  <input id="fName" type="text" placeholder="Например, Анна / ООО «Пример»" />
+                </div>
+                <div class="field">
+                  <label for="fContact">Телефон, Email или @telegram</label>
+                  <input id="fContact" type="text" placeholder="+7 (900) 000-00-00" />
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="fQty">Тираж / дата готовности</label>
+                <input id="fQty" type="text" placeholder="Например, 120 пряников к 15 марта" />
+              </div>
+              <div class="field">
+                <label for="fComment">Комментарий</label>
+                <textarea id="fComment" rows="2" placeholder="Логотип, упаковка, начинка или пожелания"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <div class="preview-title">Предпросмотр заявки</div>
+              <pre class="preview-text" id="previewText"></pre>
+              <div class="preview-actions">
+                <button type="button" class="btn btn-bright" id="copyBtn">Скопировать заявку</button>
+                <a id="botLink" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Открыть Telegram-бот (@gem315432g_bot)</a>
+                <a id="shareLink" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Поделиться текстом в Telegram</a>
+              </div>
+              <div class="copy-msg" id="copyMsg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Частые вопросы</span>
+            <h2>Условия работы</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-card" open>
+            <summary>Работаете ли вы с юридическими лицами?</summary>
+            <p>Да, доступен безналичный расчёт (ИП Талалаева Елена Сергеевна, ИНН 667350894778 / ОГРНИП 323665800170592).</p>
+          </details>
+          <details class="faq-card">
+            <summary>Сколько стоит макет для брендированных пряников?</summary>
+            <p>При тираже от 100 шт. разработка макета бесплатна (0 ₽). Для меньших тиражей условия уточняются.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Какой график работы студии?</summary>
+            <p>Точный график работы в открытых источниках не указан — уточняется при подтверждении заявки.</p>
+          </details>
+          <details class="faq-card">
+            <summary>Почему на часть десертов цена «уточняется»?</summary>
+            <p>Мы не выдумываем данные: в открытом Taplink опубликована цена на имбирные пряники (от 250 ₽/шт.) и бесплатный макет от 100 шт. Остальные позиции рассчитываются индивидуально.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Контакты</span>
+            <h2>Связь и реквизиты</h2>
+          </div>
+        </div>
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <h3>Адрес и реквизиты</h3>
+            <p><strong>Адрес:</strong> г. Екатеринбург, ул. Черкасская, 9</p>
+            <p><strong>График работы:</strong> уточняется</p>
+            <p><strong>Юрлицо:</strong> ИП Талалаева Елена Сергеевна</p>
+            <p style="font-size:13.5px;">ИНН 667350894778 / ОГРНИП 323665800170592</p>
+          </article>
+          <article class="contact-card">
+            <h3>Каналы связи</h3>
+            <p><strong>Телефон:</strong> <a href="tel:+79630498918">+7 (963) 049-89-18</a></p>
+            <p><strong>Email:</strong> <a href="mailto:kabaeva.elena@mail.ru">kabaeva.elena@mail.ru</a></p>
+            <div class="contact-links">
+              <a class="chip-link" href="https://vk.com/kukis_ekb" target="_blank" rel="noopener noreferrer">ВКонтакте (2 122)</a>
+              <a class="chip-link" href="https://taplink.cc/kukisekb" target="_blank" rel="noopener noreferrer">Taplink</a>
+              <a class="chip-link" href="https://wa.me/79630498918" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:17px;">Сладкая студия «КУКИС»</strong>
+          <div style="font-size:13px;color:#CBD6CE;">Екатеринбург, ул. Черкасская, 9 · kabaeva.elena@mail.ru</div>
+        </div>
+        <div style="font-size:13px;color:#CBD6CE;">+7 (963) 049-89-18 · B2C &amp; B2B</div>
+      </div>
+      <div class="footer-disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar">
+    <a class="btn btn-dark" href="tel:+79630498918">Позвонить</a>
+    <a class="btn btn-bright" href="#request">Заявка в TG</a>
+  </div>
+
+  <script>
+    (function () {
+      const LEAD_ID = "kukis-ekb";
+      const BUSINESS_NAME = "Сладкая студия «КУКИС»";
+      const BOT_USERNAME = "gem315432g_bot";
+
+      const items = [
+        { icon: "🍪", tag: "Хит", name: "Имбирные пряники (в т.ч. брендированные с логотипом)", desc: "Прямая печать логотипа, подарочные наборы и корпоративные тиражи.", price: "от 250 ₽ / шт.", confirmed: true },
+        { icon: "🎨", tag: "Бонус B2B", name: "Разработка макета для пряников (тираж от 100 шт.)", desc: "Подготовка индивидуального макета для корпоративного заказа.", price: "0 ₽ (бесплатно)", confirmed: true },
+        { icon: "🎂", tag: "На заказ", name: "Бенто-торты", desc: "Компактные торты для праздников и подарков.", price: "уточняется", confirmed: false },
+        { icon: "🍬", tag: "Десерты", name: "Макаронс (макарон)", desc: "Порционные французские десерты.", price: "уточняется", confirmed: false },
+        { icon: "🧁", tag: "Десерты", name: "Капкейки", desc: "Наборы капкейков под повод.", price: "уточняется", confirmed: false },
+        { icon: "🎁", tag: "Подарки", name: "Подарочные наборы конфет и боксы", desc: "Сборные сладкие подарки для частных и корпоративных клиентов.", price: "уточняется", confirmed: false },
+        { icon: "🎪", tag: "События", name: "Сладкий кейтеринг и кенди-бары", desc: "Оформление сладкого стола для мероприятий.", price: "уточняется", confirmed: false },
+        { icon: "🏢", tag: "B2B", name: "Корпоративные заказы и оптовые поставки", desc: "Для магазинов, кафе, пекарен, школ, садиков. Безнал.", price: "уточняется", confirmed: false }
+      ];
+
+      let clientType = "Частный заказ (B2C)";
+      const selected = new Set([0]);
+
+      const catalogGrid = document.getElementById("catalogGrid");
+      const checklist = document.getElementById("checklist");
+      const headerCount = document.getElementById("headerCount");
+      const clientTabs = document.querySelectorAll(".client-tab");
+      const fName = document.getElementById("fName");
+      const fContact = document.getElementById("fContact");
+      const fQty = document.getElementById("fQty");
+      const fComment = document.getElementById("fComment");
+      const previewText = document.getElementById("previewText");
+      const botLink = document.getElementById("botLink");
+      const shareLink = document.getElementById("shareLink");
+
+      function renderCatalog() {
+        catalogGrid.innerHTML = "";
+        items.forEach(function (it, idx) {
+          const isAdded = selected.has(idx);
+          const card = document.createElement("article");
+          card.className = "service-card";
+          const top = document.createElement("div");
+          top.className = "service-top";
+          const icon = document.createElement("span");
+          icon.className = "service-icon";
+          icon.textContent = it.icon;
+          const tag = document.createElement("span");
+          tag.className = "service-tag";
+          tag.textContent = it.tag;
+          top.appendChild(icon); top.appendChild(tag);
+
+          const h3 = document.createElement("h3");
+          h3.textContent = it.name;
+          const p = document.createElement("p");
+          p.textContent = it.desc;
+
+          const foot = document.createElement("div");
+          foot.className = "service-foot";
+          const price = document.createElement("span");
+          price.className = "service-price" + (it.confirmed ? "" : " is-muted");
+          price.textContent = it.price;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-add" + (isAdded ? " is-added" : "");
+          btn.textContent = isAdded ? "✓ В заявке" : "+ В заявку";
+          btn.addEventListener("click", function () {
+            if (selected.has(idx)) selected.delete(idx); else selected.add(idx);
+            syncUI();
+          });
+          foot.appendChild(price); foot.appendChild(btn);
+          card.appendChild(top); card.appendChild(h3); card.appendChild(p); card.appendChild(foot);
+          catalogGrid.appendChild(card);
+        });
+      }
+
+      function renderChecklist() {
+        checklist.innerHTML = "";
+        items.forEach(function (it, idx) {
+          const row = document.createElement("label");
+          row.className = "check-row";
+          const left = document.createElement("span");
+          left.className = "check-left";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = selected.has(idx);
+          cb.addEventListener("change", function () {
+            if (cb.checked) selected.add(idx); else selected.delete(idx);
+            syncUI();
+          });
+          const title = document.createElement("span");
+          title.textContent = it.name;
+          left.appendChild(cb); left.appendChild(title);
+          const pr = document.createElement("span");
+          pr.className = "check-price";
+          pr.textContent = it.price;
+          row.appendChild(left); row.appendChild(pr);
+          checklist.appendChild(row);
+        });
+      }
+
+      function buildText() {
+        const lines = ["Заявка (демо): " + BUSINESS_NAME + " (Екатеринбург)"];
+        lines.push("Тип заказа: " + clientType);
+        if (selected.size > 0) {
+          lines.push("");
+          lines.push("Выбранные позиции:");
+          selected.forEach(function (idx) {
+            lines.push("• " + items[idx].name + " (" + items[idx].price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя / компания: " + (fName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (fContact.value.trim() || "не указан"));
+        lines.push("Тираж / дата: " + (fQty.value.trim() || "уточняется"));
+        if (fComment.value.trim()) lines.push("Комментарий: " + fComment.value.trim());
+        lines.push("Код демо: " + LEAD_ID);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        previewText.textContent = t;
+        botLink.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + LEAD_ID;
+        shareLink.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      function syncUI() {
+        headerCount.textContent = String(selected.size);
+        renderCatalog();
+        renderChecklist();
+        updatePreview();
+      }
+
+      clientTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          clientTabs.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          clientType = btn.getAttribute("data-client");
+          updatePreview();
+        });
+      });
+
+      [fName, fContact, fQty, fComment].forEach(function (el) {
+        el.addEventListener("input", updatePreview);
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const t = buildText();
+        function done() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyMsg.textContent = "Текст заявки скопирован. Вставьте его в чат Telegram.";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyMsg.textContent = "Скопируйте текст вручную."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

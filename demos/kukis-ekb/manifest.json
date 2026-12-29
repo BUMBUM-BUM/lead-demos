@@ -1,0 +1,14 @@
+{
+  "lead_id": "kukis-ekb",
+  "template": "food",
+  "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/kukis-ekb/",
+  "repo_path": "demos/kukis-ekb/",
+  "mockup_desktop": "mockups/kukis-ekb/desktop.png",
+  "mockup_mobile": "mockups/kukis-ekb/mobile.png",
+  "qa_status": "passed",
+  "errors": [],
+  "warnings": [
+    "needs_review=true в LeadProfile (график работы и точные цены на макаронс/бенто/капкейки уточняются)"
+  ],
+  "built_at": "2026-12-29T13:57:00Z"
+}

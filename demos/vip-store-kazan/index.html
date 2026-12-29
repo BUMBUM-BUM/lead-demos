@@ -232,9 +232,9 @@
     .hero {
       position: relative;
       background:
-        radial-gradient(900px 520px at 82% 28%, rgba(127, 47, 43, 0.36), transparent 62%),
-        radial-gradient(680px 440px at 14% 78%, rgba(198, 173, 135, 0.16), transparent 65%),
-        linear-gradient(135deg, #131315 0%, #1F1D1B 52%, #141211 100%);
+        linear-gradient(96deg, rgba(16, 15, 16, 0.94) 0%, rgba(20, 18, 17, 0.80) 52%, rgba(24, 18, 16, 0.56) 100%),
+        linear-gradient(180deg, rgba(16, 15, 16, 0.35) 0%, rgba(16, 15, 16, 0.18) 52%, rgba(16, 15, 16, 0.88) 100%),
+        url("./assets/hero.jpg") center / cover no-repeat;
       color: #FAF7F2;
       padding: 76px 0 116px;
       overflow: hidden;
@@ -1318,7 +1318,12 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-monogram">VS</span>
+        <span class="brand-monogram" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="28" height="28" rx="3" stroke="#C6AD87" stroke-width="1.2" stroke-opacity="0.7"/>
+            <text x="16" y="20" text-anchor="middle" fill="#FAF7F2" font-family="Cormorant Garamond, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="0.8">VIP</text>
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-name">VIP Store</span>
           <span class="brand-sub">Showroom · Казань</span>
@@ -1728,7 +1733,7 @@
   <footer class="footer">
     <div class="container">
       <div class="disclaimer-box">
-        <strong>Дисклеймер:</strong> Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+        <strong>Дисклеймер:</strong> Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными. Изображения на странице носят иллюстративный характер и не являются фотографиями заведения/товаров.
       </div>
       <div class="footer-bottom">
         <span>VIP Store · Казань (демо-концепт сайта и конструктора заявки)</span>

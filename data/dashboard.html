@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблица лидов, статусов и статистики — ArchAgent</title>
+  <style>
+    :root { --bg:#08111f; --surface:#101b2e; --border:#253858; --text:#eef3fa; --muted:#9eb1cc; --accent:#3b82f6; --ok:#22c55e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 60px; }
+    .wrap { max-width: 1400px; margin: 0 auto; }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { padding: 9px 13px; border-radius: 9px; border: 1px solid var(--border); background: #16253e; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: #1d4ed8; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .stat .l { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat .v { font-size: 22px; font-weight: 800; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 1280px; font-size: 12.5px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(37,56,88,.65); text-align: left; vertical-align: top; }
+    th { background: #0c1729; color: #bfdbfe; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; position: sticky; top: 0; }
+    select, input[type="number"], textarea {
+      background: #08111f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    textarea { width: 250px; min-height: 76px; resize: vertical; }
+    a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .thumb { width: 92px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; margin-bottom: 4px; }
+    .small { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+    .copy-btn { margin-top: 6px; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border); background: #16253e; color: #dbeafe; font-size: 11px; cursor: pointer; font-weight: 600; }
+    .copy-btn:hover { border-color: var(--accent); }
+    .note { margin-top: 14px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Таблица лидов, статусов и статистики</h1>
+        <p class="sub">Ручное обновление статусов сохраняется в браузере (localStorage). Нажмите «Экспорт CSV», чтобы скачать актуальную таблицу для Excel.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="../">← На главную панель</a>
+        <a class="btn" href="./leads_table.csv" download>Скачать Excel CSV</a>
+        <button class="btn btn-primary" id="exportCsv">Экспорт обновлённого CSV</button>
+      </div>
+    </div>
+
+    <div class="stats" id="statsBar"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Лид</th>
+            <th>Статус (ручной)</th>
+            <th>ICP</th>
+            <th>Контакты</th>
+            <th>Демо / Email HTML</th>
+            <th>Мокапы</th>
+            <th>Текст для отправки (TG / WA)</th>
+            <th>Заметки</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note">Демо-версия. Не является официальным сайтом ни одной из компаний. Данные собраны из открытых источников. Автоотправка отключена.</p>
+  </div>
+
+  <script>
+    const KEY = "archagent_leads_table_v1";
+    const STATUSES = ["discovered","enriched","qualified","demo_building","demo_ready","qa_passed","outreach_ready","sent_manually","replied","dialog","paid","rejected","failed"];
+    const DEFAULT_ROWS = [
+      {
+        lead_id: "tehno-lavka-kaliningrad",
+        business_name: "Техно-Лавка",
+        city: "Калининград",
+        niche: "services",
+        phone: "+7 (911) 481-90-35",
+        phone_extra: "+7 (963) 351-82-39",
+        email: "",
+        address: "ул. Киевская, 71В",
+        hours: "ежедневно 10:00–20:00",
+        icp_score: 92,
+        status: "outreach_ready",
+        demo_href: "../demos/tehno-lavka-kaliningrad/",
+        email_href: "../outreach/tehno-lavka-kaliningrad/email.html",
+        desktop_href: "../mockups/tehno-lavka-kaliningrad/desktop.png",
+        mobile_href: "../mockups/tehno-lavka-kaliningrad/mobile.png",
+        msg_tg: "Здравствуйте! Увидел «Техно-Лавка» на Яндекс.Картах (5.0, «Хорошее место», ул. Киевская, 71В). Собрал для вас бесплатный черновой концепт отдельного сайта с услугами и текстовой заявкой в Telegram (без оплаты и комиссий). Такой сайт можно подключить в поиск Google и Яндекс для привлечения клиентов рядом. Прикрепил 2 превью — если интересно, пришлю ссылку посмотреть вживую. Если не актуально — просто проигнорируйте.",
+        notes: "needs_review=true; email не найден, предпочтительный канал — телефон/мессенджеры"
+      }
+    ];
+
+    function loadRows() {
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (!saved) return DEFAULT_ROWS;
+        const map = JSON.parse(saved);
+        return DEFAULT_ROWS.map(r => ({ ...r, ...(map[r.lead_id] || {}) }));
+      } catch {
+        return DEFAULT_ROWS;
+      }
+    }
+
+    function saveState(rows) {
+      const map = {};
+      rows.forEach(r => { map[r.lead_id] = { status: r.status, notes: r.notes, msg_tg: r.msg_tg }; });
+      localStorage.setItem(KEY, JSON.stringify(map));
+    }
+
+    let rows = loadRows();
+
+    function renderStats() {
+      const count = s => rows.filter(r => r.status === s).length;
+      const items = [
+        ["Всего в таблице", rows.length],
+        ["Найдено (всего)", 3],
+        ["outreach_ready", count("outreach_ready")],
+        ["sent_manually", count("sent_manually")],
+        ["replied", count("replied")],
+        ["dialog", count("dialog")],
+        ["paid", count("paid")]
+      ];
+      document.getElementById("statsBar").innerHTML = items
+        .map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`)
+        .join("");
+    }
+
+    function render() {
+      renderStats();
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td><strong>${r.business_name}</strong><div class="small">${r.city} · ${r.niche}<br>${r.address}</div></td>
+          <td>
+            <select data-i="${i}" data-f="status">
+              ${STATUSES.map(s => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </td>
+          <td><strong>${r.icp_score}</strong>/100</td>
+          <td>${r.phone}<div class="small">${r.phone_extra || ""}<br>${r.email || "email не найден"}<br>${r.hours}</div></td>
+          <td>
+            <a href="${r.demo_href}" target="_blank" rel="noopener">Открыть демо-сайт →</a><br>
+            <a href="${r.email_href}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px">Письмо email.html</a>
+          </td>
+          <td>
+            <a href="${r.desktop_href}" target="_blank" rel="noopener"><img class="thumb" src="${r.desktop_href}" alt="Desktop"></a>
+            <a href="${r.mobile_href}" target="_blank" rel="noopener" class="small">Открыть Mobile →</a>
+          </td>
+          <td>
+            <textarea data-i="${i}" data-f="msg_tg">${r.msg_tg}</textarea><br>
+            <button class="copy-btn" data-copy="${i}">Скопировать текст</button>
+          </td>
+          <td><textarea data-i="${i}" data-f="notes">${r.notes}</textarea></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("select, textarea").forEach(el => {
+        el.onchange = () => {
+          rows[+el.dataset.i][el.dataset.f] = el.value;
+          saveState(rows);
+          renderStats();
+        };
+      });
+      tbody.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.onclick = () => {
+          navigator.clipboard?.writeText(rows[+btn.dataset.copy].msg_tg);
+          btn.textContent = "Скопировано ✓";
+          setTimeout(() => btn.textContent = "Скопировать текст", 1400);
+        };
+      });
+    }
+
+    document.getElementById("exportCsv").onclick = () => {
+      const headers = ["lead_id","business_name","city","niche","status","icp_score","phone","phone_extra","email","hours","address","msg_tg","notes"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + [headers.join(","), ...rows.map(r => headers.map(h => esc(r[h])).join(","))].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "leads_updated.csv";
+      a.click();
+    };
+
+    render();
+  </script>
+</body>
+</html>

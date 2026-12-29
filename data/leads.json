@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "lead_id": "tehno-lavka-kaliningrad",
+    "business_name": "Техно-Лавка",
+    "legal_name": null,
+    "niche": "services",
+    "city": "Калининград",
+    "address": "ул. Киевская, 71В (Московский район, ориентир — Киевский сквер / остановка «Культурно-досуговый центр»)",
+    "phone": "+7 (911) 481-90-35",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://technolavka.clients.site"
+    ],
+    "hours": "ежедневно с 10:00 до 20:00",
+    "services": [
+      { "name": "Замена дисплея (работа без учёта запчасти)", "price": "от 2 000 ₽", "source_url": "https://technolavka.clients.site" },
+      { "name": "Замена разъёма питания (работа без учёта запчасти)", "price": "от 2 000 ₽", "source_url": "https://technolavka.clients.site" },
+      { "name": "Наклейка гидрогелевой / полиуретановой / антишпионской плёнки", "price": "800 ₽", "source_url": "https://yandex.ru/maps/21/kaliningrad/" },
+      { "name": "Замена аккумулятора", "price": null, "source_url": "https://technolavka.clients.site" },
+      { "name": "Восстановление после попадания влаги", "price": null, "source_url": "https://technolavka.clients.site" },
+      { "name": "Ремонт ноутбуков и чистка от пыли с заменой термопасты", "price": null, "source_url": "https://technolavka.clients.site" }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": ["#0F2942", "#334E68", "#1D4ED8"],
+    "description": "Сервисный центр и мастерская по ремонту смартфонов, планшетов, ноутбуков, смарт-часов и наушников в Московском районе Калининграда. Также продают и устанавливают защитные плёнки и аксессуары. Есть возможность выездного обслуживания, оплата наличными и через СБП.",
+    "hooks": [
+      "Рейтинг 5.0 на Яндекс.Картах (~50–60 оценок) и знак «Хорошее место»",
+      "Нет собственного сайта — используется только авто-страница Яндекс.Бизнеса (technolavka.clients.site)",
+      "Удобный ежедневный график работы с 10:00 до 20:00 без выходных",
+      "Указан дополнительный номер +7 (963) 351-82-39, поддержка связи через Telegram и WhatsApp",
+      "Есть выездное обслуживание, оплата через СБП и pet-friendly формат"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "phone",
+    "source_urls": [
+      "https://technolavka.clients.site",
+      "https://yandex.ru/maps/21/kaliningrad/",
+      "https://2gis.ru/kaliningrad/"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.97,
+      "phone": 0.95,
+      "email": 0.0,
+      "website": 0.92,
+      "socials": 0.85,
+      "hours": 0.93,
+      "services": 0.88,
+      "description": 0.92,
+      "hooks": 0.9,
+      "has_site": 0.92,
+      "preferred_channel": 0.8
+    },
+    "needs_review": true,
+    "icp_score": 92,
+    "icp_reason": "Приоритет A: высокий рейтинг 5.0 (~50–60 оценок), знак «Хорошее место», ежедневный график, нет собственного сайта.",
+    "status": "demo_ready",
+    "template": "services",
+    "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/",
+    "mockup_desktop": "mockups/tehno-lavka-kaliningrad/desktop.png",
+    "mockup_mobile": "mockups/tehno-lavka-kaliningrad/mobile.png",
+    "email_html": "outreach/tehno-lavka-kaliningrad/email.html",
+    "social_text": "outreach/tehno-lavka-kaliningrad/social.txt",
+    "qa_status": "failed",
+    "qa_errors": [
+      "GitHub Pages build still in progress (404 at first check)",
+      "mobile.png cropped horizontally due to Windows headless Chrome ~500px min window width"
+    ],
+    "captured_at": "2026-12-29T13:10:40Z"
+  }
+]

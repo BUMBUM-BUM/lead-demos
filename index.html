@@ -46,7 +46,16 @@
     .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
     .filters input, .filters select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; outline: none; }
     .filters input { flex: 1 1 240px; }
-    .lead-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 20px; display: grid; grid-template-columns: 1.05fr 1.2fr 1.15fr; gap: 16px; }
+    .leads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    @media (max-width: 720px) { .leads-grid { grid-template-columns: 1fr; } }
+    .lead-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color .15s; }
+    .lead-item:hover { border-color: rgba(59,130,246,.55); }
+    .lead-item[open] { grid-column: 1 / -1; border-color: var(--accent); }
+    .lead-summary { list-style: none; padding: 15px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+    .lead-summary::-webkit-details-marker { display: none; }
+    .lead-summary-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .lead-summary-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .lead-card { padding: 0 16px 16px; display: grid; grid-template-columns: 1.05fr 1.2fr 1.15fr; gap: 14px; border-top: 1px solid rgba(37,56,88,.65); padding-top: 14px; }
     @media (max-width: 1100px) { .lead-card { grid-template-columns: 1fr; } }
     .col { background: rgba(8,17,31,.45); border: 1px solid rgba(37,56,88,.8); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 11px; }
     .lead-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px; }
@@ -117,11 +126,19 @@
         <option value="all">Все статусы</option>
         <option value="outreach_ready">outreach_ready</option>
         <option value="sent_manually">sent_manually</option>
+        <option value="dialog">dialog</option>
+        <option value="paid">paid</option>
+      </select>
+      <select id="sortBy">
+        <option value="status_icp">Сорт: статус → класс → ICP</option>
+        <option value="risk_icp">Сорт: класс/риск → ICP</option>
+        <option value="icp_desc">Сорт: по ICP (убывание)</option>
+        <option value="name_asc">Сорт: по названию (А–Я)</option>
       </select>
       <span style="color:var(--muted);font-size:12px" id="resultCount"></span>
     </div>
 
-    <div id="leadsContainer"></div>
+    <div id="leadsContainer" class="leads-grid"></div>
 
     <h2 style="font-size:16px;margin:28px 0 8px;color:#dbeafe">Компактная сводка воронки</h2>
     <div class="table-wrap">
@@ -217,9 +234,17 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const rf = document.getElementById("riskFilter").value;
       const sf = document.getElementById("statusFilter").value;
+      const sb = document.getElementById("sortBy").value;
+      const stRank = { outreach_ready: 0, dialog: 1, paid: 2, sent_manually: 3 };
+      const rRank = { low: 0, medium: 1, high: 2 };
       const filtered = (DATA.leads || []).filter(l => {
         const hay = `${l.business_name} ${l.city} ${l.niche} ${l.signal_verdict || ""} ${l.address || ""}`.toLowerCase();
         return (!q || hay.includes(q)) && (rf === "all" || l.interest_risk === rf) && (sf === "all" || l.status === sf);
+      }).sort((a, b) => {
+        if (sb === "risk_icp") return (rRank[a.interest_risk] ?? 9) - (rRank[b.interest_risk] ?? 9) || (b.icp_score - a.icp_score);
+        if (sb === "icp_desc") return b.icp_score - a.icp_score;
+        if (sb === "name_asc") return String(a.business_name).localeCompare(String(b.business_name), "ru");
+        return (stRank[a.status] ?? 9) - (stRank[b.status] ?? 9) || (rRank[a.interest_risk] ?? 9) - (rRank[b.interest_risk] ?? 9) || (b.icp_score - a.icp_score);
       });
       document.getElementById("resultCount").textContent = `Показано: ${filtered.length} из ${DATA.leads.length}`;
 
@@ -229,7 +254,27 @@
         const hasEmail = Boolean(c.email);
         const m = l.messages || {};
         return `
-        <article class="lead-card">
+        <details class="lead-item">
+          <summary class="lead-summary">
+            <div class="lead-summary-top">
+              <div>
+                <h2 class="lead-name" style="font-size:17px">${esc(l.business_name)}</h2>
+                <p class="lead-meta">${esc(l.city)} · ${esc(l.niche)}</p>
+              </div>
+              <span class="pill pill-blue">ICP ${esc(l.icp_score)}</span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <span class="pill ${l.status==="sent_manually"?"pill-blue":"pill-ok"}">${esc(l.status)}</span>
+              ${riskPill(l.interest_risk)}
+              ${c.telegram ? `<span class="pill pill-blue">TG</span>` : ""}
+              ${hasEmail ? `<span class="pill pill-ok">Email</span>` : ""}
+            </div>
+            <div class="lead-summary-foot">
+              <span>${esc((l.signal_verdict || "").slice(0, 72))}${(l.signal_verdict||"").length>72?"…":""}</span>
+              <span style="color:#93c5fd;font-weight:700">Открыть ▾</span>
+            </div>
+          </summary>
+          <article class="lead-card">
           <div class="col">
             <div class="lead-head">
               <div>
@@ -296,7 +341,8 @@
               <a class="btn btn-sm" href="${esc(l.social_txt)}" target="_blank" rel="noopener">Все варианты (.txt)</a>
             </div>
           </div>
-        </article>`;
+        </article>
+        </details>`;
       }).join("");
 
       document.getElementById("summaryTbody").innerHTML = filtered.map(l => {
@@ -353,6 +399,7 @@
     document.getElementById("searchInput").oninput = renderLeads;
     document.getElementById("riskFilter").onchange = renderLeads;
     document.getElementById("statusFilter").onchange = renderLeads;
+    document.getElementById("sortBy").onchange = renderLeads;
   </script>
 </body>
 </html>

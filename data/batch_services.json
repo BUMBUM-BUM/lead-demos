@@ -1,0 +1,201 @@
+[
+  {
+    "lead_id": "barberlab-kontur-kazan",
+    "business_name": "Барберлаб Контур",
+    "legal_name": null,
+    "niche": "services",
+    "city": "Казань",
+    "address": "ул. 2-я Юго-Западная, д. 7, 2 этаж, офис 22 (также филиал: ул. Восстания, д. 42)",
+    "phone": "+7 (905) 022-25-09",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://t.me/kontur_barberlab",
+      "https://www.instagram.com/barberlab_kontur",
+      "https://taplink.cc/barbershop_kontur",
+      "https://dikidi.net/739843",
+      "https://dikidi.net/2050100"
+    ],
+    "channels": {
+      "telegram": "https://t.me/kontur_barberlab",
+      "email": null,
+      "instagram": "https://www.instagram.com/barberlab_kontur",
+      "vk": null,
+      "whatsapp": null
+    },
+    "hours": "ежедневно с 10:00 до 21:00",
+    "services": [
+      {
+        "name": "Мужская стрижка",
+        "price": "от 1 200 – 1 500 ₽",
+        "source_url": "https://dikidi.net/739843"
+      },
+      {
+        "name": "Удлиненная стрижка ножницами",
+        "price": "от 1 800 ₽",
+        "source_url": "https://dikidi.net/739843"
+      },
+      {
+        "name": "Моделирование / стрижка бороды",
+        "price": "от 1 200 ₽",
+        "source_url": "https://dikidi.net/739843"
+      },
+      {
+        "name": "Мужская стрижка + моделирование бороды",
+        "price": "от 2 500 ₽",
+        "source_url": "https://dikidi.net/739843"
+      },
+      {
+        "name": "Детская стрижка",
+        "price": "от 1 300 ₽",
+        "source_url": "https://dikidi.net/739843"
+      }
+    ],
+    "products": [],
+    "images": [
+      "https://f2.dikidi.net/c26/v25855/7i0me480n4.jpg?size=q",
+      "https://f2.dikidi.net/c52/v51297/1hnbcbjffe.jpg"
+    ],
+    "logo_url": "https://f2.dikidi.net/c26/v25855/7i0me480n4.jpg?size=q",
+    "brand_colors": [
+      "#4d85d5",
+      "#85cdf5"
+    ],
+    "description": "Барбершоп в Казани (2 филиала: ул. 2-я Юго-Западная, 7 и ул. Восстания, 42). Мужские, детские и удлиненные стрижки, моделирование бороды, комплексы и уход. Онлайн-запись ведется через DIKIDI и Taplink, связь через Telegram и Instagram.",
+    "hooks": [
+      "Рейтинг 4.98 (5.0) на DIKIDI (сотни положительных оценок и отзывов)",
+      "Нет собственного сайта — используются только Taplink (taplink.cc/barbershop_kontur) и DIKIDI",
+      "2 действующих филиала в Казани (ул. 2-я Юго-Западная, 7 и ул. Восстания, 42)",
+      "Прямой Telegram (@kontur_barberlab) и активный Instagram (@barberlab_kontur)",
+      "Ежедневный график с 10:00 до 21:00 без выходных",
+      "Номинант и победитель локальных премий в сфере услуг (по данным 2ГИС)"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "telegram",
+    "source_urls": [
+      "https://dikidi.net/739843",
+      "https://dikidi.net/2050100",
+      "https://taplink.cc/barbershop_kontur",
+      "https://2gis.ru/kazan"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.98,
+      "phone": 0.98,
+      "email": 0.0,
+      "website": 0.95,
+      "socials": 0.97,
+      "channels": 0.96,
+      "hours": 0.99,
+      "services": 0.85,
+      "images": 0.98,
+      "logo_url": 0.95,
+      "brand_colors": 0.95,
+      "description": 0.95,
+      "hooks": 0.93,
+      "has_site": 0.95,
+      "preferred_channel": 0.98
+    },
+    "needs_review": true,
+    "icp_score": 94,
+    "icp_reason": "Приоритет №1: сильный живой барбершоп с 2 филиалами в Казани, рейтингом 4.98 (5.0) на DIKIDI, прямым Telegram (@kontur_barberlab) и Instagram (@barberlab_kontur), ежедневным графиком 10:00–21:00 и понятным прайсом. Собственный сайт отсутствует — вместо него только Taplink и DIKIDI, что даёт очевидную точку роста для привлечения трафика из поиска Google/Яндекс и единой посадочной страницы обоих филиалов. needs_review=true: юрлицо, email, VK, WhatsApp и точная разбивка цен по категориям мастеров не опубликованы в открытом HTML.",
+    "captured_at": "2026-12-29T13:55:00Z"
+  },
+  {
+    "lead_id": "enerdzhi-klining-krasnodar",
+    "business_name": "Энерджи Клининг",
+    "legal_name": null,
+    "niche": "services",
+    "city": "Краснодар",
+    "address": "ул. Западный Обход, 45, корп. 6 (также упоминается ул. Венецианская, 2 — район Немецкой деревни)",
+    "phone": "+7 (964) 897-73-33",
+    "email": null,
+    "website": null,
+    "socials": [
+      "https://vk.com/club229535787",
+      "https://wa.me/79648977333",
+      "https://enerdzhi-klining.clients.site"
+    ],
+    "channels": {
+      "telegram": null,
+      "email": null,
+      "instagram": null,
+      "vk": "https://vk.com/club229535787",
+      "whatsapp": "https://wa.me/79648977333"
+    },
+    "hours": "ежедневно с 09:00 до 22:00",
+    "services": [
+      {
+        "name": "Уборка после ремонта / строительства",
+        "price": "от 220 ₽ / м²",
+        "source_url": "https://enerdzhi-klining.clients.site"
+      },
+      {
+        "name": "Химчистка мягкой мебели (диваны, матрасы и др.)",
+        "price": "от 3 000 ₽",
+        "source_url": "https://enerdzhi-klining.clients.site"
+      },
+      {
+        "name": "Мойка окон (квартиры, дома, офисы, коммерческие помещения)",
+        "price": "от 500 ₽",
+        "source_url": "https://enerdzhi-klining.clients.site"
+      },
+      {
+        "name": "Глубокая роторная чистка твердых полов и межплиточных швов",
+        "price": null,
+        "source_url": "https://vk.com/club229535787"
+      },
+      {
+        "name": "Озонирование помещений и салонов авто",
+        "price": null,
+        "source_url": "https://vk.com/club229535787"
+      }
+    ],
+    "products": [],
+    "images": [],
+    "logo_url": null,
+    "brand_colors": [],
+    "description": "Выездная клининговая компания в Краснодаре: уборка после ремонта и строительства, химчистка мягкой мебели и матрасов, мойка окон и фасадов (включая технологию Water Fed Pole до 6 этажей), роторная чистка полов и озонирование. Оценка стоимости и приём заявок ведутся через мессенджеры и группу ВКонтакте.",
+    "hooks": [
+      "Нет собственного сайта — используется только авто-страница Яндекс.Бизнеса (enerdzhi-klining.clients.site)",
+      "Активное сообщество ВКонтакте (vk.com/club229535787) с примерами работ «до/после», акциями и приёмом заявок в ЛС",
+      "Рейтинг 4.5 на Яндекс.Картах, в отзывах отмечают выезд в день обращения и работу со сложными загрязнениями",
+      "Прямая ссылка на WhatsApp (wa.me/79648977333) для расчёта стоимости по фото",
+      "Ежедневный график работы с 09:00 до 22:00 без выходных",
+      "Понятные базовые расценки на главные услуги (уборка после ремонта, химчистка диванов, мойка окон)"
+    ],
+    "has_site": false,
+    "site_quality": "none",
+    "preferred_channel": "vk",
+    "source_urls": [
+      "https://enerdzhi-klining.clients.site",
+      "https://vk.com/club229535787",
+      "https://yandex.ru/maps",
+      "https://orgs.biz"
+    ],
+    "field_confidence": {
+      "business_name": 0.99,
+      "legal_name": 0.0,
+      "city": 0.99,
+      "address": 0.94,
+      "phone": 0.97,
+      "email": 0.0,
+      "website": 0.93,
+      "socials": 0.95,
+      "channels": 0.92,
+      "hours": 0.94,
+      "services": 0.88,
+      "description": 0.94,
+      "hooks": 0.91,
+      "has_site": 0.93,
+      "preferred_channel": 0.93
+    },
+    "needs_review": true,
+    "icp_score": 86,
+    "icp_reason": "Приоритет №1: живой локальный клининг в Краснодаре с активной группой VK (примеры «до/после», акции, заявки через ЛС/фото), WhatsApp, рейтингом 4.5 на Яндекс.Картах и ежедневным графиком 09:00–22:00, но без собственного сайта (только авто-страница clients.site). needs_review=true: юрлицо, email, Instagram, точная ссылка/username Telegram (клиент-сайт отдаёт 403 при прямом парсинге), точное число подписчиков VK, фото и цены на роторную чистку и озонирование требуют ручной проверки.",
+    "captured_at": "2026-12-29T13:55:00Z"
+  }
+]

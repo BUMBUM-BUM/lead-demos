@@ -3,57 +3,569 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lead-demos — Демо-сайты и шаблоны ArchAgent</title>
+  <title>Единая панель лидов и демо — ArchAgent</title>
   <style>
-    :root { --bg:#0b1220; --card:#111a2e; --border:#23314d; --text:#eef2f7; --muted:#9fb0c9; --accent:#3b82f6; }
+    :root {
+      --bg: #08111f;
+      --surface: #101b2e;
+      --surface-2: #16253e;
+      --border: #253858;
+      --text: #eef3fa;
+      --muted: #9eb1cc;
+      --accent: #3b82f6;
+      --accent-2: #1d4ed8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 80% 0%, #162a52 0%, var(--bg) 52%); color: var(--text); min-height: 100vh; padding: 48px 20px; }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(59,130,246,.16); color: #93c5fd; font-size: 13px; border: 1px solid rgba(59,130,246,.35); }
-    h1 { font-size: clamp(28px, 4vw, 44px); margin: 16px 0 8px; letter-spacing: -.02em; }
-    p.lead { color: var(--muted); max-width: 680px; line-height: 1.55; margin: 0 0 32px; }
-    h2 { font-size: 18px; margin: 32px 0 14px; color: #dbeafe; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: inherit; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card strong { display: block; font-size: 17px; margin-bottom: 6px; }
-    .card span { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .pill { font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #1a2844; color: #bfdbfe; text-decoration: none; }
-    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 1.5; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 85% 0%, #152b54 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(59,130,246,.16);
+      border: 1px solid rgba(59,130,246,.35);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    h1 { font-size: clamp(24px, 3vw, 34px); margin: 10px 0 6px; letter-spacing: -.02em; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 14px; max-width: 720px; line-height: 1.5; }
+    .actions-top { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    .btn:hover { border-color: var(--accent); background: #1d3152; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent-2); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .stat .val { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .filters input, .filters select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .filters input { flex: 1 1 240px; }
+    .filters input:focus, .filters select:focus { border-color: var(--accent); }
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 1.1fr;
+      gap: 18px;
+    }
+    @media (max-width: 1080px) {
+      .lead-card { grid-template-columns: 1fr; }
+    }
+    .col {
+      background: rgba(8,17,31,.45);
+      border: 1px solid rgba(37,56,88,.8);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px; }
+    .lead-name { font-size: 20px; font-weight: 800; margin: 0; }
+    .lead-meta { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .pill-ok { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+    .pill-warn { background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+    .pill-blue { background: rgba(59,130,246,.16); color: #93c5fd; border: 1px solid rgba(59,130,246,.35); }
+    .kv { display: grid; grid-template-columns: 100px 1fr; gap: 6px 10px; font-size: 13px; line-height: 1.45; }
+    .kv .k { color: var(--muted); }
+    .kv .v { word-break: break-word; }
+    .copy-inline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .copy-inline:hover { border-color: var(--accent); color: #fff; }
+    .mockups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mock-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070d18;
+      display: flex;
+      flex-direction: column;
+    }
+    .mock-thumb img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .mock-thumb .cap {
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mock-thumb a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent-2); border-color: var(--accent); color: #fff; }
+    .msg-box {
+      width: 100%;
+      min-height: 170px;
+      background: var(--bg);
+      color: #e5eef9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #93c5fd; margin: 0; }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(245,158,11,.08);
+      border: 1px solid rgba(245,158,11,.25);
+      border-radius: 9px;
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-top: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 13px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid rgba(37,56,88,.6); text-align: left; vertical-align: top; }
+    th { color: #bfdbfe; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: rgba(8,17,31,.55); }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s;
+    }
+    .tpl-card:hover { border-color: var(--accent); }
+    .tpl-card strong { display: block; margin-bottom: 4px; }
+    .tpl-card span { font-size: 12px; color: var(--muted); }
+    footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #14532d;
+      color: #dcfce7;
+      border: 1px solid #22c55e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    a.clean-link { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    a.clean-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">ArchAgent • GitHub Pages</span>
-    <h1>Демо-сайты и шаблоны</h1>
-    <p class="lead">Каталог демонстрационных лендингов с конструктором текстовой заявки в Telegram (без онлайн-оплаты и без секретов на фронтенде).</p>
-
-    <h2>Готовые демо</h2>
-    <div class="grid">
-      <div class="card">
-        <strong>Техно-Лавка (Калининград)</strong>
-        <span>Ремонт смартфонов, планшетов, ноутбуков и установка защитных плёнок. Приоритет A, шаблон services.</span>
-        <div class="links">
-          <a class="pill" href="./demos/tehno-lavka-kaliningrad/">Открыть демо →</a>
-          <a class="pill" href="./mockups/tehno-lavka-kaliningrad/desktop.png">Мокап Desktop</a>
-          <a class="pill" href="./mockups/tehno-lavka-kaliningrad/mobile.png">Мокап Mobile</a>
-        </div>
+    <div class="topbar">
+      <div>
+        <span class="badge"><span class="dot"></span>ArchAgent • Рабочий центр отправки</span>
+        <h1>Лиды, демо-сайты, мокапы и сообщения</h1>
+        <p class="subtitle">Всё в одном месте для ручной отправки: контакты, презентационные мокапы, тексты для Telegram / WhatsApp / VK, HTML-письмо и статистика воронки. Автоотправка отключена.</p>
+      </div>
+      <div class="actions-top">
+        <a class="btn btn-primary" href="./data/dashboard.html">Открыть таблицу лидов →</a>
+        <a class="btn" href="./data/leads_table.csv" download>Скачать Excel CSV</a>
+        <a class="btn" href="./data/stats.csv" download>Статистика CSV</a>
       </div>
     </div>
 
-    <h2>5 базовых шаблонов</h2>
-    <div class="grid">
-      <a class="card" href="./templates/premium/"><strong>premium</strong><span>Премиум / люкс — редакционный минимализм</span></a>
-      <a class="card" href="./templates/services/"><strong>services</strong><span>Услуги / локальный бизнес — высокая конверсия</span></a>
-      <a class="card" href="./templates/food/"><strong>food</strong><span>Кафе / кулинария / доставка еды</span></a>
-      <a class="card" href="./templates/apparel/"><strong>apparel</strong><span>Одежда, бутики, локальный retail</span></a>
-      <a class="card" href="./templates/utility/"><strong>utility</strong><span>Канцелярия, офис, товары для дома</span></a>
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Поиск по названию, городу, телефону или нише..." />
+      <select id="statusFilter">
+        <option value="all">Все статусы</option>
+        <option value="outreach_ready">outreach_ready</option>
+        <option value="demo_ready">demo_ready</option>
+        <option value="sent_manually">sent_manually</option>
+        <option value="replied">replied</option>
+        <option value="dialog">dialog</option>
+        <option value="paid">paid</option>
+      </select>
+      <span style="color:var(--muted);font-size:12px" id="resultCount"></span>
+    </div>
+
+    <div id="leadsContainer"></div>
+
+    <h2 style="font-size:16px;margin:30px 0 8px;color:#dbeafe">Компактная сводка воронки</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Лид / город</th>
+            <th>Статус</th>
+            <th>ICP</th>
+            <th>Контакты</th>
+            <th>Демо / мокапы</th>
+            <th>Email HTML</th>
+            <th>Шаблон</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTbody"></tbody>
+      </table>
+    </div>
+
+    <h2 style="font-size:16px;margin:30px 0 6px;color:#dbeafe">5 базовых шаблонов</h2>
+    <div class="tpl-grid">
+      <a class="tpl-card" href="./templates/premium/"><strong>premium</strong><span>Премиум / люкс</span></a>
+      <a class="tpl-card" href="./templates/services/"><strong>services</strong><span>Услуги / ремонт / клининг</span></a>
+      <a class="tpl-card" href="./templates/food/"><strong>food</strong><span>Кафе / кулинария / доставка</span></a>
+      <a class="tpl-card" href="./templates/apparel/"><strong>apparel</strong><span>Одежда / retail</span></a>
+      <a class="tpl-card" href="./templates/utility/"><strong>utility</strong><span>Канцелярия / товары для дома</span></a>
     </div>
 
     <footer>
-      Демо-версия. Не является официальным сайтом ни одной из представленных компаний. Данные собраны из открытых источников и могут быть неточными.
+      Демо-версия. Не является официальным сайтом ни одной из представленных компаний. Данные собраны из открытых источников и могут быть неточными. Отправка сообщений выполняется вручную человеком.
     </footer>
   </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script id="fallback-data" type="application/json">
+  {
+    "stats": {
+      "leads_found": 3,
+      "qualified": 1,
+      "demos_built": 1,
+      "qa_passed": 1,
+      "outreach_ready": 1,
+      "sent": 0,
+      "replies": 0,
+      "dialogs": 0,
+      "paid": 0
+    },
+    "leads": [
+      {
+        "lead_id": "tehno-lavka-kaliningrad",
+        "business_name": "Техно-Лавка",
+        "niche": "services",
+        "city": "Калининград",
+        "address": "ул. Киевская, 71В (Московский район, ориентир — Киевский сквер / ост. «КДЦ»)",
+        "phone": "+7 (911) 481-90-35",
+        "phone_extra": "+7 (963) 351-82-39",
+        "email": null,
+        "hours": "ежедневно с 10:00 до 20:00",
+        "source_urls": [
+          "https://technolavka.clients.site",
+          "https://yandex.ru/maps/21/kaliningrad/",
+          "https://2gis.ru/kaliningrad/"
+        ],
+        "icp_score": 92,
+        "status": "outreach_ready",
+        "template": "services",
+        "preferred_channel": "phone",
+        "needs_review": true,
+        "demo_path": "./demos/tehno-lavka-kaliningrad/",
+        "demo_url": "https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/",
+        "mockup_desktop": "./mockups/tehno-lavka-kaliningrad/desktop.png",
+        "mockup_mobile": "./mockups/tehno-lavka-kaliningrad/mobile.png",
+        "email_html": "./outreach/tehno-lavka-kaliningrad/email.html",
+        "social_txt": "./outreach/tehno-lavka-kaliningrad/social.txt",
+        "messages": {
+          "telegram_soft": "Здравствуйте! Увидел «Техно-Лавка» на Яндекс.Картах (рейтинг 5.0 и знак «Хорошее место», Московский район, ул. Киевская, 71В). Заметил, что сейчас у вас нет отдельного сайта — только авто-страница.\n\nСобрал для вас бесплатный черновой концепт страницы с вашими услугами и удобной текстовой заявкой в Telegram (без онлайн-оплаты и комиссий). Такой сайт можно подключить к поиску Google и Яндекс — для ремонта техники это живой канал обращений от людей, которые прямо сейчас ищут мастера рядом.\n\nПрикрепил два превью (компьютер и телефон). Если интересно — пришлю ссылку посмотреть вживую.\n\nЕсли не актуально — просто проигнорируйте это сообщение.",
+          "telegram_link": "Здравствуйте! Увидел «Техно-Лавка» на Яндекс.Картах (5.0, «Хорошее место», ул. Киевская, 71В). Собрал для вас черновой пример отдельного сайта с заявкой в Telegram (без оплаты и комиссий) и возможностью запуска в поиск Google и Яндекс для привлечения клиентов рядом.\n\nОткрыть демо-версию: [Демо-сайт «Техно-Лавка»](https://bumbum-bum.github.io/lead-demos/demos/tehno-lavka-kaliningrad/)\n\nЕсли заинтересует — обсудим запуск (сайт, хостинг, домен и ограниченный период правок, далее по договорённости).\nЕсли не актуально — просто проигнорируйте это сообщение.",
+          "whatsapp": "Добрый день! Нашёл «Техно-Лавка» на Яндекс.Картах (рейтинг 5.0, знак «Хорошее место», ул. Киевская, 71В) и заметил, что нет отдельного сайта. Сделал для вас наглядное превью демо-страницы с услугами, графиком и текстовой заявкой в Telegram (без сложной оплаты и комиссий).\n\nОтдельный сайт также можно подключить к поиску Google и Яндекс — для ремонта техники это полезный канал заявок от клиентов поблизости.\n\nМогу прислать сюда превью и ссылку, чтобы вы спокойно посмотрели. Если не актуально — просто проигнорируйте это сообщение.",
+          "vk": "Здравствуйте! Увидел «Техно-Лавка» в Калининграде (5.0 на Яндекс.Картах, ~50–60 оценок, Московский район). Подготовил бесплатный черновой вариант сайта специально под вашу мастерскую — с удобным списком услуг и формой заявки в Telegram.\n\nПлюс такой сайт можно подключить к поиску Google и Яндекс, чтобы клиенты из района находили вас напрямую.\n\nЕсли удобно — скину два превью и ссылку на демо. Если не актуально — просто проигнорируйте."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const FALLBACK = JSON.parse(document.getElementById("fallback-data").textContent);
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, label = "Скопировано") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(label);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats(stats) {
+      const items = [
+        ["Найдено лидов", stats.leads_found ?? 0],
+        ["Квалифицировано", stats.qualified ?? 0],
+        ["Демо собрано", stats.demos_built ?? 0],
+        ["QA passed", stats.qa_passed ?? 0],
+        ["Готово к отправке", stats.outreach_ready ?? 0],
+        ["Отправлено", stats.sent ?? 0],
+        ["Ответов / диалогов", `${stats.replies ?? 0} / ${stats.dialogs ?? 0}`],
+        ["Оплат", stats.paid ?? 0]
+      ];
+      document.getElementById("statsGrid").innerHTML = items
+        .map(([l, v]) => `<div class="stat"><div class="label">${escapeHtml(l)}</div><div class="val">${escapeHtml(v)}</div></div>`)
+        .join("");
+    }
+
+    function renderLeads(leads) {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const filtered = leads.filter(l => {
+        const hay = `${l.business_name} ${l.city} ${l.niche} ${l.phone || ""} ${l.address || ""}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        const matchSt = st === "all" || l.status === st;
+        return matchQ && matchSt;
+      });
+      document.getElementById("resultCount").textContent = `Показано: ${filtered.length} из ${leads.length}`;
+
+      const box = document.getElementById("leadsContainer");
+      box.innerHTML = filtered.map((l, idx) => {
+        const hasEmail = Boolean(l.email);
+        const msgs = l.messages || {};
+        const firstTab = "telegram_soft";
+        return `
+        <article class="lead-card" data-idx="${idx}">
+          <div class="col">
+            <div class="lead-head">
+              <div>
+                <h2 class="lead-name">${escapeHtml(l.business_name)}</h2>
+                <p class="lead-meta">${escapeHtml(l.city)} · ${escapeHtml(l.niche)} · шаблон ${escapeHtml(l.template)}</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="pill pill-ok">${escapeHtml(l.status)}</span>
+                <span class="pill pill-blue">ICP ${escapeHtml(l.icp_score)}/100</span>
+              </div>
+            </div>
+            <p class="section-title">Контакты лида</p>
+            <div class="kv">
+              <div class="k">Телефон</div>
+              <div class="v">${l.phone ? `<a class="clean-link" href="tel:${escapeHtml(l.phone.replace(/[^\d+]/g, ""))}">${escapeHtml(l.phone)}</a><button class="copy-inline" data-copy="${escapeHtml(l.phone)}">коп.</button>` : "уточняется"}</div>
+              ${l.phone_extra ? `<div class="k">Доп. тел.</div><div class="v">${escapeHtml(l.phone_extra)}<button class="copy-inline" data-copy="${escapeHtml(l.phone_extra)}">коп.</button></div>` : ""}
+              <div class="k">Email</div>
+              <div class="v">${hasEmail ? `<a class="clean-link" href="mailto:${escapeHtml(l.email)}">${escapeHtml(l.email)}</a><button class="copy-inline" data-copy="${escapeHtml(l.email)}">коп.</button>` : "не найден (уточняется)"}</div>
+              <div class="k">График</div>
+              <div class="v">${escapeHtml(l.hours || "уточняется")}</div>
+              <div class="k">Адрес</div>
+              <div class="v">${escapeHtml(l.address || "уточняется")}</div>
+              <div class="k">Источник</div>
+              <div class="v">${(l.source_urls || []).map((u, i) => `<a class="clean-link" href="${escapeHtml(u)}" target="_blank" rel="noopener">Источник ${i + 1}</a>`).join(" · ")}</div>
+            </div>
+            ${l.needs_review ? `<div class="note"><strong>needs_review:</strong> перед отправкой проверьте канал связи${hasEmail ? "" : " (email отсутствует)"} и прикрепите мокапы вручную.</div>` : ""}
+          </div>
+
+          <div class="col">
+            <p class="section-title">Демо-сайт и презентационные мокапы</p>
+            <div class="row-btns">
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(l.demo_path)}" target="_blank" rel="noopener">Открыть демо-сайт →</a>
+              <button class="btn btn-sm" data-copy="${escapeHtml(l.demo_url)}" data-label="Ссылка на демо скопирована">Копировать ссылку (скрыто)</button>
+            </div>
+            <div class="mockups-grid">
+              <div class="mock-thumb">
+                <img src="${escapeHtml(l.mockup_desktop)}" alt="Мокап desktop для ${escapeHtml(l.business_name)}" loading="lazy" />
+                <div class="cap"><span>Desktop</span><a href="${escapeHtml(l.mockup_desktop)}" target="_blank" rel="noopener">Открыть</a></div>
+              </div>
+              <div class="mock-thumb">
+                <img src="${escapeHtml(l.mockup_mobile)}" alt="Мокап mobile для ${escapeHtml(l.business_name)}" loading="lazy" />
+                <div class="cap"><span>Mobile</span><a href="${escapeHtml(l.mockup_mobile)}" target="_blank" rel="noopener">Открыть</a></div>
+              </div>
+            </div>
+            <p class="section-title" style="margin-top:4px">HTML-письмо для почты</p>
+            <div class="row-btns">
+              <a class="btn btn-sm" href="${escapeHtml(l.email_html)}" target="_blank" rel="noopener">${hasEmail ? "Открыть письмо email.html" : "Предпросмотр email.html (если найдётся почта)"}</a>
+              <button class="btn btn-sm" data-copy-file="${escapeHtml(l.email_html)}">Копировать HTML</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted)">Совет: чтобы не показывать клиенту сырой адрес github.io, отправляйте мокапы картинками или используйте скрытую ссылку-анкор.</div>
+          </div>
+
+          <div class="col">
+            <p class="section-title">Рекомендуемые сообщения (без цены)</p>
+            <div class="tabs" data-lead="${escapeHtml(l.lead_id)}">
+              <button class="tab active" data-tab="telegram_soft">TG (без ссылки)</button>
+              <button class="tab" data-tab="telegram_link">TG (анкор)</button>
+              <button class="tab" data-tab="whatsapp">WhatsApp</button>
+              <button class="tab" data-tab="vk">VK</button>
+            </div>
+            <textarea class="msg-box" readonly data-msg-for="${escapeHtml(l.lead_id)}">${escapeHtml(msgs[firstTab] || "")}</textarea>
+            <div class="row-btns">
+              <button class="btn btn-primary btn-sm" data-copy-msg="${escapeHtml(l.lead_id)}">Скопировать текст</button>
+              <a class="btn btn-sm" href="${escapeHtml(l.social_txt)}" target="_blank" rel="noopener">Все варианты (.txt)</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      document.getElementById("summaryTbody").innerHTML = filtered.map(l => `
+        <tr>
+          <td><strong>${escapeHtml(l.business_name)}</strong><br><span style="color:var(--muted);font-size:12px">${escapeHtml(l.city)}</span></td>
+          <td><span class="pill pill-ok">${escapeHtml(l.status)}</span></td>
+          <td>${escapeHtml(l.icp_score)}/100</td>
+          <td>${escapeHtml(l.phone || "—")}<br><span style="color:var(--muted);font-size:12px">${escapeHtml(l.email || "email не найден")}</span></td>
+          <td><a class="clean-link" href="${escapeHtml(l.demo_path)}" target="_blank" rel="noopener">Демо-сайт</a> · <a class="clean-link" href="${escapeHtml(l.mockup_desktop)}" target="_blank" rel="noopener">Desktop</a> · <a class="clean-link" href="${escapeHtml(l.mockup_mobile)}" target="_blank" rel="noopener">Mobile</a></td>
+          <td><a class="clean-link" href="${escapeHtml(l.email_html)}" target="_blank" rel="noopener">Открыть email.html</a></td>
+          <td>${escapeHtml(l.template)}</td>
+        </tr>
+      `).join("");
+
+      box.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.onclick = () => copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label") || "Скопировано");
+      });
+      box.querySelectorAll("[data-copy-file]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            const res = await fetch(btn.getAttribute("data-copy-file"));
+            const html = await res.text();
+            copyText(html, "HTML-код письма скопирован");
+          } catch {
+            showToast("Откройте email.html и скопируйте вручную");
+          }
+        };
+      });
+      box.querySelectorAll(".tabs").forEach(tabBar => {
+        const lid = tabBar.getAttribute("data-lead");
+        const lead = leads.find(x => x.lead_id === lid);
+        const ta = box.querySelector(`[data-msg-for="${lid}"]`);
+        tabBar.querySelectorAll(".tab").forEach(t => {
+          t.onclick = () => {
+            tabBar.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+            t.classList.add("active");
+            ta.value = (lead.messages || {})[t.getAttribute("data-tab")] || "";
+          };
+        });
+      });
+      box.querySelectorAll("[data-copy-msg]").forEach(btn => {
+        btn.onclick = () => {
+          const ta = box.querySelector(`[data-msg-for="${btn.getAttribute("data-copy-msg")}"]`);
+          copyText(ta.value, "Текст сообщения скопирован");
+        };
+      });
+    }
+
+    renderStats(FALLBACK.stats);
+    renderLeads(FALLBACK.leads);
+    document.getElementById("searchInput").oninput = () => renderLeads(FALLBACK.leads);
+    document.getElementById("statusFilter").onchange = () => renderLeads(FALLBACK.leads);
+  </script>
 </body>
 </html>

@@ -66,7 +66,7 @@
             <th>Лид</th>
             <th>Статус (ручной)</th>
             <th>ICP</th>
-            <th>Контакты</th>
+            <th>Каналы связи</th>
             <th>Демо / Email HTML</th>
             <th>Мокапы</th>
             <th>Текст для отправки (TG / WA)</th>
@@ -88,9 +88,11 @@
         business_name: "Техно-Лавка",
         city: "Калининград",
         niche: "services",
-        phone: "+7 (911) 481-90-35",
-        phone_extra: "+7 (963) 351-82-39",
+        telegram: "https://telegram.me/+79633518239",
+        whatsapp: "https://wa.me/79633518239",
         email: "",
+        instagram: "",
+        vk: "",
         address: "ул. Киевская, 71В",
         hours: "ежедневно 10:00–20:00",
         icp_score: 92,
@@ -151,7 +153,11 @@
             </select>
           </td>
           <td><strong>${r.icp_score}</strong>/100</td>
-          <td>${r.phone}<div class="small">${r.phone_extra || ""}<br>${r.email || "email не найден"}<br>${r.hours}</div></td>
+          <td>
+            ${r.telegram ? `<a href="${r.telegram}" target="_blank" rel="noopener">Telegram →</a><br>` : `<span class="small">Telegram: нет</span><br>`}
+            ${r.whatsapp ? `<a href="${r.whatsapp}" target="_blank" rel="noopener">WhatsApp →</a><br>` : `<span class="small">WhatsApp: нет</span><br>`}
+            <div class="small">Email: ${r.email ? `<a href="mailto:${r.email}">${r.email}</a>` : "нет"}<br>Instagram: ${r.instagram ? `<a href="${r.instagram}" target="_blank">есть</a>` : "нет"} · VK: ${r.vk ? `<a href="${r.vk}" target="_blank">есть</a>` : "нет"}</div>
+          </td>
           <td>
             <a href="${r.demo_href}" target="_blank" rel="noopener">Открыть демо-сайт →</a><br>
             <a href="${r.email_href}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px">Письмо email.html</a>
@@ -185,7 +191,7 @@
     }
 
     document.getElementById("exportCsv").onclick = () => {
-      const headers = ["lead_id","business_name","city","niche","status","icp_score","phone","phone_extra","email","hours","address","msg_tg","notes"];
+      const headers = ["lead_id","business_name","city","niche","status","icp_score","telegram","whatsapp","email","instagram","vk","hours","address","msg_tg","notes"];
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const csv = "\uFEFF" + [headers.join(","), ...rows.map(r => headers.map(h => esc(r[h])).join(","))].join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

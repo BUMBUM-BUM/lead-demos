@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lead-demos — Демо-сайты и шаблоны ArchAgent</title>
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --border:#23314d; --text:#eef2f7; --muted:#9fb0c9; --accent:#3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 80% 0%, #162a52 0%, var(--bg) 52%); color: var(--text); min-height: 100vh; padding: 48px 20px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(59,130,246,.16); color: #93c5fd; font-size: 13px; border: 1px solid rgba(59,130,246,.35); }
+    h1 { font-size: clamp(28px, 4vw, 44px); margin: 16px 0 8px; letter-spacing: -.02em; }
+    p.lead { color: var(--muted); max-width: 680px; line-height: 1.55; margin: 0 0 32px; }
+    h2 { font-size: 18px; margin: 32px 0 14px; color: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: inherit; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card strong { display: block; font-size: 17px; margin-bottom: 6px; }
+    .card span { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pill { font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #1a2844; color: #bfdbfe; text-decoration: none; }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">ArchAgent • GitHub Pages</span>
+    <h1>Демо-сайты и шаблоны</h1>
+    <p class="lead">Каталог демонстрационных лендингов с конструктором текстовой заявки в Telegram (без онлайн-оплаты и без секретов на фронтенде).</p>
+
+    <h2>Готовые демо</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>Техно-Лавка (Калининград)</strong>
+        <span>Ремонт смартфонов, планшетов, ноутбуков и установка защитных плёнок. Приоритет A, шаблон services.</span>
+        <div class="links">
+          <a class="pill" href="./demos/tehno-lavka-kaliningrad/">Открыть демо →</a>
+          <a class="pill" href="./mockups/tehno-lavka-kaliningrad/desktop.png">Мокап Desktop</a>
+          <a class="pill" href="./mockups/tehno-lavka-kaliningrad/mobile.png">Мокап Mobile</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>5 базовых шаблонов</h2>
+    <div class="grid">
+      <a class="card" href="./templates/premium/"><strong>premium</strong><span>Премиум / люкс — редакционный минимализм</span></a>
+      <a class="card" href="./templates/services/"><strong>services</strong><span>Услуги / локальный бизнес — высокая конверсия</span></a>
+      <a class="card" href="./templates/food/"><strong>food</strong><span>Кафе / кулинария / доставка еды</span></a>
+      <a class="card" href="./templates/apparel/"><strong>apparel</strong><span>Одежда, бутики, локальный retail</span></a>
+      <a class="card" href="./templates/utility/"><strong>utility</strong><span>Канцелярия, офис, товары для дома</span></a>
+    </div>
+
+    <footer>
+      Демо-версия. Не является официальным сайтом ни одной из представленных компаний. Данные собраны из открытых источников и могут быть неточными.
+    </footer>
+  </div>
+</body>
+</html>

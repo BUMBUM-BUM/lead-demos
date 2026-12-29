@@ -243,6 +243,12 @@
               </div>
             </div>
             <div class="signal-box"><strong>Аудит сигналов:</strong> ${esc(l.signal_verdict || "—")}</div>
+            <div class="row-btns" style="align-items:center">
+              <span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Статус:</span>
+              <a class="btn btn-sm ${l.status==="sent_manually"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_sent" target="_blank" rel="noopener">Отправлено</a>
+              <a class="btn btn-sm ${l.status==="dialog"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_dialog" target="_blank" rel="noopener">Диалог</a>
+              <a class="btn btn-sm ${l.status==="paid"?"btn-primary":""}" href="https://t.me/gem315432g_bot?start=st_${esc(l.lead_id)}_paid" target="_blank" rel="noopener">Сделка</a>
+            </div>
             <p class="section-title">Каналы связи (без звонков)</p>
             <div class="row-btns">
               ${c.telegram ? `<a class="btn btn-primary btn-sm" href="${esc(c.telegram)}" target="_blank" rel="noopener">Telegram →</a>` : `<span class="btn btn-sm" style="opacity:.4;cursor:default">Telegram: нет</span>`}

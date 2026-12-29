@@ -6,296 +6,77 @@
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <title>Демо-сайт для шоурума «Лавка Платков» (Санкт-Петербург)</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #f6f4f4;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      color: #1f2937;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrapper {
-      width: 100%;
-      padding: 24px 12px;
-      box-sizing: border-box;
-    }
-    .card {
-      max-width: 620px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #e6dddd;
-      box-shadow: 0 12px 32px rgba(31, 31, 31, 0.1);
-    }
-    .hero {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2d1818 65%, #7a1c1c 100%);
-      padding: 32px 28px 28px;
-      color: #ffffff;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-      background-color: #c92a2a;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero-title {
-      margin: 0 0 10px;
-      font-size: 24px;
-      line-height: 1.25;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .hero-sub {
-      margin: 0 0 20px;
-      font-size: 15px;
-      line-height: 1.5;
-      color: #ece3e3;
-    }
-    .btn-hero {
-      display: inline-block;
-      background-color: #c92a2a;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 24px;
-      border-radius: 10px;
-    }
-    .kpi-table {
-      width: 100%;
-      border-collapse: collapse;
-      background-color: #141414;
-      border-bottom: 1px solid #2e2424;
-    }
-    .kpi-cell {
-      width: 33.33%;
-      padding: 14px 10px;
-      text-align: center;
-      border-right: 1px solid #2b2626;
-    }
-    .kpi-cell:last-child {
-      border-right: none;
-    }
-    .kpi-num {
-      display: block;
-      font-size: 18px;
-      font-weight: 800;
-      color: #ff8787;
-      line-height: 1.2;
-    }
-    .kpi-label {
-      display: block;
-      font-size: 11px;
-      color: #d0c7c7;
-      margin-top: 3px;
-    }
-    .content {
-      padding: 26px 28px 28px;
-      font-size: 15px;
-      color: #334155;
-    }
-    .content p {
-      margin: 0 0 14px;
-    }
-    .pain-box {
-      background-color: #fff5f5;
-      border: 1px solid #f5cece;
-      border-left: 4px solid #c92a2a;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 18px 0;
-    }
-    .pain-box strong {
-      color: #8f1d1d;
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #9e2222;
-      margin: 22px 0 10px;
-    }
-    .mockups-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 6px 0 18px;
-    }
-    .mockup-cell {
-      vertical-align: top;
-      padding: 6px;
-      text-align: center;
-    }
-    .mockup-img {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      border: 1px solid #e6dddd;
-    }
-    .mockup-caption {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 6px;
-      display: block;
-    }
-    .highlight-box {
-      background-color: #f8f7f7;
-      border: 1px solid #e2dede;
-      border-left: 4px solid #1f1f1f;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 18px 0;
-    }
-    .highlight-box strong {
-      color: #1f1f1f;
-    }
-    .list {
-      margin: 8px 0 16px;
-      padding-left: 20px;
-    }
-    .list li {
-      margin-bottom: 7px;
-    }
-    .cta-row {
-      margin: 22px 0 18px;
-      text-align: center;
-    }
-    .btn-primary {
-      display: inline-block;
-      background-color: #c92a2a;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      margin: 4px 6px;
-    }
-    .btn-secondary {
-      display: inline-block;
-      background-color: #1f1f1f;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      margin: 4px 6px;
-    }
-    a.text-link {
-      color: #c92a2a;
-      text-decoration: underline;
-      font-weight: 600;
-    }
-    .footer {
-      padding: 18px 28px 24px;
-      background-color: #faf8f8;
-      border-top: 1px solid #eae2e2;
-      font-size: 13px;
-      color: #475569;
-    }
-    .footer strong {
-      color: #1f1f1f;
-    }
-    @media only screen and (max-width: 520px) {
-      .hero, .content, .footer {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-      }
-      .mockup-cell {
-        display: block;
-        width: 100% !important;
-        padding: 6px 0 !important;
-      }
-      .btn-hero, .btn-primary, .btn-secondary {
-        display: block;
-        text-align: center;
-        margin: 8px 0;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="card">
-      <div class="hero">
-        <span class="badge">Персональное демо · Санкт-Петербург</span>
-        <h1 class="hero-title">Готовый сайт для шоурума «Лавка Платков»</h1>
-        <p class="hero-sub">
+  </head>
+<body style="margin:0;padding:0;background-color:#f1f3f8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937;line-height:1.55;">
+  <div  style="width: 100%; padding: 24px 12px; box-sizing: border-box;">
+    <div  style="max-width: 620px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e6dddd; box-shadow: 0 12px 32px rgba(31, 31, 31, 0.1);">
+      <div  style="background-color:#7a1c1c; background: linear-gradient(135deg, #1a1a1a 0%, #2d1818 65%, #7a1c1c 100%); padding: 32px 28px 28px; color: #ffffff;">
+        <span  style="display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; background-color: #c92a2a; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;">Персональное демо · Санкт-Петербург</span>
+        <h1  style="margin: 0 0 10px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #ffffff;">Готовый сайт для шоурума «Лавка Платков»</h1>
+        <p  style="margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: #ece3e3;">
           Единый каталог с актуальным адресом на Петроградке и быстрой заявкой в Telegram вместо ручной переписки.
         </p>
-        <a class="btn-hero" href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer">
+        <a  href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #c92a2a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 10px;">
           Открыть демо-сайт «Лавка Платков» →
         </a>
       </div>
 
-      <table class="kpi-table" role="presentation" cellpadding="0" cellspacing="0">
+      <table  role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; background-color: #141414; border-bottom: 1px solid #2e2424;">
         <tr>
-          <td class="kpi-cell">
-            <span class="kpi-num">1 адрес</span>
-            <span class="kpi-label">Большая Пушкарская, 10Г</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid #2b2626;">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ff8787; line-height: 1.2;">1 адрес</span>
+            <span  style="display: block; font-size: 11px; color: #d0c7c7; margin-top: 3px;">Большая Пушкарская, 10Г</span>
           </td>
-          <td class="kpi-cell">
-            <span class="kpi-num">0 ₽</span>
-            <span class="kpi-label">комиссий за заказы</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid #2b2626;">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ff8787; line-height: 1.2;">0 ₽</span>
+            <span  style="display: block; font-size: 11px; color: #d0c7c7; margin-top: 3px;">комиссий за заказы</span>
           </td>
-          <td class="kpi-cell">
-            <span class="kpi-num">Google + Яндекс</span>
-            <span class="kpi-label">готов к поиску</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid #2b2626;">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ff8787; line-height: 1.2;">Google + Яндекс</span>
+            <span  style="display: block; font-size: 11px; color: #d0c7c7; margin-top: 3px;">готов к поиску</span>
           </td>
         </tr>
       </table>
 
-      <div class="content">
+      <div  style="padding: 26px 28px 28px; font-size: 15px; color: #334155;">
         <p>
           Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес.
           Я посмотрел ваш Taplink и заметил ручные заказы в мессенджерах («Здравствуйте! Как можно сделать заказ?»),
           битые YouTube-плееры на странице и путаницу с двумя адресами на Яндекс.Картах (д. 20 и д. 10Г, оф. 205)!
           Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта:
-          <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer">Демо-сайт «Лавка Платков»</a>.
+          <a  href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Демо-сайт «Лавка Платков»</a>.
         </p>
 
-        <div class="pain-box">
+        <div  style="background-color: #fff5f5; border: 1px solid #f5cece; border-left: 4px solid #c92a2a; border-radius: 10px; padding: 14px 16px; margin: 18px 0;">
           <strong>Что именно исправлено в новой версии:</strong><br>
           Вместо Taplink с битыми параметрами видео, отсутствием почты и бесконечными вопросами в переписке —
           аккуратный фирменный сайт с направлениями (шёлковые и шерстяные платки, палантины, горжетки, подбор стилистом,
           видеоуроки), актуальным адресом шоурума и быстрой заявкой прямо в Telegram.
         </div>
 
-        <div class="section-label">Превью на компьютере и телефоне</div>
-        <table class="mockups-table" role="presentation" cellpadding="0" cellspacing="0">
+        <div  style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9e2222; margin: 22px 0 10px;">Превью на компьютере и телефоне</div>
+        <table  role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; margin: 6px 0 18px;">
           <tr>
-            <td class="mockup-cell" style="width: 65%;">
+            <td  style="vertical-align: top; padding: 6px; text-align: center;; display: block; width: 100%; padding: 6px 0; width: 65%">
               <a href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/desktop.jpg" target="_blank" rel="noopener noreferrer">
-                <img class="mockup-img" src="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/desktop.jpg" alt="Десктопная версия демо-сайта Лавка Платков">
+                <img  src="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/desktop.jpg" alt="Десктопная версия демо-сайта Лавка Платков" style="width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e6dddd;">
               </a>
-              <span class="mockup-caption">
-                <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/desktop.jpg" target="_blank" rel="noopener noreferrer">Мокап для компьютера (JPG)</a>
+              <span  style="font-size: 12px; color: #64748b; margin-top: 6px; display: block;">
+                <a  href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/desktop.jpg" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Мокап для компьютера (JPG)</a>
               </span>
             </td>
-            <td class="mockup-cell" style="width: 35%;">
+            <td  style="vertical-align: top; padding: 6px; text-align: center;; display: block; width: 100%; padding: 6px 0; width: 35%">
               <a href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/mobile.jpg" target="_blank" rel="noopener noreferrer">
-                <img class="mockup-img" src="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/mobile.jpg" alt="Мобильная версия демо-сайта Лавка Платков">
+                <img  src="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/mobile.jpg" alt="Мобильная версия демо-сайта Лавка Платков" style="width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e6dddd;">
               </a>
-              <span class="mockup-caption">
-                <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/mobile.jpg" target="_blank" rel="noopener noreferrer">Мобильный мокап (JPG)</a>
+              <span  style="font-size: 12px; color: #64748b; margin-top: 6px; display: block;">
+                <a  href="https://bumbum-bum.github.io/lead-demos/mockups/lavka-platkov-spb/mobile.jpg" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Мобильный мокап (JPG)</a>
               </span>
             </td>
           </tr>
         </table>
 
-        <div class="highlight-box">
+        <div  style="background-color: #f8f7f7; border: 1px solid #e2dede; border-left: 4px solid #1f1f1f; border-radius: 10px; padding: 14px 16px; margin: 18px 0;">
           <strong>Рост через поиск Google и Яндекс:</strong><br>
           Собственный сайт на вашем домене можно запустить в поиск <strong>Google и Яндекс</strong>.
           Покупательницы в Санкт-Петербурге будут сразу попадать на актуальный адрес (ул. Большая Пушкарская, 10Г, оф. 205),
@@ -303,17 +84,17 @@
         </div>
 
         <p><strong>Что предусмотрено в готовом демо:</strong></p>
-        <ul class="list">
+        <ul  style="margin: 8px 0 16px; padding-left: 20px;">
           <li><strong>Удобная текстовая заявка в Telegram</strong> — без онлайн-оплаты и комиссий: клиент выбирает формат покупки или подбора стилиста и пишет вам в один клик.</li>
           <li><strong>Чёткие контакты и режим работы</strong> — ежедневно 11:00–19:00, телефон <code>+7 (911) 708-44-18</code>, почта <code>managerlavkaplatkov@gmail.com</code>.</li>
           <li><strong>Честный формат запуска:</strong> сайт + хостинг + домен + ограниченный период правок; далее по договорённости.</li>
         </ul>
 
-        <div class="cta-row">
-          <a class="btn-primary" href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer">
+        <div  style="margin: 22px 0 18px; text-align: center;">
+          <a  href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #c92a2a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 10px; margin: 4px 6px;">
             Посмотреть демо-сайт
           </a>
-          <a class="btn-secondary" href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer">
+          <a  href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #1f1f1f; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 10px; margin: 4px 6px;; display: block; text-align: center; margin: 8px 0;">
             Написать в Telegram @Gagegagega
           </a>
         </div>
@@ -323,10 +104,10 @@
         </p>
       </div>
 
-      <div class="footer">
+      <div  style="padding: 18px 28px 24px; background-color: #faf8f8; border-top: 1px solid #eae2e2; font-size: 13px; color: #475569;; padding-left: 18px; padding-right: 18px;">
         <strong>С уважением, Insight_Creators</strong><br>
-        Telegram для связи: <a class="text-link" href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer">@Gagegagega</a><br>
-        Демо-сайт: <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer">bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/</a>
+        Telegram для связи: <a  href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">@Gagegagega</a><br>
+        Демо-сайт: <a  href="https://bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">bumbum-bum.github.io/lead-demos/demos/lavka-platkov-spb/</a>
       </div>
     </div>
   </div>

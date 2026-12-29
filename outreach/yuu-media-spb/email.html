@@ -6,309 +6,90 @@
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <title>Демо-сайт для Типография «Ю Медиа» (Юмедиа)</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #f1f3f8;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      color: #1f2937;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrapper {
-      width: 100%;
-      padding: 24px 12px;
-      box-sizing: border-box;
-    }
-    .card {
-      max-width: 620px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #d7dde8;
-      box-shadow: 0 12px 32px rgba(9, 11, 48, 0.12);
-    }
-    .hero {
-      background: linear-gradient(135deg, #121212 0%, #1f1f1f 60%, #4d1212 100%);
-      padding: 32px 28px 28px;
-      color: #ffffff;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #121212;
-      background-color: #ffd43b;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero-title {
-      margin: 0 0 10px;
-      font-size: 24px;
-      line-height: 1.25;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .hero-sub {
-      margin: 0 0 20px;
-      font-size: 15px;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .btn-hero {
-      display: inline-block;
-      background-color: #ffd43b;
-      color: #121212 !important;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 13px 24px;
-      border-radius: 10px;
-    }
-    .kpi-table {
-      width: 100%;
-      border-collapse: collapse;
-      background-color: #0a0a0a;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .kpi-cell {
-      width: 33.33%;
-      padding: 14px 10px;
-      text-align: center;
-      border-right: 1px solid rgba(255,255,255,0.12);
-    }
-    .kpi-cell:last-child {
-      border-right: none;
-    }
-    .kpi-num {
-      display: block;
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffd43b;
-      line-height: 1.2;
-    }
-    .kpi-label {
-      display: block;
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-top: 3px;
-    }
-    .content {
-      padding: 26px 28px 28px;
-      font-size: 15px;
-      color: #334155;
-    }
-    .content p {
-      margin: 0 0 14px;
-    }
-    .pain-box {
-      background-color: #fdf2f2;
-      border: 1px solid #f5d0d0;
-      border-left: 4px solid #8d0b0b;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 18px 0;
-    }
-    .pain-box strong {
-      color: #700909;
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #c92a2a;
-      margin: 22px 0 10px;
-    }
-    .mockups-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 6px 0 18px;
-    }
-    .mockup-cell {
-      vertical-align: top;
-      padding: 6px;
-      text-align: center;
-    }
-    .mockup-img {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      border: 1px solid #d7dde8;
-    }
-    .mockup-caption {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 6px;
-      display: block;
-    }
-    .highlight-box {
-      background-color: #f4f6fb;
-      border: 1px solid #cfd8ea;
-      border-left: 4px solid #c92a2a;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 18px 0;
-    }
-    .highlight-box strong {
-      color: #0f172a;
-    }
-    .list {
-      margin: 8px 0 16px;
-      padding-left: 20px;
-    }
-    .list li {
-      margin-bottom: 7px;
-    }
-    .cta-row {
-      margin: 22px 0 18px;
-      text-align: center;
-    }
-    .btn-primary {
-      display: inline-block;
-      background-color: #c92a2a;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      margin: 4px 6px;
-    }
-    .btn-secondary {
-      display: inline-block;
-      background-color: #ffd43b;
-      color: #121212 !important;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      margin: 4px 6px;
-    }
-    a.text-link {
-      color: #c92a2a;
-      text-decoration: underline;
-      font-weight: 600;
-    }
-    .footer {
-      padding: 18px 28px 24px;
-      background-color: #f7f8fc;
-      border-top: 1px solid #e1e6f0;
-      font-size: 13px;
-      color: #475569;
-    }
-    .footer strong {
-      color: #0f172a;
-    }
-    @media only screen and (max-width: 520px) {
-      .hero, .content, .footer {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-      }
-      .mockup-cell {
-        display: block;
-        width: 100% !important;
-        padding: 6px 0 !important;
-      }
-      .btn-hero, .btn-primary, .btn-secondary {
-        display: block;
-        text-align: center;
-        margin: 8px 0;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="card">
-      <div class="hero">
-        <span class="badge">Персональное демо · Санкт-Петербург · ул. Коллонтай, 20</span>
-        <h1 class="hero-title">Готовый сайт для Типография «Ю Медиа» (Юмедиа)</h1>
-        <p class="hero-sub">
+  </head>
+<body style="margin:0;padding:0;background-color:#f1f3f8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#1f2937;line-height:1.55;">
+  <div  style="width: 100%; padding: 24px 12px; box-sizing: border-box;">
+    <div  style="max-width: 620px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #d7dde8; box-shadow: 0 12px 32px rgba(9, 11, 48, 0.12);">
+      <div  style="background-color:#4d1212; background: linear-gradient(135deg, #121212 0%, #1f1f1f 60%, #4d1212 100%); padding: 32px 28px 28px; color: #ffffff;">
+        <span  style="display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #121212; background-color: #ffd43b; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;">Персональное демо · Санкт-Петербург · ул. Коллонтай, 20</span>
+        <h1  style="margin: 0 0 10px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #ffffff;">Готовый сайт для Типография «Ю Медиа» (Юмедиа)</h1>
+        <p  style="margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: #e2e8f0;">
           Сделал настоящий сайт вместо Taplink, который ссылается на несуществующий сайт и содержит шаблонные отзывы-заглушки.
         </p>
-        <a class="btn-hero" href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer">
+        <a  href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #ffd43b; color: #121212; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 24px; border-radius: 10px;">
           Открыть демо-сайт «Ю Медиа» →
         </a>
       </div>
 
-      <table class="kpi-table" role="presentation" cellpadding="0" cellspacing="0">
+      <table  role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; background-color: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,0.12);">
         <tr>
-          <td class="kpi-cell">
-            <span class="kpi-num">до 60 мин</span>
-            <span class="kpi-label">срочные печати и штампы</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12);">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ffd43b; line-height: 1.2;">до 60 мин</span>
+            <span  style="display: block; font-size: 11px; color: #cbd5e1; margin-top: 3px;">срочные печати и штампы</span>
           </td>
-          <td class="kpi-cell">
-            <span class="kpi-num">0 ₽</span>
-            <span class="kpi-label">комиссий за заявки</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12);">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ffd43b; line-height: 1.2;">0 ₽</span>
+            <span  style="display: block; font-size: 11px; color: #cbd5e1; margin-top: 3px;">комиссий за заявки</span>
           </td>
-          <td class="kpi-cell">
-            <span class="kpi-num">Google + Яндекс</span>
-            <span class="kpi-label">готов к поиску</span>
+          <td  style="width: 33.33%; padding: 14px 10px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12);">
+            <span  style="display: block; font-size: 18px; font-weight: 800; color: #ffd43b; line-height: 1.2;">Google + Яндекс</span>
+            <span  style="display: block; font-size: 11px; color: #cbd5e1; margin-top: 3px;">готов к поиску</span>
           </td>
         </tr>
       </table>
 
-      <div class="content">
+      <div  style="padding: 26px 28px 28px; font-size: 15px; color: #334155;">
         <p>
           Здравствуйте. Меня зовут Семён. Я занимаюсь веб-разработкой и реализацией сайтов под малый бизнес.
           Я посмотрел ваш Taplink и заметил, что в тексте дважды написано «можно заказать на сайте», хотя домены yuu-media.ru / yuumedia.ru не работают, в разделе «Услуги и цены» вообще нет цен, в отзывах остались заглушки («Иванов И.И.», «Петрова А.С.», «ООО Вектор»), а в FAQ продублирован вопрос про монохромную печать.
           Эту проблему легко решить! Я уже собрал для вас готовую, персонализированную версию сайта:
-          <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer">Демо-сайт «Ю Медиа»</a>.
+          <a  href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Демо-сайт «Ю Медиа»</a>.
         </p>
 
-        <div class="pain-box">
+        <div  style="background-color: #fdf2f2; border: 1px solid #f5d0d0; border-left: 4px solid #8d0b0b; border-radius: 10px; padding: 14px 16px; margin: 18px 0;">
           <strong>Что именно исправлено в новой версии:</strong><br>
           Вместо Taplink с заглушками в отзывах и дублем в FAQ — аккуратный рабочий сайт с понятными услугами (срочные печати и штампы за 60 минут, дубликат по оттиску, карманные «лягушки», факсимиле, листовки, наклейки, визитки, брошюры, баннеры) и прямой заявкой в Telegram.
         </div>
 
-        <div class="section-label">Превью на компьютере и телефоне</div>
-        <table class="mockups-table" role="presentation" cellpadding="0" cellspacing="0">
+        <div  style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c92a2a; margin: 22px 0 10px;">Превью на компьютере и телефоне</div>
+        <table  role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; margin: 6px 0 18px;">
           <tr>
-            <td class="mockup-cell" style="width: 65%;">
+            <td  style="vertical-align: top; padding: 6px; text-align: center;; display: block; width: 100%; padding: 6px 0; width: 65%">
               <a href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/desktop.jpg" target="_blank" rel="noopener noreferrer">
-                <img class="mockup-img" src="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/desktop.jpg" alt="Десктопная версия демо-сайта Ю Медиа">
+                <img  src="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/desktop.jpg" alt="Десктопная версия демо-сайта Ю Медиа" style="width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #d7dde8;">
               </a>
-              <span class="mockup-caption">
-                <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/desktop.jpg" target="_blank" rel="noopener noreferrer">Мокап для компьютера (JPG)</a>
+              <span  style="font-size: 12px; color: #64748b; margin-top: 6px; display: block;">
+                <a  href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/desktop.jpg" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Мокап для компьютера (JPG)</a>
               </span>
             </td>
-            <td class="mockup-cell" style="width: 35%;">
+            <td  style="vertical-align: top; padding: 6px; text-align: center;; display: block; width: 100%; padding: 6px 0; width: 35%">
               <a href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/mobile.jpg" target="_blank" rel="noopener noreferrer">
-                <img class="mockup-img" src="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/mobile.jpg" alt="Мобильная версия демо-сайта Ю Медиа">
+                <img  src="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/mobile.jpg" alt="Мобильная версия демо-сайта Ю Медиа" style="width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #d7dde8;">
               </a>
-              <span class="mockup-caption">
-                <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/mobile.jpg" target="_blank" rel="noopener noreferrer">Мобильный мокап (JPG)</a>
+              <span  style="font-size: 12px; color: #64748b; margin-top: 6px; display: block;">
+                <a  href="https://bumbum-bum.github.io/lead-demos/mockups/yuu-media-spb/mobile.jpg" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">Мобильный мокап (JPG)</a>
               </span>
             </td>
           </tr>
         </table>
 
-        <div class="highlight-box">
+        <div  style="background-color: #f4f6fb; border: 1px solid #cfd8ea; border-left: 4px solid #c92a2a; border-radius: 10px; padding: 14px 16px; margin: 18px 0;">
           <strong>Рост через поиск Google и Яндекс:</strong><br>
           Типография удобно расположена у <strong>м. Проспект Большевиков (ул. Коллонтай, 20)</strong> и уже имеет оценки на Яндекс.Картах (<strong>4.3/5</strong>). Рабочий сайт на своём домене можно запустить в поиск <strong>Google и Яндекс</strong>, чтобы клиенты из Невского района и всего СПб сразу заказывали печати и полиграфию напрямую.
         </div>
 
         <p><strong>Что предусмотрено в готовом демо:</strong></p>
-        <ul class="list">
+        <ul  style="margin: 8px 0 16px; padding-left: 20px;">
           <li><strong>Удобная текстовая заявка в Telegram</strong> — без онлайн-оплаты и комиссий: клиент выбирает услугу или модель и отправляет запрос напрямую вам.</li>
           <li><strong>Аккуратные контакты:</strong> г. Санкт-Петербург, ул. Коллонтай, д. 20 (1 этаж, м. Проспект Большевиков), телефон <code>+7 (981) 276-50-43</code>.</li>
           <li><strong>Честный формат запуска:</strong> сайт + хостинг + домен + ограниченный период правок; далее по договорённости.</li>
         </ul>
 
-        <div class="cta-row">
-          <a class="btn-primary" href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer">
+        <div  style="margin: 22px 0 18px; text-align: center;">
+          <a  href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #c92a2a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 10px; margin: 4px 6px;">
             Посмотреть демо-сайт
           </a>
-          <a class="btn-secondary" href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer">
+          <a  href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #ffd43b; color: #121212; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 10px; margin: 4px 6px;; display: block; text-align: center; margin: 8px 0;">
             Написать в Telegram @Gagegagega
           </a>
         </div>
@@ -318,10 +99,10 @@
         </p>
       </div>
 
-      <div class="footer">
+      <div  style="padding: 18px 28px 24px; background-color: #f7f8fc; border-top: 1px solid #e1e6f0; font-size: 13px; color: #475569;; padding-left: 18px; padding-right: 18px;">
         <strong>С уважением, Insight_Creators</strong><br>
-        Telegram для связи: <a class="text-link" href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer">@Gagegagega</a><br>
-        Демо-сайт: <a class="text-link" href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer">bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/</a>
+        Telegram для связи: <a  href="https://t.me/Gagegagega" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">@Gagegagega</a><br>
+        Демо-сайт: <a  href="https://bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/" target="_blank" rel="noopener noreferrer" style="color: #c92a2a; text-decoration: underline; font-weight: 600;">bumbum-bum.github.io/lead-demos/demos/yuu-media-spb/</a>
       </div>
     </div>
   </div>

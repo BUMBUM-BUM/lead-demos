@@ -176,7 +176,9 @@
 
   <script>
     let DATA = { stats: {}, leads: [] };
-    const STATUS_KEY = "archagent_shared_status_v1";
+    const SB_URL = "https://rnvzqoiperlqsgaegxed.supabase.co";
+    const SB_KEY = "sb_publishable_rNqxk3eL9BgboKu7GIxi1g_plYVV5ap";
+    const SB_HEADERS = { "apikey": SB_KEY, "Content-Type": "application/json; charset=utf-8" };
     const NEXT_STEP = {
       outreach_ready: { next: "sent_manually", label: "Отправлено" },
       sent_manually: { next: "replied", label: "Ответил" },
@@ -184,10 +186,49 @@
       dialog: { next: "paid", label: "Сделка" },
       paid: { next: null, label: "Сделка закрыта ✓" }
     };
-    function getOverrides() { try { return JSON.parse(localStorage.getItem(STATUS_KEY) || "{}"); } catch { return {}; } }
-    function setOverride(id, st) { const o = getOverrides(); o[id] = st; localStorage.setItem(STATUS_KEY, JSON.stringify(o)); }
+    function mapDbRow(r) {
+      return {
+        lead_id: r.lead_id,
+        business_name: r.business_name,
+        niche: r.niche,
+        city: r.city,
+        address: r.address,
+        hours: r.hours,
+        template: r.template,
+        icp_score: r.icp_score,
+        interest_risk: r.interest_risk || "low",
+        status: r.status,
+        preferred_channel: r.preferred_channel,
+        signal_verdict: r.signal_verdict,
+        demo_path: `./demos/${r.lead_id}/`,
+        demo_url: r.demo_url || `https://bumbum-bum.github.io/lead-demos/demos/${r.lead_id}/`,
+        mockup_desktop: r.mockup_desktop,
+        mockup_mobile: r.mockup_mobile,
+        email_html: r.email_html,
+        social_txt: r.social_txt,
+        channels: { telegram: r.telegram_url, whatsapp: r.whatsapp_url, email: r.email, instagram: r.instagram_url, vk: r.vk_url },
+        messages: { telegram_main: r.message_tg, whatsapp: r.message_wa, vk: r.message_vk, instagram: r.message_ig }
+      };
+    }
+    async function saveStatusToSupabase(lid, oldStatus, nextStatus) {
+      const r1 = await fetch(`${SB_URL}/rest/v1/leads?lead_id=eq.${encodeURIComponent(lid)}`, {
+        method: "PATCH",
+        headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+        body: JSON.stringify({ status: nextStatus, updated_at: new Date().toISOString() })
+      });
+      if (!r1.ok) throw new Error("PATCH failed");
+      fetch(`${SB_URL}/rest/v1/lead_events`, {
+        method: "POST",
+        headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+        body: JSON.stringify({ lead_id: lid, old_status: oldStatus, new_status: nextStatus, actor: "panel" })
+      }).catch(() => {});
+    }
     function recomputeStats() {
       const c = s => (DATA.leads || []).filter(l => l.status === s).length;
+      DATA.stats.leads_found = DATA.leads.length;
+      DATA.stats.qualified = DATA.leads.length;
+      DATA.stats.demos_built = DATA.leads.length;
+      DATA.stats.qa_passed = DATA.leads.length;
       DATA.stats.outreach_ready = c("outreach_ready");
       DATA.stats.sent = c("sent_manually");
       DATA.stats.replies = c("replied");
@@ -406,32 +447,40 @@
         btn.onclick = () => copyText(box.querySelector(`[data-msg-for="${btn.dataset.copyMsg}"]`).value, "Текст сообщения скопирован");
       });
       box.querySelectorAll("[data-next-status]").forEach(btn => {
-        btn.onclick = (e) => {
+        btn.onclick = async (e) => {
           e.stopPropagation();
           const lid = btn.dataset.leadId;
           const next = btn.dataset.nextStatus;
           const lead = DATA.leads.find(x => x.lead_id === lid);
           if (!lead) return;
-          lead.status = next;
-          setOverride(lid, next);
-          recomputeStats();
-          renderLeads();
-          showToast(`${lead.business_name} → ${next}`);
+          const old = lead.status;
+          btn.disabled = true;
+          try {
+            await saveStatusToSupabase(lid, old, next);
+            lead.status = next;
+            recomputeStats();
+            renderLeads();
+            showToast(`Сохранено в Supabase: ${lead.business_name} → ${next}`);
+          } catch {
+            btn.disabled = false;
+            showToast("Ошибка сохранения в Supabase");
+          }
         };
       });
     }
 
-    fetch("./data/panel_data.json")
-      .then(r => r.json())
-      .then(d => {
-        const ov = getOverrides();
-        d.leads = (d.leads || []).map(l => ov[l.lead_id] ? { ...l, status: ov[l.lead_id] } : l);
-        DATA = d;
+    fetch(`${SB_URL}/rest/v1/leads?select=*&order=icp_score.desc`, { headers: { "apikey": SB_KEY } })
+      .then(r => { if (!r.ok) throw new Error("SB fetch failed"); return r.json(); })
+      .then(rows => {
+        DATA.leads = rows.map(mapDbRow);
         recomputeStats();
         renderLeads();
       })
       .catch(() => {
-        document.getElementById("leadsContainer").innerHTML = `<div class="signal-box">Не удалось загрузить ./data/panel_data.json. Откройте страницу через GitHub Pages или локальный HTTP-сервер.</div>`;
+        fetch("./data/panel_data.json")
+          .then(r => r.json())
+          .then(d => { DATA = d; recomputeStats(); renderLeads(); })
+          .catch(() => { document.getElementById("leadsContainer").innerHTML = `<div class="signal-box">Не удалось загрузить лиды из Supabase или JSON.</div>`; });
       });
 
     document.getElementById("searchInput").oninput = renderLeads;

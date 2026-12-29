@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{business_name}} — Товары и список заявки (Демо)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #202429;
+      --secondary: #4e5661;
+      --accent: #b8422b;
+      --bg: #f3f2ee;
+      --surface: #ffffff;
+      --text: #1c2024;
+      --muted: #585f68;
+      --border: #d8d6cf;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .demo-bar {
+      background: var(--primary);
+      color: #f3f2ee;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 242, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .list-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Bento Hero */
+    .hero {
+      padding: 36px 0 48px;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .tile-main {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+
+    .tile-visual {
+      grid-column: span 5;
+      padding: 0;
+      overflow: hidden;
+      background: #eae8e1;
+      min-height: 290px;
+    }
+
+    .tile-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-cat {
+      grid-column: span 4;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .tile-main h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+    }
+
+    .tile-main p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tile-cat strong {
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .tile-cat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Bundles */
+    .bundles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .bundle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bundle-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .bundle-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Items */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      background: #eceae3;
+      overflow: hidden;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .item-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .item-price {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.is-active {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .quick-add {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-add:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Request Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .panel h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .panel-note {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .list-box {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .qty-ctrl button {
+      width: 24px;
+      height: 24px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .qty-ctrl span {
+      min-width: 22px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 210px;
+      margin-bottom: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .stack .btn { width: 100%; }
+
+    .copy-msg {
+      min-height: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin: 0 0 10px;
+    }
+
+    .footer p, .footer a {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    @media (max-width: 1024px) {
+      .tile-main, .tile-visual { grid-column: span 12; }
+      .tile-cat { grid-column: span 6; }
+      .bundles-grid, .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .tile-cat { grid-column: span 12; }
+      .bundles-grid, .items-grid, .form-2col { grid-template-columns: 1fr; }
+      .tile-main { padding: 20px; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="logoMark">U</span>
+        <img id="logoImg" class="brand-logo" src="" alt="{{business_name}}" style="display:none;" />
+        <span id="brandName">{{business_name}}</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#sets">Наборы</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#request">Список заявки</a>
+      </nav>
+      <a href="#request" class="list-btn">Список: <span id="listCount">0</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="bento">
+          <div class="tile tile-main">
+            <div>
+              <span class="mono-label">Каталог и быстрый сбор списка</span>
+              <h1 id="heroTitle">{{business_name}}</h1>
+              <p id="heroDesc">{{description}}</p>
+            </div>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary">Выбрать позиции</a>
+              <a href="#request" class="btn" id="heroCta">{{cta}}</a>
+            </div>
+          </div>
+
+          <div class="tile tile-visual" id="heroVisual">
+            <svg viewBox="0 0 420 290" width="100%" height="100%" role="img" aria-label="Графическая сетка товаров">
+              <rect width="420" height="290" fill="#eae8e1" />
+              <rect x="28" y="28" width="170" height="234" rx="8" fill="#ffffff" stroke="#d1cec5" />
+              <rect x="218" y="28" width="174" height="108" rx="8" fill="#ffffff" stroke="#d1cec5" />
+              <rect x="218" y="154" width="174" height="108" rx="8" fill="#b8422b" fill-opacity="0.14" stroke="#b8422b" stroke-opacity="0.35" />
+              <line x1="50" y1="74" x2="176" y2="74" stroke="#202429" stroke-opacity="0.22" stroke-width="2" />
+              <line x1="50" y1="100" x2="146" y2="100" stroke="#202429" stroke-opacity="0.16" stroke-width="2" />
+              <line x1="50" y1="126" x2="162" y2="126" stroke="#202429" stroke-opacity="0.16" stroke-width="2" />
+              <text x="234" y="214" font-family="IBM Plex Mono, monospace" font-size="11" fill="#585f68">ФОТО КЛИЕНТА</text>
+            </svg>
+          </div>
+
+          <div class="tile tile-cat">
+            <span class="mono-label">01 / Для дома и стола</span>
+            <strong>Функциональные вещи</strong>
+            <span>Сводка по цветам и материалам</span>
+          </div>
+          <div class="tile tile-cat">
+            <span class="mono-label">02 / Для офиса и команд</span>
+            <strong>Готовые наборы</strong>
+            <span>Удобный сбор списка в один клик</span>
+          </div>
+          <div class="tile tile-cat">
+            <span class="mono-label">03 / Режим работы</span>
+            <strong id="bentoHours">{{hours}}</strong>
+            <span id="bentoAddr">{{address}}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sets">
+      <div class="container">
+        <div class="section-head">
+          <h2>Готовые наборы</h2>
+          <p>Добавьте базовый комплект целиком — детали состава уточняются в переписке.</p>
+        </div>
+        <div class="bundles-grid" id="bundlesGrid"></div>
+
+        <div class="section-head" id="catalog">
+          <h2>Каталог позиций</h2>
+          <p>Выберите материал/цвет и нажмите «+ В список», чтобы собрать заявку.</p>
+        </div>
+        <div class="items-grid" id="itemsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="request">
+      <div class="container">
+        <div class="section-head">
+          <h2>Сбор заявки в Telegram</h2>
+          <p>Без онлайн-оплаты и автоотправки. Данные остаются в вашем браузере.</p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="panel">
+            <h3>Список и контакты</h3>
+            <p class="panel-note">Измените количество или добавьте пожелания по партии/упаковке.</p>
+            <div class="list-box" id="listBox"></div>
+
+            <div class="form-2col">
+              <div class="field">
+                <label for="uName">Имя</label>
+                <input id="uName" type="text" placeholder="Дмитрий" />
+              </div>
+              <div class="field">
+                <label for="uContact">Телефон / @telegram</label>
+                <input id="uContact" type="text" placeholder="+7 999 000-00-00" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="uAddr">Адрес / удобное время</label>
+              <input id="uAddr" type="text" placeholder="Самовывоз, офис или доставка" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="uComment">Комментарий</label>
+              <textarea id="uComment" placeholder="Нужна ли корпоративная подборка, подарочная упаковка или счёт для юрлица"></textarea>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Предпросмотр текста</h3>
+            <p class="panel-note">Скопируйте список или отправьте через Telegram.</p>
+            <div class="preview-box" id="previewBox" aria-live="polite"></div>
+            <div class="stack">
+              <button type="button" class="btn btn-primary" id="copyBtn">Скопировать заявку</button>
+              <a class="btn" id="tgBot" href="https://t.me/gem315432g_bot?start=demo_{{lead_id}}" target="_blank" rel="noopener noreferrer">Открыть в Telegram-боте</a>
+              <a class="btn" id="tgShare" href="https://t.me/share/url?text=" target="_blank" rel="noopener noreferrer">Поделиться текстом в Telegram</a>
+            </div>
+            <div class="copy-msg" id="copyMsg" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footBrand">{{business_name}}</h4>
+          <p>{{description}}</p>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <p>Телефон: {{phone}}</p>
+          <p>Email: {{email}}</p>
+          <p>Адрес: {{address}}</p>
+          <p>Часы: {{hours}}</p>
+        </div>
+        <div>
+          <h4>Разделы</h4>
+          <a href="#sets">Наборы</a>
+          <a href="#catalog">Каталог</a>
+          <a href="#request">Заявка</a>
+          <div id="socialsList"></div>
+        </div>
+      </div>
+      <div class="disclaimer">
+        Демо-версия. Не является официальным сайтом. Данные собраны из открытых источников и могут быть неточными.
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="token-services">{{services}}</script>
+  <script type="application/json" id="token-products">{{products}}</script>
+  <script type="application/json" id="token-images">{{images}}</script>
+  <script type="application/json" id="token-socials">{{socials}}</script>
+  <script type="application/json" id="token-logo">{{logo_url}}</script>
+  <script type="application/json" id="token-lead-id">{{lead_id}}</script>
+
+  <script>
+    (function () {
+      const BOT_USERNAME = "gem315432g_bot";
+      function raw(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : ""; }
+      function isPh(v) { return !v || /^\{\{[^}]+\}\}$/.test(v); }
+      function parse(id, fb) { const v = raw(id); if (isPh(v)) return fb; try { return JSON.parse(v); } catch (e) { return fb; } }
+      function clean(v, fb) { return isPh(v) ? fb : v; }
+
+      const leadRaw = raw("token-lead-id");
+      const leadSlug = isPh(leadRaw) ? "preview" : (leadRaw.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "preview");
+      const business = clean(document.getElementById("brandName").textContent.trim(), "Товары для дома и офиса (демо)");
+      document.getElementById("brandName").textContent = business;
+      document.getElementById("heroTitle").textContent = business;
+      document.getElementById("footBrand").textContent = business;
+      document.getElementById("logoMark").textContent = business.charAt(0).toUpperCase();
+      document.getElementById("heroCta").textContent = clean(document.getElementById("heroCta").textContent.trim(), "Открыть заявку");
+      if (isPh(document.getElementById("heroDesc").textContent.trim())) {
+        document.getElementById("heroDesc").textContent = "Продуманные вещи для работы и дома. Выберите материалы, соберите список нужных позиций и отправьте заявку в Telegram.";
+      }
+      if (isPh(document.getElementById("bentoHours").textContent.trim())) document.getElementById("bentoHours").textContent = "Уточняется";
+      if (isPh(document.getElementById("bentoAddr").textContent.trim())) document.getElementById("bentoAddr").textContent = "Адрес уточняется";
+
+      const logoVal = parse("token-logo", raw("token-logo"));
+      if (typeof logoVal === "string" && /^https?:\/\//i.test(logoVal.trim())) {
+        const li = document.getElementById("logoImg");
+        li.src = logoVal.trim(); li.style.display = "block";
+        document.getElementById("logoMark").style.display = "none";
+      }
+
+      const imgs = parse("token-images", []);
+      if (Array.isArray(imgs) && imgs.length > 0 && /^https?:\/\//i.test(imgs[0])) {
+        const hv = document.getElementById("heroVisual");
+        hv.innerHTML = "";
+        const im = document.createElement("img");
+        im.src = imgs[0]; im.alt = business;
+        hv.appendChild(im);
+      }
+
+      const socials = parse("token-socials", []);
+      const sl = document.getElementById("socialsList");
+      if (Array.isArray(socials)) {
+        socials.forEach(function (s) {
+          const url = typeof s === "string" ? s : (s && s.url);
+          if (url && /^https?:\/\//i.test(url)) {
+            const a = document.createElement("a");
+            a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+            a.textContent = (s && s.label) || "Канал";
+            sl.appendChild(a);
+          }
+        });
+      }
+
+      const defaultSwatches = [
+        { name: "Натуральный", hex: "#ded6c8" },
+        { name: "Графит", hex: "#35393e" },
+        { name: "Терракота", hex: "#b8422b" }
+      ];
+
+      function norm(it) {
+        if (typeof it === "string") return { name: it, desc: "Характеристики и наличие уточняются.", price: "уточняется", swatches: defaultSwatches };
+        return {
+          name: it.name || it.title || "Товар",
+          desc: it.description || it.desc || "Характеристики и наличие уточняются.",
+          price: it.price !== undefined && it.price !== null && it.price !== "" ? String(it.price) : "уточняется",
+          swatches: Array.isArray(it.colors) && it.colors.length ? it.colors : defaultSwatches
+        };
+      }
+
+      const bundles = [
+        { name: "Стартовый набор для стола", desc: "Базовые принадлежности для рабочего пространства.", price: "уточняется" },
+        { name: "Офисный комплект (команда)", desc: "Подбор позиций на несколько рабочих мест.", price: "уточняется" },
+        { name: "Подарочный сет", desc: "Соберём состав под ваш бюджет и запрос.", price: "уточняется" }
+      ];
+
+      const defaults = [
+        { name: "Записная книга (образец)", desc: "Плотная бумага, формат уточняется при заказе.", price: "уточняется", swatches: defaultSwatches },
+        { name: "Органайзер настольный (образец)", desc: "Компактное хранение мелочей и канцелярии.", price: "уточняется", swatches: defaultSwatches },
+        { name: "Набор письменных принадлежностей", desc: "Для ежедневных заметок дома и в офисе.", price: "уточняется", swatches: defaultSwatches }
+      ];
+
+      const pList = parse("token-products", []);
+      const sList = parse("token-services", []);
+      const merged = []
+        .concat(Array.isArray(pList) ? pList.map(norm) : [])
+        .concat(Array.isArray(sList) ? sList.map(norm) : []);
+      const items = merged.length ? merged : defaults;
+
+      const selectedSwatch = items.map(function (it) { return it.swatches[0].name || it.swatches[0]; });
+      const cart = new Map();
+
+      function addToCart(key, label, price) {
+        const cur = cart.get(key);
+        if (cur) cur.qty += 1;
+        else cart.set(key, { label: label, price: price, qty: 1 });
+        renderList();
+        updatePreview();
+      }
+
+      const bundlesGrid = document.getElementById("bundlesGrid");
+      bundles.forEach(function (b, idx) {
+        const card = document.createElement("article"); card.className = "bundle-card";
+        const top = document.createElement("div");
+        const tag = document.createElement("span"); tag.className = "mono-label"; tag.textContent = "SET 0" + (idx + 1);
+        const h3 = document.createElement("h3"); h3.textContent = b.name;
+        const p = document.createElement("p"); p.textContent = b.desc;
+        top.appendChild(tag); top.appendChild(h3); top.appendChild(p);
+
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "quick-add";
+        btn.textContent = "+ Добавить набор";
+        btn.addEventListener("click", function () { addToCart("set-" + idx, b.name, b.price); });
+
+        card.appendChild(top); card.appendChild(btn);
+        bundlesGrid.appendChild(card);
+      });
+
+      function itemSvg(i) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 320 200");
+        svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%");
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("width", "320"); r.setAttribute("height", "200");
+        r.setAttribute("fill", i % 2 === 0 ? "#eceae3" : "#e5e7ea");
+        svg.appendChild(r);
+        const inner = document.createElementNS(ns, "rect");
+        inner.setAttribute("x", "88"); inner.setAttribute("y", "40"); inner.setAttribute("width", "144"); inner.setAttribute("height", "120");
+        inner.setAttribute("rx", "6"); inner.setAttribute("fill", "#ffffff"); inner.setAttribute("stroke", "#c9c7c0");
+        svg.appendChild(inner);
+        const ln = document.createElementNS(ns, "line");
+        ln.setAttribute("x1", "112"); ln.setAttribute("y1", "88"); ln.setAttribute("x2", "208"); ln.setAttribute("y2", "88");
+        ln.setAttribute("stroke", "#b8422b"); ln.setAttribute("stroke-opacity", "0.45"); ln.setAttribute("stroke-width", "2");
+        svg.appendChild(ln);
+        return svg;
+      }
+
+      const itemsGrid = document.getElementById("itemsGrid");
+      function renderItems() {
+        itemsGrid.innerHTML = "";
+        items.forEach(function (it, idx) {
+          const card = document.createElement("article"); card.className = "item-card";
+          const thumb = document.createElement("div"); thumb.className = "item-thumb"; thumb.appendChild(itemSvg(idx));
+          const head = document.createElement("div"); head.className = "item-head";
+          const h3 = document.createElement("h3"); h3.textContent = it.name;
+          const pr = document.createElement("span"); pr.className = "item-price"; pr.textContent = it.price;
+          head.appendChild(h3); head.appendChild(pr);
+          const desc = document.createElement("p"); desc.className = "item-desc"; desc.textContent = it.desc;
+
+          const swRow = document.createElement("div"); swRow.className = "swatches";
+          it.swatches.forEach(function (sw) {
+            const sName = sw.name || sw;
+            const sHex = sw.hex || "#888888";
+            const dot = document.createElement("button"); dot.type = "button";
+            dot.className = "swatch" + (selectedSwatch[idx] === sName ? " is-active" : "");
+            dot.style.backgroundColor = sHex;
+            dot.title = sName;
+            dot.setAttribute("aria-label", sName);
+            dot.addEventListener("click", function () { selectedSwatch[idx] = sName; renderItems(); });
+            swRow.appendChild(dot);
+          });
+          const sTxt = document.createElement("span"); sTxt.className = "swatch-label"; sTxt.textContent = selectedSwatch[idx];
+          swRow.appendChild(sTxt);
+
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "quick-add";
+          btn.textContent = "+ В список";
+          btn.addEventListener("click", function () {
+            const label = it.name + " (" + selectedSwatch[idx] + ")";
+            addToCart("item-" + idx + "-" + selectedSwatch[idx], label, it.price);
+          });
+
+          card.appendChild(thumb); card.appendChild(head); card.appendChild(desc); card.appendChild(swRow); card.appendChild(btn);
+          itemsGrid.appendChild(card);
+        });
+      }
+
+      const listBox = document.getElementById("listBox");
+      const listCount = document.getElementById("listCount");
+      function renderList() {
+        let total = 0;
+        cart.forEach(function (v) { total += v.qty; });
+        listCount.textContent = String(total);
+
+        listBox.innerHTML = "";
+        if (cart.size === 0) {
+          const empty = document.createElement("div");
+          empty.style.fontSize = "13px"; empty.style.color = "var(--muted)";
+          empty.textContent = "Список пока пуст — добавьте набор или товар выше.";
+          listBox.appendChild(empty);
+          return;
+        }
+        cart.forEach(function (entry, key) {
+          const row = document.createElement("div"); row.className = "list-row";
+          const lbl = document.createElement("span"); lbl.textContent = entry.label;
+          const ctrl = document.createElement("div"); ctrl.className = "qty-ctrl";
+          const m = document.createElement("button"); m.type = "button"; m.textContent = "−";
+          m.addEventListener("click", function () {
+            if (entry.qty <= 1) cart.delete(key); else entry.qty -= 1;
+            renderList(); updatePreview();
+          });
+          const c = document.createElement("span"); c.textContent = String(entry.qty);
+          const p = document.createElement("button"); p.type = "button"; p.textContent = "+";
+          p.addEventListener("click", function () {
+            entry.qty += 1;
+            renderList(); updatePreview();
+          });
+          ctrl.appendChild(m); ctrl.appendChild(c); ctrl.appendChild(p);
+          row.appendChild(lbl); row.appendChild(ctrl);
+          listBox.appendChild(row);
+        });
+      }
+
+      const uName = document.getElementById("uName");
+      const uContact = document.getElementById("uContact");
+      const uAddr = document.getElementById("uAddr");
+      const uComment = document.getElementById("uComment");
+      const previewBox = document.getElementById("previewBox");
+      const tgBot = document.getElementById("tgBot");
+      const tgShare = document.getElementById("tgShare");
+
+      function buildText() {
+        const lines = ["Заявка (демо): " + business];
+        if (cart.size > 0) {
+          lines.push("");
+          lines.push("Список товаров:");
+          cart.forEach(function (entry) {
+            lines.push("• " + entry.label + " × " + entry.qty + " (" + entry.price + ")");
+          });
+        }
+        lines.push("");
+        lines.push("Имя: " + (uName.value.trim() || "не указано"));
+        lines.push("Контакт: " + (uContact.value.trim() || "не указан"));
+        lines.push("Адрес / время: " + (uAddr.value.trim() || "уточняется"));
+        if (uComment.value.trim()) lines.push("Комментарий: " + uComment.value.trim());
+        lines.push("Код демо: " + leadSlug);
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        const t = buildText();
+        previewBox.textContent = t;
+        tgBot.href = "https://t.me/" + BOT_USERNAME + "?start=demo_" + encodeURIComponent(leadSlug);
+        tgShare.href = "https://t.me/share/url?text=" + encodeURIComponent(t);
+      }
+
+      [uName, uContact, uAddr, uComment].forEach(function (el) { el.addEventListener("input", updatePreview); });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      copyBtn.addEventListener("click", function () {
+        const t = buildText();
+        function done() {
+          copyBtn.textContent = "Скопировано ✓";
+          copyMsg.textContent = "Текст заявки скопирован.";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, function () { copyMsg.textContent = "Скопируйте текст вручную."; });
+        } else {
+          const ta = document.createElement("textarea"); ta.value = t;
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyMsg.textContent = "Скопируйте текст вручную."; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      renderItems();
+      renderList();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
